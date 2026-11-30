@@ -1,0 +1,7 @@
+Story — ¿Y después de poner una oferta? — timeline (1080x1920, 30 fps)
+escena	inicio_s	fin_s	duracion_s	fotogramas	nombre
+101	0.000	5.000	5.000	150	Mari Carmen espera: «¿Y después de poner una oferta, qué haces?» / «¿Esperar a que lleguen?»
+102	5.000	8.600	3.600	108	«¡Pues es momento de cambiar eso!» y el móvil publica la oferta
+103	8.600	13.600	5.000	150	La gente lo recibe en el móvil; «Directo a su móvil»
+104	13.600	20.100	6.500	195	¿Tienes un negocio? Escríbenos + correo; tarjeta final
+TOTAL	0.000	20.100

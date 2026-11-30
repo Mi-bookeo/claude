@@ -399,7 +399,7 @@ S[9] = (t, T, sc) => {
     s += `<g transform="translate(${f(540 + (1 - ks) * -1500)} 560) rotate(-3)">${st}</g>`;
     // sobre con el correo
     const ke = pop(t, 1.1, 0.55), open = easeOut((t - 1.8) / 0.4);
-    s += envelope(540, 850 + 8 * Math.sin(t * 3), 440, ke, open, lerp(-14, -4, ke) + 2 * Math.sin(t * 2.4));
+    s += envelope(540, ((sc && sc.envY) || 850) + 8 * Math.sin(t * 3), 440, ke, open, lerp(-14, -4, ke) + 2 * Math.sin(t * 2.4));
     if (t > 1.9) { s += sparkle(300, 760, 30, pop(t, 1.9, 0.4) * (1 + 0.2 * Math.sin(t * 15))); s += sparkle(790, 720, 24, pop(t, 2.0, 0.4)); }
     const k4 = pop(t, 1.5, 0.5), mail = 'info@escaparatetudela.es', ms = fit(mail, 74, 880);
     const pulse = t > 2.4 ? 1 + 0.025 * Math.sin((t - 2.4) * 2 * PI / 1.1) : 1;

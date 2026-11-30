@@ -1,0 +1,17 @@
+{
+  "title": "Story — ¿Y después de poner una oferta?",
+  "output": "story_despues_de_la_oferta.mp4",
+  "scenesDir": "story/scenes",
+  "stillsDir": "story/stills",
+  "timeline": "story/timeline.txt",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "encoder": { "codec": "libx264", "crf": 18, "preset": "medium", "pix_fmt": "yuv420p" },
+  "scenes": [
+    { "id": 101, "name": "Mari Carmen espera: «¿Y después de poner una oferta, qué haces?» / «¿Esperar a que lleguen?»", "duration": 5.0, "still": 3.6, "swap": 2.5 },
+    { "id": 102, "name": "«¡Pues es momento de cambiar eso!» y el móvil publica la oferta", "duration": 3.6, "still": 0.9, "swap": 1.3, "from": 0.9 },
+    { "id": 103, "name": "La gente lo recibe en el móvil; «Directo a su móvil»", "duration": 5.0, "still": 2.6 },
+    { "id": 104, "name": "¿Tienes un negocio? Escríbenos + correo; tarjeta final", "duration": 6.5, "still": 2.8, "cut": 4.0, "envY": 900 }
+  ]
+}
