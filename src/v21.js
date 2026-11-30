@@ -756,56 +756,76 @@ function appIcon21(x, y, r, col, glyph, label, k = 1, o = {}) {
   return at(x, y, k, g, o.rot || 0);
 }
 S[6] = (t, T, sc) => {
-  const c = cues(sc, { icon: 0.5, finger: 1.3, tap1: 1.9, tap2: 2.5, wave: 3.0 });
-  let w = wall21(T, { win: [60, 230, 300, 240] });
-  const P = { X: 170, Y: 330, PW: 740, PH: 1250 };
+  const c = cues(sc, { icon: 0.5, finger: 1.0, open: 1.6, rec: 3.4, finger2: 3.7, pub: 4.5, done: 4.75 });
+  let w = wall21(T, { win: [60, 420, 300, 240] });
+  const P = { X: 170, Y: 400, PW: 740, PH: 1180 }, bob = 3 * Math.sin(T * 1.8);
   const sx = P.X + 22, sy = P.Y + 22, sw_ = P.PW - 44;
   const cols = 4, r = 62, gapX = (sw_ - 2 * 40 - cols * 2 * r) / (cols - 1);
   const pos = i => [sx + 40 + r + (i % cols) * (2 * r + gapX), sy + 170 + Math.floor(i / cols) * 230];
   const RI = pos(6);
   const tapK = tp => t >= tp ? Math.max(0, damp(t - tp, 20, 8)) : 0;
-  const sqz = 1 - 0.12 * Math.max(tapK(c.tap1), tapK(c.tap2));
-  const body = (bx, by, bw, bh) => {
-    let g = `<rect x="${bx}" y="${by}" width="${bw}" height="${bh}" fill="#CFEAF6"/>`;
-    g += `<circle cx="${bx + bw * 0.8}" cy="${by + bh * 0.75}" r="${bw * 0.6}" fill="#FCE4E1"/><circle cx="${bx + bw * 0.1}" cy="${by + bh * 0.95}" r="${bw * 0.4}" fill="#FFF5F3"/>`;
-    // barra de estado
-    g += text('10:30', bx + 60, by + 44, { size: 34, anchor: 'start', fill: INK, stroke: null, shadow: false });
-    g += `<rect x="${bx + bw - 110}" y="${by + 30}" width="56" height="28" rx="6" fill="none" stroke="${INK}" stroke-width="4"/><rect x="${bx + bw - 106}" y="${by + 34}" width="38" height="20" rx="3" fill="${INK}"/><rect x="${bx + bw - 52}" y="${by + 38}" width="6" height="12" rx="2" fill="${INK}"/>`;
-    APPS21.forEach((a, i) => { if (a) { const [x, y] = pos(i); g += appIcon21(x, y, r, a[0], a[1], a[2]); } });
-    // dock
-    g += `<rect x="${bx + 36}" y="${by + 900}" width="${bw - 72}" height="170" rx="50" fill="#FFFFFF" opacity="0.55"/>`;
-    ['#2E9E5B', '#3F7CC4', '#E57A3A', '#8E6BBF'].forEach((col, i) => {
-      const x = bx + 36 + 50 + r + i * ((bw - 72 - 100 - 2 * r) / 3);
-      g += appIcon21(x, by + 985, r * 0.9, col, ['cloud', 'mail', 'pin', 'img'][i], '', 1);
-    });
-    // icono rojo «Publicar» con micrófono
-    const ki = pop(t, c.icon, 0.5);
-    if (ki < 0.99) g += `<rect x="${RI[0] - r}" y="${RI[1] - r}" width="${2 * r}" height="${2 * r}" rx="${r * 0.42}" fill="none" stroke="${K21.grey}" stroke-width="4" stroke-dasharray="12 10" opacity="0.6"/>`;
-    g += rings21(RI[0], RI[1], r * 1.1, T, t >= c.wave ? 1 : 0);
-    g += appIcon21(RI[0], RI[1], r * 1.08, C.red, '', TX('icono', 'Publicar'), ki * sqz, { glyph: mic21(0, -4, r * 0.56, '#FFFFFF'), ls: 32, lcol: C.red });
-    // la grabación empieza: panel inferior con la onda
-    const kw = easeOut(seg(t, c.wave, c.wave + 0.35));
-    if (kw > 0.01) {
-      const py = by + bh - 470 * kw;
-      g += `<rect x="${bx}" y="${py}" width="${bw}" height="560" rx="44" fill="#FFFFFF" ${st21(0.9)}/>`;
-      g += `<rect x="${bx + bw / 2 - 50}" y="${py + 18}" width="100" height="10" rx="5" fill="${K21.line}"/>`;
-      g += text(TX('escuchando', 'Escuchando…'), bx + bw / 2, py + 76, { size: 46, fill: C.red, stroke: null, shadow: false });
-      g += wave21(bx + bw / 2, py + 190, bw - 160, 150, T, seg(t, c.wave + 0.2, c.wave + 0.8));
-      g += at(bx + bw / 2, py + 330, 1 + 0.04 * Math.sin(T * 9), micButton21(64, { fill: C.dred }));
-    }
-    return g;
-  };
-  w += bareP21(P.X, P.Y + 3 * Math.sin(T * 1.8), P.PW, P.PH, body);
-  let s = cam(comicZoom(t, 1.08) * bumpZ(t, [c.tap1, c.tap2], 0.02), 540, 900, w);
-  const IX = RI[0], IY = RI[1] + 3 * Math.sin(T * 1.8);
-  if (t >= c.icon) s += flash21(IX, IY, t, c.icon, 150, 4);
-  [c.tap1, c.tap2].forEach(tp => { if (t >= tp && t < tp + 0.5) s += flash21(IX, IY, t, tp, 190, 5); });
-  s += fingerPath21(t, c.finger, [c.tap1, c.tap2], c.tap2 + 0.35, [IX + 10, IY + 26], -26);
-  // contador «1... 2»
-  s += bigT(TX('uno', '1...'), 400, 262, 150, pop(t, c.tap1, 0.4), -6, { font: 'G', fill: C.yel });
-  s += bigT(TX('dos', '2'), 690, 262, 170, pop(t, c.tap2, 0.4), 6, { font: 'G', fill: C.yel });
+  const web = t >= c.open + 0.25;                       // corte seco: se abre la web y se pone a grabar
+  const hh = 120, wsy = sy + hh, BX = sx + sw_ / 2, PUBY = wsy + 450;
+  if (!web) {
+    // pantalla de inicio
+    const body = (bx, by, bw, bh) => {
+      let g = `<rect x="${bx}" y="${by}" width="${bw}" height="${bh}" fill="#CFEAF6"/>`;
+      g += `<circle cx="${bx + bw * 0.8}" cy="${by + bh * 0.75}" r="${bw * 0.6}" fill="#FCE4E1"/><circle cx="${bx + bw * 0.1}" cy="${by + bh * 0.95}" r="${bw * 0.4}" fill="#FFF5F3"/>`;
+      g += text('10:30', bx + 60, by + 44, { size: 34, anchor: 'start', fill: INK, stroke: null, shadow: false });
+      g += `<rect x="${bx + bw - 110}" y="${by + 30}" width="56" height="28" rx="6" fill="none" stroke="${INK}" stroke-width="4"/><rect x="${bx + bw - 106}" y="${by + 34}" width="38" height="20" rx="3" fill="${INK}"/><rect x="${bx + bw - 52}" y="${by + 38}" width="6" height="12" rx="2" fill="${INK}"/>`;
+      APPS21.forEach((a, i) => { if (a) { const [x, y] = pos(i); g += appIcon21(x, y, r, a[0], a[1], a[2]); } });
+      g += `<rect x="${bx + 36}" y="${by + 860}" width="${bw - 72}" height="170" rx="50" fill="#FFFFFF" opacity="0.55"/>`;
+      ['#2E9E5B', '#3F7CC4', '#E57A3A', '#8E6BBF'].forEach((col, i) => {
+        const x = bx + 36 + 50 + r + i * ((bw - 72 - 100 - 2 * r) / 3);
+        g += appIcon21(x, by + 945, r * 0.9, col, ['cloud', 'mail', 'pin', 'img'][i], '', 1);
+      });
+      const ki = pop(t, c.icon, 0.5);
+      if (ki < 0.99) g += `<rect x="${RI[0] - r}" y="${RI[1] - r}" width="${2 * r}" height="${2 * r}" rx="${r * 0.42}" fill="none" stroke="${K21.grey}" stroke-width="4" stroke-dasharray="12 10" opacity="0.6"/>`;
+      g += appIcon21(RI[0], RI[1], r * 1.08, C.red, '', TX('icono', 'Publicar'), ki * (1 - 0.12 * tapK(c.open)), { glyph: mic21(0, -4, r * 0.56, '#FFFFFF'), ls: 32, lcol: C.red });
+      return g;
+    };
+    w += bareP21(P.X, P.Y + bob, P.PW, P.PH, body);
+  } else {
+    // la web de Escaparate de Tudela: graba sola; luego el formulario relleno y «PUBLICAR»
+    const recording = t < c.rec, pressed = t >= c.pub;
+    const body = (bx, by, bw) => {
+      let g = '';
+      if (recording) {
+        g += text(TX('escuchando', 'Escuchando…'), bx + bw / 2, by + 62, { size: 54, fill: C.red, stroke: null, shadow: false });
+        g += `<rect x="${bx + 40}" y="${by + 130}" width="${bw - 80}" height="170" rx="30" fill="#FFFFFF" ${st21(0.6)}/>`;
+        g += wave21(bx + bw / 2, by + 215, bw - 140, 130, T, seg(t, c.open + 0.3, c.open + 0.7));
+        g += rings21(BX, by + 470, 115, T, 1);
+        g += at(BX, by + 470, 1 + 0.04 * Math.sin(T * 9), micButton21(115, { fill: C.dred }));
+      } else {
+        g += text(TX('nueva', 'Nueva publicación'), bx + bw / 2, by + 58, { size: 48, fill: INK, stroke: null, shadow: false });
+        const fx = bx + 40, fw = bw - 80;
+        [[TX('fTipo', 'Tipo'), TX('vTipo', 'Oferta'), C.red], [TX('fTitulo', 'Título'), TX('vTitulo', 'Tartas de queso'), INK], [TX('fPrecio', 'Precio'), TX('vPrecio', '12 €'), C.red]].forEach(([l, v, col], i) => {
+          g += at(bx + bw / 2, by + 150 + i * 92, pop(t, c.rec + i * 0.08, 0.4), field21(fx - bx - bw / 2, -37, fw, 74, l, v, { col, check: 1 }));
+        });
+        const pr = pressed ? 1 - 0.07 * Math.max(0, damp(t - c.pub, 18, 7)) : 1, bwd = bw - 80;
+        g += at(BX, PUBY, pr * pop(t, c.rec + 0.25, 0.4), `<rect x="${-bwd / 2 + 8}" y="-47" width="${bwd}" height="110" rx="55" fill="${INK}"/><rect x="${-bwd / 2}" y="-55" width="${bwd}" height="110" rx="55" fill="${pressed ? C.dred : C.red}" ${st21(0.9)}/>` +
+          text(TX('publicar', 'PUBLICAR'), 0, 2, { size: 62, sw: SW * 1.4, sd: 4 }));
+        g += whoPill(TX('publicada', '¡Publicada!'), BX, by + 600, pop(t, c.done, 0.45), { size: 50, fill: K21.ok, col: '#FFFFFF' });
+      }
+      return g;
+    };
+    w += portalPhone(P.X, P.Y + bob, P.PW, P.PH, body, { hh });
+  }
+  let s = cam(comicZoom(t, 1.08) * bumpZ(t, [c.open + 0.25, c.pub], 0.02), 540, 980, w);
+  const IX = RI[0], IY = RI[1] + bob;
+  if (t >= c.icon && !web) s += flash21(IX, IY, t, c.icon, 150, 4);
+  if (t >= c.open && t < c.open + 0.5) s += flash21(IX, IY, t, c.open, 190, 5);
+  s += fingerPath21(t, c.finger, [c.open], c.open + 0.25, [IX + 10, IY + 26], -26);
+  // segundo clic: «PUBLICAR»
+  if (pressedAt(t, c.pub)) s += flash21(BX, PUBY + bob, t, c.pub, 220, 5);
+  s += fingerPath21(t, c.finger2, [c.pub], c.pub + 0.45, [BX + 140, PUBY + 24 + bob], -22);
+  if (t >= c.done) s += flash21(BX, wsy + 600, t, c.done, 200, 4);
+  // «1 CLIC: ABRE LA WEB Y GRABA» / «1 CLIC: PUBLICA»
+  s += strip15(TX('clic1', '1 CLIC: ABRE LA WEB Y GRABA'), 540, 248, pop(t, c.open, 0.45), -2, { size: 64, h: 96, w: 1000 });
+  s += strip15(TX('clic2', '1 CLIC: PUBLICA'), 540, 346, pop(t, c.pub, 0.45), 2, { size: 64, h: 96, w: 700, fill: C.yel });
   return s;
 };
+const pressedAt = (t, t0) => t >= t0 && t < t0 + 0.5;
 
 /* ---------- 7) TODO CON LA VOZ: pantalla dividida (chat | micrófono con check); textos; «GRATIS HASTA EL 31 DE ENERO» ---------- */
 function chatPanel21(x, y, wd, ht, t) {
@@ -829,8 +849,8 @@ function chatPanel21(x, y, wd, ht, t) {
 S[7] = (t, T, sc) => {
   const [shot, u] = shotOf(sc, t);
   if (shot === 'gratis') {
-    const c = cues(sc, { board: 0.1, sub: 0.6, maria: 0.0 });
-    let w = wall21(T, { win: [70, 760, 260, 230] });
+    const c = cues(sc, { top: 0.1, board: 0.5, sub: 1.0, maria: 0.0 });
+    let w = wall21(T, { win: [70, 820, 260, 230] });
     const SC = 6.4;
     w += shadowEll(560, 1790, 170);
     w += mariaW(560, 1390, SC, Object.assign(mBase(T, SC, 0.8), {
@@ -840,10 +860,12 @@ S[7] = (t, T, sc) => {
     }));
     let s = cam(comicZoom(u, 1.1), 540, 900, w);
     const kb = pop(u, c.board, 0.5), pulse = 1 + 0.02 * Math.sin(u * 2 * PI * 1.1);
-    s += at(540, 400, kb * pulse, redSign17(980, 330, [[TX('gratis1', 'GRATIS HASTA'), 116, -66], [TX('gratis2', 'EL 31 DE ENERO'), 116, 66, C.yel]]), lerp(-6, -2, clamp(kb)));
+    const top = TX('ventajas', 'PRUEBA TODAS LAS VENTAJAS');
+    s += strip15(top, 540, 262, pop(u, c.top, 0.45), -2, { size: 70, h: 112, w: 1000, fill: '#FFFFFF' });
+    s += at(540, 510, kb * pulse, redSign17(980, 300, [[TX('gratis1', 'GRATIS HASTA'), 110, -60], [TX('gratis2', 'EL 31 DE ENERO'), 110, 62, C.yel]]), lerp(-6, -2, clamp(kb)));
     const sub = TX('gratis3', 'Navidad y rebajas · Tu opinión nos importa');
-    s += at(540, 640, pop(u, c.sub, 0.45), whoPill(sub, 0, 0, 1, { size: fit(sub, 42, 880) }), 1.5);
-    s += flash21(540, 420, u, c.board, 600, 6);
+    s += at(540, 730, pop(u, c.sub, 0.45), whoPill(sub, 0, 0, 1, { size: fit(sub, 42, 880) }), 1.5);
+    s += flash21(540, 510, u, c.board, 600, 6);
     return s;
   }
   const c = cues(sc, { t1: 0.2, check: 0.9, t2: 2.2 });
@@ -861,7 +883,7 @@ S[7] = (t, T, sc) => {
   // check en el botón
   s += at(930, 760, pop(t, c.check, 0.45), check21(62)) + (t >= c.check ? flash21(930, 760, t, c.check, 130, 4) : '');
   // textos
-  if (t < c.t2) s += at(540, 340, pop(t, c.t1, 0.5), redSign17(1000, 290, [[TX('s7a', 'TODO CON TU VOZ'), 112, -58], [TX('s7b', 'SOLO PULSAS PUBLICAR'), 84, 62, C.yel]]), -2);
+  if (t < c.t2) s += at(540, 340, pop(t, c.t1, 0.5), redSign17(1000, 290, [[TX('s7a', 'INCLUSO PUEDES'), 100, -58], [TX('s7b', 'HACERLO TODO CON LA VOZ'), 84, 62, C.yel]]), -2);
   else s += at(540, 340, pop(t, c.t2, 0.5), redSign17(1000, 290, [[TX('s7c', 'MÁS FÁCIL QUE ESCRIBIR'), 90, -58], [TX('s7d', 'UN WHATSAPP'), 112, 62, C.yel]]), 2);
   return s;
 };
