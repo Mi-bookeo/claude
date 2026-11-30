@@ -1,0 +1,259 @@
+{
+  "title": "Story · Publicar con la voz",
+  "output": "tmp/story21_mudo.mp4",
+  "page": "index21.html",
+  "scenesDir": "tmp/story21_scenes",
+  "stillsDir": "tmp/story21_stills",
+  "timeline": "tmp/story21_timeline.txt",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "encoder": {
+    "codec": "libx264",
+    "crf": 18,
+    "preset": "medium",
+    "pix_fmt": "yuv420p"
+  },
+  "_ayuda": "Tiempos en segundos. 'duration' = duración de la escena (ÚNICO sitio donde se fija). 'cues' = momentos de textos y acciones (tiempo local; se recolocan con el audio en la segunda pasada). 'talk' = tramos de boca de María (vacío: boca cerrada; se rellena en la pasada de audio). 'shots' = planos dentro de una escena (cortes secos). 'still' = instante del PNG de stills21/. 'textos' = textos en pantalla. Sin marcas ni nombres reales.",
+  "textos": {
+    "h1": "¿MANOS OCUPADAS Y",
+    "h2": "UNA OFERTA POR PUBLICAR? 🎤",
+    "btnVoz": "Publicar con mi voz",
+    "novedad": "NOVEDAD",
+    "nueva": "Nueva publicación",
+    "frase1": "«Hoy tartas de queso a 12 € en vez",
+    "frase2": "de 17, hasta las 8 de la tarde,",
+    "frase3a": "quedan 10, ",
+    "frase3b": "y usa mi foto de portada",
+    "frase3c": "»",
+    "escuchando": "Escuchando…",
+    "ia": "RELLENADO CON IA",
+    "fTipo": "Tipo",
+    "vTipo": "Oferta",
+    "fTitulo": "Título",
+    "vTitulo": "Tartas de queso",
+    "fDesc": "Descripción",
+    "vDesc1": "Tarta de queso casera, cremosa y",
+    "vDesc2": "recién hecha. ¡Solo hoy y hasta",
+    "vDesc3": "agotar las 10 unidades!",
+    "fPrecio": "Precio",
+    "vPrecio": "12 €",
+    "fAntes": "Precio antes",
+    "vAntes": "17 €",
+    "fEtiqueta": "Etiqueta",
+    "vEtiqueta": "Dulces",
+    "fUnidades": "Unidades",
+    "vUnidades": "10",
+    "fTermina": "Termina",
+    "vTermina": "Hoy a las 20:00",
+    "portada": "FOTO DE PORTADA",
+    "aviso": "Revisa y añade más fotos si quieres",
+    "quedan": "Quedan 10",
+    "hasta": "Hoy hasta las 20:00",
+    "publicar": "PUBLICAR",
+    "sello1": "NUNCA SE",
+    "sello2": "PUBLICA SOLO",
+    "icono": "Publicar",
+    "clic1": "1 CLIC: ABRE LA WEB Y GRABA",
+    "clic2": "1 CLIC: PUBLICA",
+    "publicada": "¡Publicada!",
+    "s7a": "INCLUSO PUEDES",
+    "s7b": "HACERLO TODO CON LA VOZ",
+    "s7c": "MÁS FÁCIL QUE ESCRIBIR",
+    "s7d": "UN WHATSAPP",
+    "chat": "Chat",
+    "ventajas": "PRUEBA TODAS LAS VENTAJAS",
+    "gratis1": "GRATIS HASTA",
+    "gratis2": "EL 31 DE ENERO",
+    "gratis3": "Navidad y rebajas · Tu opinión nos importa",
+    "s8a": "¿TIENES UN",
+    "s8b": "COMERCIO?",
+    "s8c": "COMENTA: ALTA",
+    "s8d": "Enlace al formulario",
+    "s8e": "en la descripción",
+    "marca": "Escaparate de Tudela",
+    "lema": "Publica con tu voz",
+    "web": "escaparatetudela.es",
+    "s8f": "Comenta",
+    "s8g": "ALTA"
+  },
+  "scenes": [
+    {
+      "id": 0,
+      "name": "HOOK: primer plano de dos manos enharinadas amasando sobre el mostrador, móvil al lado con la pantalla encendida y notificación «!» que parpadea; caja roja «¿MANOS OCUPADAS Y / UNA OFERTA POR PUBLICAR? 🎤» con rebote (sin voz)",
+      "duration": 2.5,
+      "still": 1.6,
+      "cues": {
+        "box": 0.15,
+        "l1": 0.3,
+        "l2": 0.55,
+        "mic": 0.8
+      }
+    },
+    {
+      "id": 2,
+      "name": "LA NOVEDAD: María a un lado y un móvil grande al otro con el panel de publicar y el botón rojo grande con micrófono «Publicar con mi voz»; etiqueta «NOVEDAD» con rebote y destello sobre el botón",
+      "duration": 7.0,
+      "still": 3.4,
+      "talk": [
+        [
+          0.21,
+          3.33
+        ],
+        [
+          3.67,
+          4.85
+        ]
+      ],
+      "cues": {
+        "phone": 0.1,
+        "btn": 0.8,
+        "tag": 1.8,
+        "flash": 1.8
+      },
+      "voices": [
+        {
+          "file": "audio/voces/maria21_3.mp3",
+          "who": "maria",
+          "start": 0.15,
+          "duration": 4.848,
+          "text": "Por eso, en Escaparate de Tudela hemos añadido una novedad: publicar con tu voz.",
+          "segments": [
+            [
+              0.21,
+              3.33
+            ],
+            [
+              3.67,
+              4.85
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "name": "STORY: «PRUEBA TODAS LAS VENTAJAS» y «GRATIS HASTA EL 31 DE ENERO», María sonriendo",
+      "duration": 9.067,
+      "still": 8.47,
+      "talk": [
+        [
+          0.17,
+          3.49
+        ],
+        [
+          3.61,
+          4.85
+        ],
+        [
+          5.17,
+          6.51
+        ],
+        [
+          6.81,
+          8.49
+        ]
+      ],
+      "shots": {
+        "gratis": [
+          0,
+          9.067
+        ]
+      },
+      "cues": {
+        "t1": 0.2,
+        "check": 0.9,
+        "t2": 2.88,
+        "top": 0.1,
+        "board": 1.15,
+        "sub": 5.27,
+        "maria": 0.0
+      },
+      "voices": [
+        {
+          "file": "audio/voces/maria21_10.mp3",
+          "who": "maria",
+          "start": 0.15,
+          "duration": 8.52,
+          "text": "Y para que lo pruebes, es gratis durante toda la Navidad y las rebajas, hasta el treinta y uno de enero. Porque tu opinión nos importa: pruébalo y cuéntanos qué mejorar.",
+          "segments": [
+            [
+              0.17,
+              3.49
+            ],
+            [
+              3.61,
+              4.85
+            ],
+            [
+              5.17,
+              6.51
+            ],
+            [
+              6.81,
+              8.49
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "name": "CIERRE: pantalla roja, logo blanco con rebote, «Escaparate de Tudela», «Publica con tu voz» y «escaparatetudela.es»",
+      "duration": 3.3,
+      "still": 2.0,
+      "cues": {
+        "logo": 0.05,
+        "t1": 0.4,
+        "t2": 0.65,
+        "url": 0.9
+      },
+      "voices": [
+        {
+          "file": "audio/voces/maria21_13.mp3",
+          "who": "maria",
+          "start": 0.1,
+          "duration": 2.592,
+          "text": "Escaparate de Tudela. Publica con tu voz.",
+          "segments": [
+            [
+              0.14,
+              1.28
+            ],
+            [
+              1.6,
+              2.48
+            ]
+          ]
+        }
+      ],
+      "talk": [
+        [
+          0.14,
+          1.28
+        ],
+        [
+          1.6,
+          2.48
+        ]
+      ]
+    }
+  ],
+  "musicMp3": "audio/musica.mp3",
+  "mixWav": "mezcla21_story.wav",
+  "audioOut": "tmp/story21_con_audio.mp4",
+  "srt": "subtitles21_story.srt",
+  "subtitledOut": "video21_story.mp4",
+  "tiktokOut": "video21_tiktok.mp4",
+  "burnCrf": 23,
+  "burnPreset": "slow",
+  "burnTune": "animation",
+  "_render": [
+    0,
+    2,
+    7,
+    9
+  ],
+  "_ayuda_voz": "Generado por audio/v21_colocar_voces.py a partir de config21.json (no editar a mano). _render = escenas que cambian respecto a scenes21/.",
+  "story": true
+}

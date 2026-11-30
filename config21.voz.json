@@ -1,0 +1,710 @@
+{
+  "title": "Publicar con la voz",
+  "output": "tmp/video21_mudo.mp4",
+  "page": "index21.html",
+  "scenesDir": "tmp/scenes21_voz",
+  "stillsDir": "tmp/stills21_voz",
+  "timeline": "timeline21_voz.txt",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "encoder": {
+    "codec": "libx264",
+    "crf": 18,
+    "preset": "medium",
+    "pix_fmt": "yuv420p"
+  },
+  "_ayuda": "Tiempos en segundos. 'duration' = duración de la escena (ÚNICO sitio donde se fija). 'cues' = momentos de textos y acciones (tiempo local; se recolocan con el audio en la segunda pasada). 'talk' = tramos de boca de María (vacío: boca cerrada; se rellena en la pasada de audio). 'shots' = planos dentro de una escena (cortes secos). 'still' = instante del PNG de stills21/. 'textos' = textos en pantalla. Sin marcas ni nombres reales.",
+  "textos": {
+    "h1": "¿MANOS OCUPADAS Y",
+    "h2": "UNA OFERTA POR PUBLICAR? 🎤",
+    "btnVoz": "Publicar con mi voz",
+    "novedad": "NOVEDAD",
+    "nueva": "Nueva publicación",
+    "frase1": "«Hoy tartas de queso a 12 € en vez",
+    "frase2": "de 17, hasta las 8 de la tarde,",
+    "frase3a": "quedan 10, ",
+    "frase3b": "y usa mi foto de portada",
+    "frase3c": "»",
+    "escuchando": "Escuchando…",
+    "ia": "RELLENADO CON IA",
+    "fTipo": "Tipo",
+    "vTipo": "Oferta",
+    "fTitulo": "Título",
+    "vTitulo": "Tartas de queso",
+    "fDesc": "Descripción",
+    "vDesc1": "Tarta de queso casera, cremosa y",
+    "vDesc2": "recién hecha. ¡Solo hoy y hasta",
+    "vDesc3": "agotar las 10 unidades!",
+    "fPrecio": "Precio",
+    "vPrecio": "12 €",
+    "fAntes": "Precio antes",
+    "vAntes": "17 €",
+    "fEtiqueta": "Etiqueta",
+    "vEtiqueta": "Dulces",
+    "fUnidades": "Unidades",
+    "vUnidades": "10",
+    "fTermina": "Termina",
+    "vTermina": "Hoy a las 20:00",
+    "portada": "FOTO DE PORTADA",
+    "aviso": "Revisa y añade más fotos si quieres",
+    "quedan": "Quedan 10",
+    "hasta": "Hoy hasta las 20:00",
+    "publicar": "PUBLICAR",
+    "sello1": "NUNCA SE",
+    "sello2": "PUBLICA SOLO",
+    "icono": "Publicar",
+    "clic1": "1 CLIC: ABRE LA WEB Y GRABA",
+    "clic2": "1 CLIC: PUBLICA",
+    "publicada": "¡Publicada!",
+    "s7a": "INCLUSO PUEDES",
+    "s7b": "HACERLO TODO CON LA VOZ",
+    "s7c": "MÁS FÁCIL QUE ESCRIBIR",
+    "s7d": "UN WHATSAPP",
+    "chat": "Chat",
+    "ventajas": "PRUEBA TODAS LAS VENTAJAS",
+    "gratis1": "GRATIS HASTA",
+    "gratis2": "EL 31 DE ENERO",
+    "gratis3": "Navidad y rebajas · Tu opinión nos importa",
+    "s8a": "¿TIENES UN",
+    "s8b": "COMERCIO?",
+    "s8c": "COMENTA: ALTA",
+    "s8d": "Enlace al formulario",
+    "s8e": "en la descripción",
+    "marca": "Escaparate de Tudela",
+    "lema": "Publica con tu voz",
+    "web": "escaparatetudela.es",
+    "s8f": "Comenta",
+    "s8g": "ALTA"
+  },
+  "scenes": [
+    {
+      "id": 0,
+      "name": "HOOK: primer plano de dos manos enharinadas amasando sobre el mostrador, móvil al lado con la pantalla encendida y notificación «!» que parpadea; caja roja «¿MANOS OCUPADAS Y / UNA OFERTA POR PUBLICAR? 🎤» con rebote (sin voz)",
+      "duration": 2.5,
+      "still": 1.6,
+      "cues": {
+        "box": 0.15,
+        "l1": 0.3,
+        "l2": 0.55,
+        "mic": 0.8
+      }
+    },
+    {
+      "id": 1,
+      "name": "EN PLENA FAENA: María a medio cuerpo, centrada, mirando a cámara; detrás entran viñetas con rebote (manos con harina, caja registradora, cola de clientes) y un teclado de móvil con una cruz roja",
+      "duration": 8.5,
+      "still": 6.2,
+      "talk": [
+        [
+          0.19,
+          1.45
+        ],
+        [
+          1.61,
+          2.65
+        ],
+        [
+          2.81,
+          3.97
+        ],
+        [
+          4.66,
+          6.92
+        ]
+      ],
+      "cues": {
+        "p1": 0.4,
+        "p2": 1.7,
+        "p3": 3.0,
+        "p4": 4.4,
+        "cross": 5.2
+      },
+      "voices": [
+        {
+          "file": "audio/voces/maria21_1.mp3",
+          "who": "maria",
+          "start": 0.15,
+          "duration": 3.96,
+          "text": "Estás en plena faena, con las manos ocupadas, y se te ocurre una oferta.",
+          "segments": [
+            [
+              0.19,
+              1.45
+            ],
+            [
+              1.61,
+              2.65
+            ],
+            [
+              2.81,
+              3.97
+            ]
+          ]
+        },
+        {
+          "file": "audio/voces/maria21_2.mp3",
+          "who": "maria",
+          "start": 4.36,
+          "duration": 2.76,
+          "text": "Pararte a escribirla es lo último que te apetece.",
+          "segments": [
+            [
+              4.66,
+              6.92
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "LA NOVEDAD: María a un lado y un móvil grande al otro con el panel de publicar y el botón rojo grande con micrófono «Publicar con mi voz»; etiqueta «NOVEDAD» con rebote y destello sobre el botón",
+      "duration": 7.0,
+      "still": 3.4,
+      "talk": [
+        [
+          0.21,
+          3.33
+        ],
+        [
+          3.67,
+          4.85
+        ]
+      ],
+      "cues": {
+        "phone": 0.1,
+        "btn": 0.8,
+        "tag": 1.8,
+        "flash": 1.8
+      },
+      "voices": [
+        {
+          "file": "audio/voces/maria21_3.mp3",
+          "who": "maria",
+          "start": 0.15,
+          "duration": 4.848,
+          "text": "Por eso, en Escaparate de Tudela hemos añadido una novedad: publicar con tu voz.",
+          "segments": [
+            [
+              0.21,
+              3.33
+            ],
+            [
+              3.67,
+              4.85
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "HABLAS Y LISTO: primer plano del móvil, un dedo toca el micrófono, onda de voz, el globo escribe la frase y «y usa mi foto de portada» se resalta en amarillo con destello; María a un lado con la mano abierta hacia el móvil",
+      "duration": 13.0,
+      "still": 11.2,
+      "talk": [
+        [
+          0.19,
+          0.91
+        ],
+        [
+          1.07,
+          1.55
+        ],
+        [
+          1.69,
+          2.59
+        ],
+        [
+          3.05,
+          3.57
+        ],
+        [
+          3.89,
+          6.65
+        ],
+        [
+          6.87,
+          7.99
+        ],
+        [
+          8.09,
+          8.61
+        ],
+        [
+          8.87,
+          10.07
+        ]
+      ],
+      "cues": {
+        "finger": 0.3,
+        "tap": 1.0,
+        "wave": 1.2,
+        "type": [
+          1.8,
+          9.6
+        ],
+        "hl": 10.0
+      },
+      "voices": [
+        {
+          "file": "audio/voces/maria21_4.mp3",
+          "who": "maria",
+          "start": 0.15,
+          "duration": 2.592,
+          "text": "Tocas el botón y hablas, con total normalidad.",
+          "segments": [
+            [
+              0.19,
+              0.91
+            ],
+            [
+              1.07,
+              1.55
+            ],
+            [
+              1.69,
+              2.59
+            ]
+          ]
+        },
+        {
+          "file": "audio/voces/maria21_5.mp3",
+          "who": "maria",
+          "start": 2.99,
+          "duration": 7.248,
+          "text": "Por ejemplo: hoy tartas de queso a doce euros en vez de diecisiete, hasta las ocho de la tarde, quedan diez, y usa mi foto de portada.",
+          "segments": [
+            [
+              3.05,
+              3.57
+            ],
+            [
+              3.89,
+              6.65
+            ],
+            [
+              6.87,
+              7.99
+            ],
+            [
+              8.09,
+              8.61
+            ],
+            [
+              8.87,
+              10.07
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "name": "LA IA LO RELLENA: formulario de publicar; los campos se rellenan solos uno a uno con «tic» y check verde (tipo, título, descripción, precio, precio antes tachado, etiqueta, unidades, termina); al final la foto de portada del comercio con «FOTO DE PORTADA» y check; chispas; etiqueta «RELLENADO CON IA»",
+      "duration": 11.0,
+      "still": 9.6,
+      "cues": {
+        "ia": 0.3,
+        "f": [
+          0.7,
+          1.6,
+          2.5,
+          3.8,
+          4.6,
+          5.5,
+          6.3,
+          7.1
+        ],
+        "photo": 8.1,
+        "photoTag": 8.6
+      },
+      "voices": [
+        {
+          "file": "audio/voces/maria21_6.mp3",
+          "who": "maria",
+          "start": 0.15,
+          "duration": 9.384,
+          "text": "Y la inteligencia artificial rellena todo sola: el título, la descripción bien redactada, los precios, las unidades, la hora… e incluso pone tu foto de portada.",
+          "segments": [
+            [
+              0.19,
+              1.83
+            ],
+            [
+              1.99,
+              2.59
+            ],
+            [
+              2.91,
+              7.47
+            ],
+            [
+              7.71,
+              9.39
+            ]
+          ]
+        }
+      ],
+      "talk": [
+        [
+          0.19,
+          1.83
+        ],
+        [
+          1.99,
+          2.59
+        ],
+        [
+          2.91,
+          7.47
+        ],
+        [
+          7.71,
+          9.39
+        ]
+      ]
+    },
+    {
+      "id": 5,
+      "name": "TÚ DECIDES: vista previa de la tarjeta de oferta con la foto de portada; aviso «Revisa y añade más fotos si quieres»; una segunda foto entra con pop (galería de dos); un dedo pulsa «PUBLICAR»; sello «NUNCA SE PUBLICA SOLO» con rebote",
+      "duration": 8.0,
+      "still": 6.4,
+      "cues": {
+        "card": 0.05,
+        "aviso": 0.5,
+        "photo2": 1.9,
+        "finger": 3.4,
+        "press": 4.2,
+        "stamp": 4.9
+      },
+      "voices": [
+        {
+          "file": "audio/voces/maria21_7.mp3",
+          "who": "maria",
+          "start": 0.15,
+          "duration": 5.472,
+          "text": "Ves la vista previa, añades más fotos si quieres y pulsas publicar. Nunca se publica sola.",
+          "segments": [
+            [
+              0.19,
+              1.19
+            ],
+            [
+              1.33,
+              2.75
+            ],
+            [
+              2.85,
+              3.95
+            ],
+            [
+              4.31,
+              5.45
+            ]
+          ]
+        }
+      ],
+      "talk": [
+        [
+          0.19,
+          1.19
+        ],
+        [
+          1.33,
+          2.75
+        ],
+        [
+          2.85,
+          3.95
+        ],
+        [
+          4.31,
+          5.45
+        ]
+      ]
+    },
+    {
+      "id": 6,
+      "name": "EL ICONO: pantalla de inicio con aplicaciones genéricas; aparece el icono rojo «Publicar» con micrófono; 1 clic: se abre la web y se pone a grabar (onda de voz) «1 CLIC: ABRE LA WEB Y GRABA»; formulario relleno y 1 clic en «PUBLICAR» «1 CLIC: PUBLICA»; «¡Publicada!»",
+      "duration": 6.0,
+      "still": 5.2,
+      "cues": {
+        "icon": 0.5,
+        "finger": 1.0,
+        "open": 1.6,
+        "rec": 3.4,
+        "finger2": 3.7,
+        "pub": 4.5,
+        "done": 4.75
+      },
+      "voices": [
+        {
+          "file": "audio/voces/maria21_8.mp3",
+          "who": "maria",
+          "start": 0.15,
+          "duration": 4.872,
+          "text": "Y si quieres, pones un icono en la pantalla de inicio de tu móvil: dos toques y ya estás dictando.",
+          "segments": [
+            [
+              0.21,
+              0.81
+            ],
+            [
+              0.93,
+              2.95
+            ],
+            [
+              3.31,
+              3.79
+            ],
+            [
+              3.93,
+              4.87
+            ]
+          ]
+        }
+      ],
+      "talk": [
+        [
+          0.21,
+          0.81
+        ],
+        [
+          0.93,
+          2.95
+        ],
+        [
+          3.31,
+          3.79
+        ],
+        [
+          3.93,
+          4.87
+        ]
+      ]
+    },
+    {
+      "id": 7,
+      "name": "TODO CON LA VOZ 🆕: pantalla dividida (chat con teclado y puntos suspensivos / botón del micrófono con check); «INCLUSO PUEDES HACERLO TODO CON LA VOZ», luego «MÁS FÁCIL QUE ESCRIBIR UN WHATSAPP»; después «PRUEBA TODAS LAS VENTAJAS» y debajo el cartel rojo «GRATIS HASTA EL 31 DE ENERO» y «Navidad y rebajas · Tu opinión nos importa»; María sonriendo",
+      "duration": 14.4,
+      "still": 13.8,
+      "talk": [
+        [
+          0.19,
+          1.63
+        ],
+        [
+          1.83,
+          2.57
+        ],
+        [
+          2.67,
+          3.13
+        ],
+        [
+          3.47,
+          4.91
+        ],
+        [
+          5.49,
+          8.81
+        ],
+        [
+          8.93,
+          10.17
+        ],
+        [
+          10.49,
+          11.83
+        ],
+        [
+          12.13,
+          13.81
+        ]
+      ],
+      "shots": {
+        "split": [
+          0,
+          5.37
+        ],
+        "gratis": [
+          5.37,
+          14.4
+        ]
+      },
+      "cues": {
+        "t1": 0.2,
+        "check": 0.9,
+        "t2": 2.88,
+        "top": 0.1,
+        "board": 1.1,
+        "sub": 5.22,
+        "maria": 0.0
+      },
+      "voices": [
+        {
+          "file": "audio/voces/maria21_9.mp3",
+          "who": "maria",
+          "start": 0.15,
+          "duration": 5.016,
+          "text": "Ahora lo haces todo con tu voz y solo pulsas publicar. Más fácil que escribir un WhatsApp.",
+          "segments": [
+            [
+              0.19,
+              1.63
+            ],
+            [
+              1.83,
+              2.57
+            ],
+            [
+              2.67,
+              3.13
+            ],
+            [
+              3.47,
+              4.91
+            ]
+          ]
+        },
+        {
+          "file": "audio/voces/maria21_10.mp3",
+          "who": "maria",
+          "start": 5.47,
+          "duration": 8.52,
+          "text": "Y para que lo pruebes, es gratis durante toda la Navidad y las rebajas, hasta el treinta y uno de enero. Porque tu opinión nos importa: pruébalo y cuéntanos qué mejorar.",
+          "segments": [
+            [
+              5.49,
+              8.81
+            ],
+            [
+              8.93,
+              10.17
+            ],
+            [
+              10.49,
+              11.83
+            ],
+            [
+              12.13,
+              13.81
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "name": "CTA: fondo rojo; «¿TIENES UN COMERCIO?», «Enlace al formulario en la descripción», botón «COMENTA: ALTA»; al decir «comenta alta» queda solo «Comenta / ALTA» en grande",
+      "duration": 7.0,
+      "still": 4.55,
+      "cues": {
+        "board": 0.1,
+        "btn": 2.81,
+        "link": 1.04,
+        "flash": 0.1,
+        "com": 3.75
+      },
+      "voices": [
+        {
+          "file": "audio/voces/maria21_11.mp3",
+          "who": "maria",
+          "start": 0.1,
+          "duration": 3.312,
+          "text": "Si tienes un comercio, en la descripción tienes el enlace al formulario.",
+          "segments": [
+            [
+              0.14,
+              3.26
+            ]
+          ]
+        },
+        {
+          "file": "audio/voces/maria21_12.mp3",
+          "who": "maria",
+          "start": 3.66,
+          "duration": 1.776,
+          "text": "O comenta alta y te lo enviamos.",
+          "segments": [
+            [
+              3.7,
+              5.3
+            ]
+          ]
+        }
+      ],
+      "talk": [
+        [
+          0.14,
+          3.26
+        ],
+        [
+          3.7,
+          5.3
+        ]
+      ]
+    },
+    {
+      "id": 9,
+      "name": "CIERRE: pantalla roja, logo blanco con rebote, «Escaparate de Tudela», «Publica con tu voz» y «escaparatetudela.es»",
+      "duration": 3.3,
+      "still": 2.0,
+      "cues": {
+        "logo": 0.05,
+        "t1": 0.4,
+        "t2": 0.65,
+        "url": 0.9
+      },
+      "voices": [
+        {
+          "file": "audio/voces/maria21_13.mp3",
+          "who": "maria",
+          "start": 0.1,
+          "duration": 2.592,
+          "text": "Escaparate de Tudela. Publica con tu voz.",
+          "segments": [
+            [
+              0.14,
+              1.28
+            ],
+            [
+              1.6,
+              2.48
+            ]
+          ]
+        }
+      ],
+      "talk": [
+        [
+          0.14,
+          1.28
+        ],
+        [
+          1.6,
+          2.48
+        ]
+      ]
+    }
+  ],
+  "musicMp3": "audio/musica.mp3",
+  "mixWav": "mezcla21.wav",
+  "audioOut": "tmp/video21_con_audio.mp4",
+  "srt": "subtitles21.srt",
+  "subtitledOut": "video21_instagram.mp4",
+  "tiktokOut": "video21_tiktok.mp4",
+  "burnCrf": 23,
+  "burnPreset": "slow",
+  "burnTune": "animation",
+  "_render": [
+    1,
+    2,
+    3,
+    7,
+    8,
+    9
+  ],
+  "_ayuda_voz": "Generado por audio/v21_colocar_voces.py a partir de config21.json (no editar a mano). _render = escenas que cambian respecto a scenes21/."
+}

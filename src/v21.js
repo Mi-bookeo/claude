@@ -889,10 +889,22 @@ S[7] = (t, T, sc) => {
 };
 
 /* ---------- 8) CTA: fondo rojo; «¿TIENES UN COMERCIO?», botón «COMENTA: ALTA», «Enlace al formulario en la descripción» ---------- */
+const TIKTOK = () => CFG && CFG.variant === 'tiktok';
 S[8] = (t, T, sc) => {
-  const c = cues(sc, { board: 0.1, btn: 0.6, link: 1.1, flash: 0.1 });
+  const c = cues(sc, { board: 0.1, btn: 0.6, link: 1.1, flash: 0.1, com: 99 });
+  const tk = TIKTOK();
   let s = `<rect width="${W}" height="${H}" fill="${C.red}"/>` + rays(540, 700, 18, t * 7, C.dred);
   const pulse = 1 + 0.025 * Math.sin(t * 2 * PI * 1.1);
+  // Instagram: al decir «comenta alta» desaparece todo y queda solo «Comenta» / «ALTA» en grande (regla del vídeo 16)
+  if (!tk && t >= c.com) {
+    s += bigT(TX('s8f', 'Comenta'), 540, 470, 180, pop(t, c.com, 0.5), -4);
+    s += strip15(TX('s8g', 'ALTA'), 540, 730, pop(t, c.com + 0.18, 0.5), 3, { size: 230, h: 260, w: 760, fill: C.yel });
+    const u = t - c.com;
+    [[130, 330, 44], [950, 360, 38], [120, 880, 30], [960, 900, 34]].forEach(([x, y, r], i) => {
+      s += sparkle(x, y, r, pop(t, c.com + 0.25 + 0.06 * i, 0.4) * (0.75 + 0.25 * Math.sin(u * 8 + i * 1.7)), i % 2 ? C.yel : '#FFFFFF');
+    });
+    return s;
+  }
   const kb = pop(t, c.board, 0.5);
   let g = `<rect x="-460" y="-170" width="920" height="340" rx="36" transform="translate(16 16)" fill="${INK}"/><rect x="-460" y="-170" width="920" height="340" rx="36" fill="#FFFFFF" ${st21(1.2)}/>`;
   g += `<rect x="-440" y="-150" width="880" height="300" rx="24" fill="none" stroke="${C.red}" stroke-width="${f(SW * 0.6)}" stroke-dasharray="22 14" opacity="0.7"/>`;
@@ -903,12 +915,12 @@ S[8] = (t, T, sc) => {
   const bs = TX('s8c', 'COMENTA: ALTA');
   let bt = `<rect x="-420" y="-88" width="840" height="176" rx="88" transform="translate(12 12)" fill="${INK}"/><rect x="-420" y="-88" width="840" height="176" rx="88" fill="#FFFFFF" ${st21(1.2)}/>`;
   bt += text(bs, 0, 6, { size: fit(bs, 112, 740), fill: C.red, sw: SW * 2, sd: 6 });
-  s += at(540, 800, kbt * press, bt, 1.5);
+  if (!tk) s += at(540, 800, kbt * press, bt, 1.5);
   // enlace al formulario en la descripción
-  const kl = pop(t, c.link, 0.5);
-  s += bigT(TX('s8d', 'Enlace al formulario'), 540, 1040, 80, kl, -1, { sw: SW * 2, sd: 7 });
-  s += bigT(TX('s8e', 'en la descripción'), 540, 1140, 80, pop(t, c.link + 0.12, 0.5), -1, { sw: SW * 2, sd: 7 });
-  s += arrowDown17(540, 1210, 80, pop(t, c.link + 0.3, 0.45), t);
+  const kl = pop(t, c.link, 0.5), ly = tk ? 820 : 1040;   // en TikTok no hay botón: el enlace sube
+  s += bigT(TX('s8d', 'Enlace al formulario'), 540, ly, 80, kl, -1, { sw: SW * 2, sd: 7 });
+  s += bigT(TX('s8e', 'en la descripción'), 540, ly + 100, 80, pop(t, c.link + 0.12, 0.5), -1, { sw: SW * 2, sd: 7 });
+  s += arrowDown17(540, ly + 170, 80, pop(t, c.link + 0.3, 0.45), t);
   // destello
   if (t >= c.flash) {
     const u = t - c.flash;
