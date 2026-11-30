@@ -1,0 +1,15 @@
+Publicar con la voz — timeline (1080x1920, 30 fps)
+escena/plano	inicio_s	fin_s	duracion_s	fotogramas	nombre
+00	0.000	2.500	2.500	75	HOOK: primer plano de dos manos enharinadas amasando sobre el mostrador, móvil al lado con la pantalla encendida y notificación «!» que parpadea; caja roja «¿MANOS OCUPADAS Y / UNA OFERTA POR PUBLICAR? 🎤» con rebote (sin voz)
+01	2.500	11.000	8.500	255	EN PLENA FAENA: María a medio cuerpo, centrada, mirando a cámara; detrás entran viñetas con rebote (manos con harina, caja registradora, cola de clientes) y un teclado de móvil con una cruz roja
+02	11.000	18.000	7.000	210	LA NOVEDAD: María a un lado y un móvil grande al otro con el panel de publicar y el botón rojo grande con micrófono «Publicar con mi voz»; etiqueta «NOVEDAD» con rebote y destello sobre el botón
+03	18.000	31.000	13.000	390	HABLAS Y LISTO: primer plano del móvil, un dedo toca el micrófono, onda de voz, el globo escribe la frase y «y usa mi foto de portada» se resalta en amarillo con destello; María a un lado con la mano abierta hacia el móvil
+04	31.000	42.000	11.000	330	LA IA LO RELLENA: formulario de publicar; los campos se rellenan solos uno a uno con «tic» y check verde (tipo, título, descripción, precio, precio antes tachado, etiqueta, unidades, termina); al final la foto de portada del comercio con «FOTO DE PORTADA» y check; chispas; etiqueta «RELLENADO CON IA»
+05	42.000	50.000	8.000	240	TÚ DECIDES: vista previa de la tarjeta de oferta con la foto de portada; aviso «Revisa y añade más fotos si quieres»; una segunda foto entra con pop (galería de dos); un dedo pulsa «PUBLICAR»; sello «NUNCA SE PUBLICA SOLO» con rebote
+06	50.000	56.000	6.000	180	EL ICONO: pantalla de inicio con aplicaciones genéricas; aparece el icono rojo «Publicar» con micrófono; dos toques consecutivos con destello, contador «1... 2» y la onda de voz que se inicia
+07	56.000	64.000	8.000	240	TODO CON LA VOZ 🆕: pantalla dividida (chat con teclado y puntos suspensivos / botón del micrófono con check); «TODO CON TU VOZ · SOLO PULSAS PUBLICAR», luego «MÁS FÁCIL QUE ESCRIBIR UN WHATSAPP»; después cartel rojo «GRATIS HASTA EL 31 DE ENERO» y «Navidad y rebajas · Tu opinión nos importa»; María sonriendo
+  07-split	56.000	60.400	4.400	132	plano split
+  07-gratis	60.400	64.000	3.600	108	plano gratis
+08	64.000	71.000	7.000	210	CTA: fondo rojo; «¿TIENES UN COMERCIO?», botón blanco «COMENTA: ALTA» y «Enlace al formulario en la descripción»; entrada con rebote y destello
+09	71.000	74.000	3.000	90	CIERRE: pantalla roja, logo blanco con rebote, «Escaparate de Tudela», «Publica con tu voz» y «escaparatetudela.es»
+TOTAL	0.000	74.000
