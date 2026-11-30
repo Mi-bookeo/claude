@@ -18,6 +18,7 @@ BLOCKS = {
     'maria21_8': ['Y si quieres, pones un icono', 'en la pantalla de inicio', 'de tu móvil: dos toques', 'y ya estás dictando.'],
     'maria21_9': ['Ahora lo haces todo con tu voz', 'y solo pulsas publicar.', 'Más fácil que escribir un WhatsApp.'],
     'maria21_10': ['Y para que lo pruebes,', 'es gratis durante toda', 'la Navidad y las rebajas,', 'hasta el 31 de enero.', 'Porque tu opinión nos importa:', 'pruébalo y cuéntanos', 'qué mejorar.'],
+    'maria21_10a': ['Y para que lo pruebes,', 'es gratis durante toda', 'la Navidad y las rebajas,', 'hasta el 31 de enero.'],
     'maria21_11': ['Si tienes un comercio,', 'en la descripción tienes', 'el enlace al formulario.'],
     'maria21_12': ['O comenta ALTA', 'y te lo enviamos.'],
     'maria21_13': ['Escaparate de Tudela.', 'Publica con tu voz.'],

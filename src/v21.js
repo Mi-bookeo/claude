@@ -823,7 +823,8 @@ S[6] = (t, T, sc) => {
   // «1 CLIC: ABRE LA WEB Y GRABA» / «1 CLIC: PUBLICA»
   s += strip15(TX('clic1', '1 CLIC: ABRE LA WEB Y GRABA'), 540, 248, pop(t, c.open, 0.45), -2, { size: 64, h: 96, w: 1000 });
   s += strip15(TX('clic2', '1 CLIC: PUBLICA'), 540, 346, pop(t, c.pub, 0.45), 2, { size: 64, h: 96, w: 700, fill: C.yel });
-  return s;
+  const dy6 = (CFG && CFG.s6dy) || 0;   // story: todo un poco más abajo (zona segura superior)
+  return dy6 ? `<g transform="translate(0 ${dy6})">${s}</g>` : s;
 };
 const pressedAt = (t, t0) => t >= t0 && t < t0 + 0.5;
 
@@ -949,6 +950,55 @@ S[9] = (t, T, sc) => {
   }
   s += whoPill(TX('web', 'escaparatetudela.es'), 540, 1300, pop(t, c.url, 0.5), { size: 54, col: INK });
   [[150, 960, 30], [930, 950, 26], [170, 1250, 18], [910, 1260, 20]].forEach(([x, y, r], i) => { s += sparkle(x, y, r, pop(t, c.t1 + 0.1 * i, 0.4) * (0.75 + 0.25 * Math.sin(t * 8 + i)), i % 2 ? C.yel : '#FFFFFF'); });
+  const dyc = (CFG && CFG.closeDy) || 0;   // story: el cierre sube para dejar libre la franja de subtítulos
+  return dyc ? s.replace(/^(<rect[^>]*\/>)/, `$1<g transform="translate(0 ${dyc})">`) + '</g>' : s;
+};
+
+/* ===================== STORY CORTA «¿Y si pudieras publicar con tu voz y con un clic?» =====================
+   Zonas seguras de las stories: nada importante por encima de y=250 ni por debajo de y=1560; subtítulos y=1250..1550. */
+/* ---------- 30) HOOK: manos amasando; caja roja «¿Y SI PUDIERAS PUBLICAR / TUS OFERTAS SOLO / CON TU VOZ… / Y CON UN CLIC?» ---------- */
+S[30] = (t, T, sc) => {
+  const c = cues(sc, { box: 0.1, l: [0.25, 0.5, 0.8, 1.15], mic: 1.0 });
+  let w = wall21(T, { win: [660, 830, 330, 200] });
+  w += `<rect x="-40" y="1060" width="${W + 80}" height="${H}" fill="#D9B48A" ${st21()}/>`;
+  for (let i = 0; i < 6; i++) w += `<path d="M-40 ${1140 + i * 80} Q540 ${1130 + i * 80} ${W + 40} ${1146 + i * 80}" stroke="#C49A6C" stroke-width="${f(SW * 0.6)}" fill="none"/>`;
+  w += kneading21(420, 1220, T);
+  w += at(880, 1230, 0.74, counterPhone21(t), 12);
+  let s = cam(comicZoom(t, 1.1) * lerp(1, 1.04, t / sc.duration), 560, 1150, w);
+  const kb = pop(t, c.box, 0.5);
+  const L = [[TX('st1', '¿Y SI PUDIERAS PUBLICAR'), '#FFFFFF'], [TX('st2', 'TUS OFERTAS SOLO'), '#FFFFFF'], [TX('st3', 'CON TU VOZ…'), C.yel], [TX('st4', 'Y CON UN CLIC?'), C.yel]];
+  const sz = Math.min(...L.map(([x]) => fit(x, 100, 880)));
+  let g = redSign17(1000, 520, []);
+  L.forEach(([str, col], i) => {
+    const y = -168 + i * 112, off = i === 2 ? -46 : 0;
+    g += at(off, y, pop(t, c.l[i], 0.45), text(str, 0, 0, { size: sz, sw: SW * 2, sd: 6, fill: col }));
+    if (i === 2) g += at(off + measure(str, sz) / 2 + 66, y - 2, pop(t, c.mic, 0.45) * (1 + 0.08 * Math.sin(t * 9)), `<circle cx="5" cy="5" r="50" fill="${INK}"/><circle r="50" fill="${C.yel}" ${st21(0.9)}/>` + mic21(0, -2, 30, '#FFFFFF'), 10 * Math.sin(t * 6));
+  });
+  s += at(540, 590, kb, g, lerp(-6, -2, clamp(kb)));
+  return s;
+};
+/* ---------- 31) PRUÉBALO GRATIS: fondo rojo; «PRUÉBALO GRATIS», «HASTA EL 31 DE ENERO», botón del micro y la web ---------- */
+S[31] = (t, T, sc) => {
+  const c = cues(sc, { t1: 0.1, t2: 2.5, mic: 0.5, url: 1.2, flash: 0.1 });
+  let s = `<rect width="${W}" height="${H}" fill="${C.red}"/>` + rays(540, 860, 18, t * 7, C.dred);
+  const pulse = 1 + 0.025 * Math.sin(t * 2 * PI * 1.1);
+  s += bigT(TX('pg1', 'PRUÉBALO'), 540, 370, 170, pop(t, c.t1, 0.5) * pulse, -4);
+  s += bigT(TX('pg2', 'GRATIS'), 540, 540, 230, pop(t, c.t1 + 0.15, 0.5) * pulse, 3, { fill: C.yel });
+  s += strip15(TX('pg3', 'HASTA EL 31 DE ENERO'), 540, 720, pop(t, c.t2, 0.5), -2, { size: 84, h: 130, w: 900, fill: '#FFFFFF' });
+  s += rings21(540, 930, 105, T, t >= c.mic ? 1 : 0, '#FFFFFF');
+  s += at(540, 930, pop(t, c.mic, 0.5) * (1 + 0.04 * Math.sin(T * 7)), micButton21(105));
+  const ku = pop(t, c.url, 0.5) * (1 + 0.02 * Math.sin(t * 6));
+  const url = TX('web', 'escaparatetudela.es'), us = fit(url, 76, 800), uw = measure(url, us) + 110;
+  s += at(540, 1140, ku, `<rect x="${f(-uw / 2 + 10)}" y="-56" width="${f(uw)}" height="132" rx="66" fill="${INK}"/><rect x="${f(-uw / 2)}" y="-66" width="${f(uw)}" height="132" rx="66" fill="#FFFFFF" ${st21(1.1)}/>` +
+    text(url, 0, 0, { size: us, fill: C.red, sw: SW * 1.6, sd: 5 }), -1.5);
+  if (t >= c.flash) {
+    const u = t - c.flash;
+    if (u < 0.3) s += `<rect width="${W}" height="${H}" fill="#FFFFFF" opacity="${f(0.6 * (1 - u / 0.3))}"/>`;
+    [[110, 330, 46], [970, 360, 40], [100, 760, 30], [990, 900, 36], [150, 1090, 28], [940, 1180, 30]].forEach(([x, y, r], i) => {
+      s += sparkle(x, y, r, pop(t, c.flash + 0.06 * i, 0.4) * (0.75 + 0.25 * Math.sin(u * 8 + i * 1.7)), i % 2 ? C.yel : '#FFFFFF');
+    });
+  }
+  if (t >= c.url) s += flash21(540, 1140, t, c.url, 560, 5);
   return s;
 };
 

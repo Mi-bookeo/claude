@@ -194,11 +194,29 @@ def video_events():
     # 9) ding suave de cierre
     scene9(9)
 
-story_events() if cfg.get('story') else video_events()
+def storycorta_events():
+    # 30) hook: amasado, notificación, whoosh y pops de la caja
+    i = 30; ev('amasado', st(i), -14); ev('notif', st(i) + 0.3, -9); ev('whoosh', at(i, 'box') - 0.12, -6); ev('pop', at(i, 'box') + 0.12, -9)
+    for k, t0 in enumerate(SC[i]['cues']['l']): ev('pop_s', st(i) + t0, -12 - k)
+    ev('ding_c', at(i, 'mic'), -11)
+    # 6) dos toques de pantalla: abrir y grabar · publicar
+    ev('pop', at(6, 'icon'), -7); ev('toque', at(6, 'open'), -4); ev('pop', at(6, 'open'), -9)
+    t = at(6, 'open') + 0.3
+    while t < at(6, 'rec'): ev('onda', t, -22); t += 1.7
+    ev('pop_s', at(6, 'rec'), -12); ev('toque', at(6, 'pub'), -4); ev('pop', at(6, 'pub'), -9); ev('ding_c', at(6, 'done'), -8)
+    # 31) pruébalo gratis: pops, campanilla y ding
+    i = 31; ev('whoosh', st(i) - 0.12, -9); ev('pop', at(i, 't1'), -6); ev('pop', at(i, 't1') + 0.15, -7); ev('ding', at(i, 't1') + 0.2, -9)
+    ev('pop_s', at(i, 'mic'), -11); ev('pop', at(i, 'url'), -6); ev('campanilla', at(i, 'url') + 0.1, -9); ev('pop', at(i, 't2'), -8)
+    scene9(9)
+
+if cfg.get('story') == 'corta': storycorta_events()
+else: story_events() if cfg.get('story') else video_events()
 fx = np.zeros(N)
 for name, t, g in EV:
     s = syn(name); s = s / max(np.abs(s).max(), 1e-9) * 10 ** ((g - 7) / 20)
-    a = int(t * SR); fx[a:a + len(s)] += s[: max(0, N - a)]
+    a = int(t * SR)
+    if a < 0: s = s[-a:]; a = 0   # efecto que empieza antes del vídeo: se recorta
+    fx[a:a + len(s)] += s[: max(0, N - a)]
 synth = sorted(n for n in SYN if n not in SYN_FILE)
 print('efectos desde audio/sfx/:', ', '.join(sorted(SYN_FILE)) or 'ninguno')
 if synth: print('efectos sintetizados con código:', ', '.join(synth))

@@ -1,0 +1,220 @@
+{
+  "title": "Story corta · Publica con tu voz y con un clic",
+  "output": "tmp/story21c_mudo.mp4",
+  "page": "index21.html",
+  "scenesDir": "tmp/story21c_scenes",
+  "stillsDir": "tmp/story21c_stills",
+  "timeline": "tmp/story21c_timeline.txt",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "encoder": {
+    "codec": "libx264",
+    "crf": 18,
+    "preset": "medium",
+    "pix_fmt": "yuv420p"
+  },
+  "_ayuda": "Tiempos en segundos. 'duration' = duración de la escena (ÚNICO sitio donde se fija). 'cues' = momentos de textos y acciones (tiempo local; se recolocan con el audio en la segunda pasada). 'talk' = tramos de boca de María (vacío: boca cerrada; se rellena en la pasada de audio). 'shots' = planos dentro de una escena (cortes secos). 'still' = instante del PNG de stills21/. 'textos' = textos en pantalla. Sin marcas ni nombres reales.",
+  "textos": {
+    "h1": "¿MANOS OCUPADAS Y",
+    "h2": "UNA OFERTA POR PUBLICAR? 🎤",
+    "btnVoz": "Publicar con mi voz",
+    "novedad": "NOVEDAD",
+    "nueva": "Nueva publicación",
+    "frase1": "«Hoy tartas de queso a 12 € en vez",
+    "frase2": "de 17, hasta las 8 de la tarde,",
+    "frase3a": "quedan 10, ",
+    "frase3b": "y usa mi foto de portada",
+    "frase3c": "»",
+    "escuchando": "Escuchando…",
+    "ia": "RELLENADO CON IA",
+    "fTipo": "Tipo",
+    "vTipo": "Oferta",
+    "fTitulo": "Título",
+    "vTitulo": "Tartas de queso",
+    "fDesc": "Descripción",
+    "vDesc1": "Tarta de queso casera, cremosa y",
+    "vDesc2": "recién hecha. ¡Solo hoy y hasta",
+    "vDesc3": "agotar las 10 unidades!",
+    "fPrecio": "Precio",
+    "vPrecio": "12 €",
+    "fAntes": "Precio antes",
+    "vAntes": "17 €",
+    "fEtiqueta": "Etiqueta",
+    "vEtiqueta": "Dulces",
+    "fUnidades": "Unidades",
+    "vUnidades": "10",
+    "fTermina": "Termina",
+    "vTermina": "Hoy a las 20:00",
+    "portada": "FOTO DE PORTADA",
+    "aviso": "Revisa y añade más fotos si quieres",
+    "quedan": "Quedan 10",
+    "hasta": "Hoy hasta las 20:00",
+    "publicar": "PUBLICAR",
+    "sello1": "NUNCA SE",
+    "sello2": "PUBLICA SOLO",
+    "icono": "Publicar",
+    "clic1": "1 CLIC: ABRE LA WEB Y GRABA",
+    "clic2": "1 CLIC: PUBLICA",
+    "publicada": "¡Publicada!",
+    "s7a": "INCLUSO PUEDES",
+    "s7b": "HACERLO TODO CON LA VOZ",
+    "s7c": "MÁS FÁCIL QUE ESCRIBIR",
+    "s7d": "UN WHATSAPP",
+    "chat": "Chat",
+    "ventajas": "PRUEBA TODAS LAS VENTAJAS",
+    "gratis1": "GRATIS HASTA",
+    "gratis2": "EL 31 DE ENERO",
+    "gratis3": "Navidad y rebajas · Tu opinión nos importa",
+    "s8a": "¿TIENES UN",
+    "s8b": "COMERCIO?",
+    "s8c": "COMENTA: ALTA",
+    "s8d": "Enlace al formulario",
+    "s8e": "en la descripción",
+    "marca": "Escaparate de Tudela",
+    "lema": "Publica con tu voz",
+    "web": "escaparatetudela.es",
+    "st1": "¿Y SI PUDIERAS PUBLICAR",
+    "st2": "TUS OFERTAS SOLO",
+    "st3": "CON TU VOZ…",
+    "st4": "Y CON UN CLIC?",
+    "pg1": "PRUÉBALO",
+    "pg2": "GRATIS",
+    "pg3": "HASTA EL 31 DE ENERO"
+  },
+  "scenes": [
+    {
+      "id": 30,
+      "name": "HOOK: manos amasando y móvil con «!»; caja roja «¿Y SI PUDIERAS PUBLICAR / TUS OFERTAS SOLO / CON TU VOZ… / Y CON UN CLIC?»",
+      "duration": 3.0,
+      "still": 2.2,
+      "cues": {
+        "box": 0.1,
+        "l": [
+          0.25,
+          0.5,
+          0.8,
+          1.15
+        ],
+        "mic": 1.0
+      }
+    },
+    {
+      "id": 6,
+      "name": "UN CLIC: icono rojo «Publicar»; 1 clic abre la web y graba; 1 clic en «PUBLICAR»; «¡Publicada!»",
+      "duration": 5.1,
+      "still": 4.6,
+      "cues": {
+        "icon": 0.2,
+        "finger": 0.45,
+        "open": 0.95,
+        "rec": 3.2,
+        "finger2": 3.3,
+        "pub": 3.95,
+        "done": 4.2
+      },
+      "voices": [
+        {
+          "file": "audio/voces/maria21_4.mp3",
+          "who": "maria",
+          "start": 0.75,
+          "duration": 2.592,
+          "text": "Tocas el botón y hablas, con total normalidad.",
+          "segments": [
+            [
+              0.79,
+              1.51
+            ],
+            [
+              1.67,
+              2.15
+            ],
+            [
+              2.29,
+              3.19
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": 31,
+      "name": "PRUÉBALO GRATIS: fondo rojo; «PRUÉBALO GRATIS», «HASTA EL 31 DE ENERO», botón del micro y «escaparatetudela.es»",
+      "duration": 6.967,
+      "still": 6.31,
+      "voices": [
+        {
+          "file": "audio/voces/maria21_10a.mp3",
+          "who": "maria",
+          "start": 0.15,
+          "duration": 6.456,
+          "text": "Y para que lo pruebes, es gratis durante toda la Navidad y las rebajas, hasta el treinta y uno de enero.",
+          "segments": [
+            [
+              0.17,
+              3.49
+            ],
+            [
+              3.61,
+              4.85
+            ],
+            [
+              5.17,
+              6.51
+            ]
+          ]
+        }
+      ],
+      "cues": {
+        "t1": 0.1,
+        "mic": 0.6,
+        "url": 1.3,
+        "flash": 0.1,
+        "t2": 4.32
+      }
+    },
+    {
+      "id": 9,
+      "name": "CIERRE: pantalla roja, logo blanco con rebote, «Escaparate de Tudela», «Publica con tu voz» y «escaparatetudela.es»",
+      "duration": 3.3,
+      "still": 2.0,
+      "cues": {
+        "logo": 0.05,
+        "t1": 0.4,
+        "t2": 0.65,
+        "url": 0.9
+      },
+      "voices": [
+        {
+          "file": "audio/voces/maria21_13.mp3",
+          "who": "maria",
+          "start": 0.1,
+          "duration": 2.592,
+          "text": "Escaparate de Tudela. Publica con tu voz.",
+          "segments": [
+            [
+              0.14,
+              1.28
+            ],
+            [
+              1.6,
+              2.48
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "story": "corta",
+  "musicMp3": "audio/musica.mp3",
+  "mixWav": "mezcla21_storycorta.wav",
+  "audioOut": "tmp/story21c_con_audio.mp4",
+  "srt": "subtitles21_storycorta.srt",
+  "subtitledOut": "video21_story_corta.mp4",
+  "burnCrf": 23,
+  "burnPreset": "slow",
+  "burnTune": "animation",
+  "s6dy": 70,
+  "closeDy": -90,
+  "_ayuda_voz": "Generado por audio/v21_story_corta.py (no editar a mano)."
+}
