@@ -364,7 +364,7 @@ S[3] = (t, T, sc) => {
   return cam(comicZoom(t, 1.06), 540, 800, s);
 };
 
-/* ---------- 4) ANTES DE SALIR: silueta de espaldas con el móvil, lupa en la pantalla; tienda a lo lejos ---------- */
+/* ---------- 4) ANTES DE SALIR: persona de espaldas con el móvil, lupa en la pantalla; tienda a lo lejos ---------- */
 S[4] = (t, T, sc) => {
   const c = cues(sc, { t1: 0.2, path: 0.3, t2: 2.2, lupa: 2.4 });
   let w = `<rect x="-200" y="-200" width="${W + 400}" height="1000" fill="${K.sky}"/>`;
@@ -380,14 +380,41 @@ S[4] = (t, T, sc) => {
   w += `<path d="${pd}" fill="none" stroke="${K.path}" stroke-width="70" stroke-linecap="round" opacity="0.35" pathLength="100" stroke-dasharray="${f(100 * kp)} 200"/>`;
   if (kp > 0) w += `<path d="${pd}" fill="none" stroke="${K.red}" stroke-width="16" stroke-linecap="round" stroke-dasharray="0.01 4" pathLength="100" stroke-dashoffset="${f(-T * 3)}" opacity="${f(kp)}"/>`;
   w += at(840, 790, pop(t, c.path + 0.9, 0.45), `<path d="M0 -10 L-26 -48 H26 Z" fill="${K.red}" ${st(0.6)}/>`);
-  // silueta de espaldas (sin rasgos)
-  const sil = '#3E3838', silL = '#544C4C', bob = 4 * Math.sin(T * 1.6);
-  let p = `<path d="M210 1920 L220 1120 Q230 1000 400 985 Q570 1000 580 1120 L590 1920 Z" fill="${sil}" ${st(1.1)}/>`;
-  p += `<path d="M360 990 L360 940 H440 L440 990 Z" fill="${sil}" ${st(1)}/>`;
-  p += `<ellipse cx="400" cy="860" rx="92" ry="102" fill="${sil}" ${st(1.1)}/>`;
-  p += `<path d="M330 800 Q400 760 470 800" stroke="${silL}" stroke-width="14" fill="none" stroke-linecap="round"/>`;
+  // persona de espaldas, con el estilo de los personajes de la serie (melena castaña ondulada, chaqueta verde,
+  // bolso cruzado; piel #F6C9A0). Sin cara: solo se ve de espaldas.
+  const P4 = { hair: '#8A5532', hairS: '#653A1F', hairL: '#B07A4E', jac: '#3C9D5D', jacS: '#2C7A47', jacL: '#52B272',
+    bag: '#A9743F', bagS: '#7E5328', skin: '#F6C9A0', skinS: '#E9B88F' };
+  const bob = 4 * Math.sin(T * 1.6), sway = 1.2 * Math.sin(T * 1.1);
+  const limbP = (d, wd, col) => `<path d="${d}" stroke="${INK}" stroke-width="${f(wd + SW * 2.2)}" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" stroke="${col}" stroke-width="${wd}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+  let p = '';
+  // brazo izquierdo colgando
+  p += limbP('M248 1080 Q215 1260 205 1520', 96, P4.jacS);
+  // espalda: chaqueta verde con costura central, sombra lateral y bajo
+  const back = 'M188 1920 L196 1170 Q204 1022 400 996 Q596 1022 604 1170 L612 1920 Z';
+  p += `<path d="${back}" fill="${P4.jac}"/><path d="M196 1170 Q204 1022 300 1004 Q262 1100 262 1920 H188 Z" fill="${P4.jacS}"/>`;
+  p += `<path d="M540 1030 Q585 1060 596 1150 L604 1920 H570 Q572 1200 540 1030 Z" fill="${P4.jacL}" opacity="0.6"/>`;
+  p += `<path d="${back}" fill="none" ${st(1.1)}/>`;
+  p += `<path d="M400 1110 V1920" stroke="${P4.jacS}" stroke-width="7" stroke-linecap="round"/>`;
+  p += `<path d="M215 1420 Q400 1445 585 1420" stroke="${P4.jacS}" stroke-width="8" fill="none" stroke-linecap="round"/>`;
+  // cuello de la chaqueta
+  p += `<path d="M318 1012 Q400 1046 482 1012 L474 990 Q400 1012 326 990 Z" fill="${P4.jacS}" ${st(0.8)}/>`;
+  // cuello (piel) y orejas
+  p += `<rect x="362" y="930" width="76" height="86" rx="18" fill="${P4.skinS}" ${st(0.9)}/>`;
+  [[312, 868, -1], [488, 868, 1]].forEach(([x, y]) => { p += `<ellipse cx="${x}" cy="${y}" rx="20" ry="30" fill="${P4.skin}" ${st(0.8)}/>`; });
+  // cabeza (nuca) y melena larga ondulada que cae sobre los hombros
+  p += `<ellipse cx="400" cy="858" rx="94" ry="104" fill="${P4.skin}" ${st(1)}/>`;
+  const hs = 5.8, hx0 = 400 - 190 * hs, hy0 = 748 - 53 * hs;
+  const hairD = 'M190 50 Q167 51 169.5 72 Q164 80 168.6 88 Q163.4 96 168 104 Q163.6 112 169.2 119.4 Q176 125 182.4 118.6 Q186 122 190 119.6 Q194 122 197.6 118.6 Q204 125 210.8 119.4 Q216.4 112 212 104 Q216.6 96 211.4 88 Q216 80 210.5 72 Q213 51 190 50Z';
+  let hg = `<path d="${hairD}" fill="${P4.hair}" stroke="${INK}" stroke-width="${f(SW * 1.05 / hs)}" stroke-linejoin="round"/>`;
+  hg += `<path d="M190 56 Q186 80 187 116 M178 62 Q173 84 175.5 114 M202 62 Q207 84 204.5 114" stroke="${P4.hairS}" stroke-width="${f(1.1)}" fill="none" stroke-linecap="round"/>`;
+  hg += `<path d="M182 57 Q177.6 62 177 70 M197 56.4 Q203.4 59.6 204.6 67 M172.6 92 Q170.6 98 173 103 M207.4 92 Q209.4 98 207 103" stroke="${P4.hairL}" stroke-width="${f(1.5)}" fill="none" stroke-linecap="round"/>`;
+  p += `<g transform="rotate(${f(sway)} 400 760)"><g transform="translate(${f(hx0)} ${f(hy0)}) scale(${hs})">${hg}</g></g>`;
+  // bolso cruzado: correa del hombro derecho a la cadera izquierda
+  p += limbP('M548 1030 L230 1560', 20, P4.bagS);
+  p += `<path d="M548 1030 L230 1560" stroke="${P4.bag}" stroke-width="7" stroke-linecap="round"/>`;
   // brazo derecho levantado hacia el móvil
-  p += `<path d="M540 1060 Q650 1150 670 1010" stroke="${INK}" stroke-width="${f(78 + SW * 2)}" fill="none" stroke-linecap="round"/><path d="M540 1060 Q650 1150 670 1010" stroke="${silL}" stroke-width="78" fill="none" stroke-linecap="round"/>`;
+  p += limbP('M548 1070 Q660 1200 676 1105', 84, P4.jac);
+  p += `<path d="M638 1128 Q670 1116 700 1126" stroke="${INK}" stroke-width="${f(SW)}" fill="none" stroke-linecap="round"/>`;
   // móvil en la mano (vemos la pantalla por encima del hombro)
   const kl = pop(t, c.lupa, 0.5);
   const scr = (x, y, w2, h2) => {
@@ -399,7 +426,10 @@ S[4] = (t, T, sc) => {
     return q;
   };
   p += at(690, 900, 1, phone22(-95, -165, 190, 330, scr, { sw: 0.8 }), 8);
-  p += `<ellipse cx="672" cy="1000" rx="44" ry="36" fill="${silL}" ${st(0.9)}/>`;
+  // mano que sujeta el móvil (dedos por el borde)
+  p += `<path d="M636 1100 Q628 1060 652 1048 Q700 1036 718 1066 Q726 1104 698 1118 Z" fill="${P4.skin}" ${st(0.9)}/>`;
+  [[602, 930], [606, 975]].forEach(([x, y]) => { p += `<ellipse cx="${x}" cy="${y}" rx="16" ry="22" fill="${P4.skin}" ${st(0.8)}/>`; });
+  [[778, 940], [780, 985]].forEach(([x, y]) => { p += `<ellipse cx="${x}" cy="${y}" rx="15" ry="20" fill="${P4.skin}" ${st(0.8)}/>`; });
   w += `<g transform="translate(0 ${f(bob)})">${p}</g>`;
   if (t >= c.lupa) w += flash22(690, 900, t, c.lupa, 170, 5);
   let s = cam(comicZoom(t, 1.08) * lerp(1, 1.04, t / sc.duration), 540, 900, w);
@@ -613,5 +643,12 @@ window.init = async function (cfg, fonts, logos) {
 window.renderFrame = function (sceneId, t, T) {
   uid = 0;
   const sc = CFG.scenes.find(s => s.id === sceneId);
-  document.getElementById('dyn').innerHTML = S[sceneId](t, T, sc);
+  let out = S[sceneId](t, T, sc);
+  // story: la imagen se reduce (storyFit = [escala, y fija]) para dejar libre la franja de subtítulos de la story
+  if (CFG.storyFit) {
+    const [k, y0] = CFG.storyFit;
+    const back = sceneId >= 8 ? `<rect width="${W}" height="${H}" fill="${C.red}"/>` : bg22();
+    out = back + `<g transform="translate(540 ${y0}) scale(${k}) translate(-540 ${-y0})">${out}</g>`;
+  }
+  document.getElementById('dyn').innerHTML = out;
 };

@@ -1,0 +1,210 @@
+{
+  "title": "Story · 8 de cada 10",
+  "output": "tmp/story22_mudo.mp4",
+  "page": "index22.html",
+  "scenesDir": "tmp/story22_scenes",
+  "stillsDir": "tmp/story22_stills",
+  "timeline": "tmp/story22_timeline.txt",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "encoder": {
+    "codec": "libx264",
+    "crf": 18,
+    "preset": "medium",
+    "pix_fmt": "yuv420p"
+  },
+  "_ayuda": "Tiempos en segundos. 'duration' = duración de la escena (ÚNICO sitio donde se fija). 'cues' = momentos de textos y acciones (tiempo local; se recolocan con el audio en la segunda pasada). 'still' = instante del PNG de stills22/. 'textos' y 'datos' = lo que sale en pantalla. Sin personajes. Datos: Irache (2024) y Shopfully, The State of Shopping 2026; no añadir otros.",
+  "datos": {
+    "navarra": 83,
+    "edad4665": 94,
+    "menores30": 61,
+    "espana": 72,
+    "europa": 56
+  },
+  "textos": {
+    "h1": "8 DE CADA 10 EN NAVARRA",
+    "h2": "PREFIEREN LA TIENDA DE SU LOCALIDAD",
+    "navarra": "NAVARRA",
+    "tudela": "Tudela",
+    "d1": "prefieren comprar en el comercio",
+    "d2": "de su localidad antes",
+    "d3": "que por internet",
+    "igual": "a igualdad de precio",
+    "fIrache": "Fuente: Irache, 2024",
+    "edades": "POR EDADES",
+    "b1": "46–65 años",
+    "b2": "Menores de 30",
+    "s3a": "7 DE CADA 10 ESPAÑOLES",
+    "s3b": "INVESTIGAN EN INTERNET",
+    "s3c": "ANTES DE COMPRAR",
+    "espana": "España",
+    "europa1": "Media",
+    "europa2": "europea",
+    "fShop": "Fuente: Shopfully, The State of Shopping 2026",
+    "s4a": "QUIEREN COMPRAR EN TU TIENDA…",
+    "s4b": "PERO ANTES MIRAN EL MÓVIL",
+    "tienda": "TIENDA",
+    "buscar": "Buscar…",
+    "s5a": "SI TU OFERTA SOLO ESTÁ",
+    "s5b": "EN EL ESCAPARATE, NO LA VEN",
+    "oferta": "2x1",
+    "sinRes": "Sin resultados",
+    "tOferta": "OFERTA",
+    "tNovedad": "NOVEDAD",
+    "tEvento": "EVENTO",
+    "g1": "PRUÉBALO GRATIS",
+    "g2": "HASTA EL 31 DE ENERO",
+    "s8a": "¿TIENES UN",
+    "s8b": "COMERCIO?",
+    "s8c": "COMENTA: ALTA",
+    "s8d": "Enlace al formulario",
+    "s8e": "en la descripción",
+    "marca": "Escaparate de Tudela",
+    "lema": "Tus ofertas, donde ellos miran",
+    "web": "escaparatetudela.es"
+  },
+  "scenes": [
+    {
+      "id": 0,
+      "name": "HOOK: fila de 10 bolsas de compra; 8 se iluminan en rojo una a una con pop y 2 quedan grises; caja roja «8 DE CADA 10 EN NAVARRA» / «PREFIEREN LA TIENDA DE SU LOCALIDAD» con rebote (sin voz)",
+      "duration": 2.5,
+      "still": 2.0,
+      "cues": {
+        "bags": 0.0,
+        "lit": [
+          0.2,
+          0.33,
+          0.46,
+          0.59,
+          0.72,
+          0.85,
+          0.98,
+          1.11
+        ],
+        "box": 0.1,
+        "l1": 0.25,
+        "l2": 0.5
+      }
+    },
+    {
+      "id": 1,
+      "name": "EL DATO DE NAVARRA: mapa estilizado de Navarra detrás con punto en Tudela; contador 0 → 83 %; 10 bolsas (8 rojas); «prefieren comprar en el comercio de su localidad antes que por internet» y «a igualdad de precio»; «Fuente: Irache, 2024»",
+      "duration": 8.5,
+      "still": 6.0,
+      "cues": {
+        "map": 0.0,
+        "dot": 0.5,
+        "count": [
+          0.3,
+          2.3
+        ],
+        "bags": 0.2,
+        "d": [
+          2.4,
+          2.6,
+          2.8
+        ],
+        "igual": 3.6,
+        "src": 1.0
+      },
+      "voices": [
+        {
+          "file": "audio/voces/narradora22_1.mp3",
+          "who": "narradora",
+          "start": 0.15,
+          "duration": 7.776,
+          "text": "En Navarra, más de ocho de cada diez personas prefieren comprar en el comercio de su localidad antes que por internet, a igualdad de precio.",
+          "segments": [
+            [
+              0.19,
+              7.75
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "name": "PRUÉBALO GRATIS: cartel rojo con letras blancas «PRUÉBALO GRATIS / HASTA EL 31 DE ENERO»; destello y confeti de estrellas",
+      "duration": 3.567,
+      "still": 1.6,
+      "cues": {
+        "sign": 0.1,
+        "l2": 0.35,
+        "flash": 0.2
+      },
+      "voices": [
+        {
+          "file": "audio/voces/narradora22_7.mp3",
+          "who": "narradora",
+          "start": 0.15,
+          "duration": 2.808,
+          "text": "Y puedes probarlo gratis hasta el treinta y uno de enero.",
+          "segments": [
+            [
+              0.21,
+              2.79
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "name": "CIERRE: pantalla roja, logo blanco con rebote, «Escaparate de Tudela», «Tus ofertas, donde ellos miran» y «escaparatetudela.es»",
+      "duration": 4.6,
+      "still": 2.0,
+      "cues": {
+        "logo": 0.05,
+        "t1": 0.4,
+        "t2": 0.65,
+        "url": 0.9
+      },
+      "voices": [
+        {
+          "file": "audio/voces/narradora22_10.mp3",
+          "who": "narradora",
+          "start": 0.1,
+          "duration": 3.912,
+          "text": "Escaparate de Tudela. Tus ofertas, donde ellos miran.",
+          "segments": [
+            [
+              0.16,
+              1.46
+            ],
+            [
+              1.72,
+              2.52
+            ],
+            [
+              2.66,
+              3.8
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "musicMp3": "audio/musica22.mp3",
+  "mixWav": "mezcla22_story.wav",
+  "audioOut": "tmp/story22_con_audio.mp4",
+  "ass": "subtitles22_story.ass",
+  "subtitledOut": "video22_story.mp4",
+  "tiktokOut": "video22_tiktok.mp4",
+  "burnCrf": 23,
+  "burnPreset": "slow",
+  "burnTune": "animation",
+  "_render": [
+    0,
+    1,
+    7,
+    9
+  ],
+  "_ayuda_voz": "Generado por audio/v22_colocar_voces.py a partir de config22.json (no editar a mano). _render = escenas que cambian respecto a scenes22/.",
+  "story": true,
+  "storyFit": [
+    0.82,
+    505
+  ]
+}
