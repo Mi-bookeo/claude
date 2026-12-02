@@ -1,0 +1,13 @@
+8 de cada 10 — timeline (1080x1920, 30 fps)
+escena/plano	inicio_s	fin_s	duracion_s	fotogramas	nombre
+00	0.000	2.500	2.500	75	HOOK: fila de 10 bolsas de compra; 8 se iluminan en rojo una a una con pop y 2 quedan grises; caja roja «8 DE CADA 10 EN NAVARRA» / «PREFIEREN LA TIENDA DE SU LOCALIDAD» con rebote (sin voz)
+01	2.500	11.000	8.500	255	EL DATO DE NAVARRA: mapa estilizado de Navarra detrás con punto en Tudela; contador 0 → 83 %; 10 bolsas (8 rojas); «prefieren comprar en el comercio de su localidad antes que por internet» y «a igualdad de precio»; «Fuente: Irache, 2024»
+02	11.000	19.000	8.000	240	POR EDADES: dos barras verticales con rebote, «46–65 años · 94 %» (roja) y «Menores de 30 · 61 %» (amarilla), números contando; «Fuente: Irache, 2024»
+03	19.000	28.000	9.000	270	PERO MIRAN EN INTERNET: donut que se rellena hasta 72 % con lupa y móvil en el centro; barra pequeña «Media europea 56 %»; «7 DE CADA 10 ESPAÑOLES INVESTIGAN EN INTERNET ANTES DE COMPRAR»; «Fuente: Shopfully, The State of Shopping 2026»
+04	28.000	34.000	6.000	180	ANTES DE SALIR: silueta genérica de espaldas con un móvil en la mano y una lupa que aparece en la pantalla; a lo lejos una tienda con rótulo «TIENDA» y un camino punteado; «QUIEREN COMPRAR EN TU TIENDA… PERO ANTES MIRAN EL MÓVIL»
+05	34.000	42.000	8.000	240	SI NO ESTÁ, NO LA VEN: pantalla dividida; izquierda escaparate con «2x1» y móvil vacío «Sin resultados» con lupa e interrogación; derecha el mismo escaparate y el móvil con la tarjeta «2x1» y check verde; «SI TU OFERTA SOLO ESTÁ EN EL ESCAPARATE, NO LA VEN»
+06	42.000	50.000	8.000	240	ESCAPARATE DE TUDELA: logo pequeño arriba; móvil grande con la pantalla de Escaparate de Tudela; tarjetas de oferta, novedad y evento entran desde abajo con rebote; iconos de notificación salen hacia móviles pequeños de clientes (sin caras)
+07	50.000	55.000	5.000	150	PRUÉBALO GRATIS: cartel rojo con letras blancas «PRUÉBALO GRATIS / HASTA EL 31 DE ENERO»; destello y confeti de estrellas
+08	55.000	62.000	7.000	210	CTA: fondo rojo; «¿TIENES UN COMERCIO?», botón blanco «COMENTA: ALTA» y «Enlace al formulario en la descripción»; entrada con rebote y destello
+09	62.000	65.000	3.000	90	CIERRE: pantalla roja, logo blanco con rebote, «Escaparate de Tudela», «Tus ofertas, donde ellos miran» y «escaparatetudela.es»
+TOTAL	0.000	65.000
