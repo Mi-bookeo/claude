@@ -1,0 +1,13 @@
+Se acabó comprar a ciegas — timeline (1080x1920, 30 fps)
+escena/plano	inicio_s	fin_s	duracion_s	fotogramas	nombre
+00	0.000	2.500	2.500	75	HOOK: calle; silueta andando con una venda en los ojos y las manos extendidas; aparece un móvil en su mano, la venda se desintegra y la silueta levanta la cabeza; caja roja «SE ACABÓ COMPRAR A CIEGAS» con rebote (sin voz)
+01	2.500	8.000	5.500	165	A TIRO HECHO: la silueta sale de casa con el móvil en una mano y la lista de la compra en la otra y camina rápido en línea recta hasta la tienda (rótulo «TIENDA») por una flecha de trayecto; «YA NO SALEN A VER QUÉ ENCUENTRAN. SALEN A TIRO HECHO»
+02	8.000	16.000	8.000	240	EL 97 %: contador gigante 0 → 97 %; «de los consumidores españoles»; etiqueta con cartel de oferta «las promociones, clave al decidir qué comprar»; cartelitos «%» y «2x1» saltando alrededor; «Fuente: Shopfully, The State of Shopping 2025»
+03	16.000	24.000	8.000	240	EL 43 %: donut que se rellena hasta 43 % con un móvil en el centro; lista con checks que se marcan uno a uno; «PLANIFICAN SUS COMPRAS MIRANDO CANALES DIGITALES»; «Fuente: Shopfully y NielsenIQ»
+04	24.000	31.000	7.000	210	ELECTRÓNICA: auriculares y móvil; barra horizontal que crece hasta 91 %; «EN ELECTRÓNICA, EL 91 % BUSCA INFO ANTES DE COMPRAR»; «Fuente: YouGov y Shopfully, 2025»
+05	31.000	38.000	7.000	210	LA OFERTA INVISIBLE: pantalla dividida; izquierda escaparate con «2x1» y móvil con la pantalla vacía, la silueta pasa de largo hacia otra tienda; derecha el mismo escaparate, el móvil muestra la tarjeta «2x1» con check verde y la silueta entra; «SI NO VEN TU OFERTA EN EL MÓVIL, NI SABEN QUE LA TIENES»
+06	38.000	47.000	9.000	270	EL ESCAPARATE LLEGA A SU BOLSILLO: logo pequeño arriba; móvil grande de Escaparate de Tudela con tarjetas de oferta, novedad y evento que entran desde abajo con rebote; líneas punteadas hacia los móviles en los bolsillos de cuatro siluetas, que se giran hacia la tienda «TU TIENDA», que se ilumina; «TU ESCAPARATE, EN SU MÓVIL»
+07	47.000	52.000	5.000	150	PRUÉBALO GRATIS: cartel rojo con letras blancas «PRUÉBALO GRATIS / HASTA EL 31 DE ENERO»; destello y confeti de estrellas
+08	52.000	59.000	7.000	210	CTA: fondo rojo; «¿TIENES UN COMERCIO?», botón blanco «COMENTA: ALTA» y «Enlace al formulario en la descripción»; entrada con rebote y destello
+09	59.000	62.000	3.000	90	CIERRE: pantalla roja, logo blanco con rebote, «Escaparate de Tudela», «Tu escaparate, en su móvil. Su compra, en tu tienda.» y «escaparatetudela.es»
+TOTAL	0.000	62.000
