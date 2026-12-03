@@ -93,6 +93,103 @@ function tree24(cx, base, h, T) {
   return s;
 }
 
+/* ===================== SALÓN NAVIDEÑO: chimenea encendida, calcetines, guirnalda, corona y árbol ===================== */
+// guirnalda de pino (bolitas verdes) con bombillas, entre (x0,y) y (x1,y) con caída sag
+function pine24(x0, x1, y, sag, T, o = {}) {
+  let s = '';
+  const n = Math.round((x1 - x0) / 22);
+  for (let k = 0; k < 2; k++) for (let i = 0; i <= n; i++) {
+    const q = i / n, x = lerp(x0, x1, q), yy = y + sag * 4 * q * (1 - q) + (hash(i * 3.3) - 0.5) * 10;
+    const r = (o.r || 24) * (0.8 + 0.4 * hash(i * 1.7 + k));
+    s += k ? `<circle cx="${f(x)}" cy="${f(yy - 4)}" r="${f(r * 0.7)}" fill="#3FA06A"/>` : `<circle cx="${f(x)}" cy="${f(yy)}" r="${f(r)}" fill="#1F6B45" stroke="${INK}" stroke-width="${f(SW * 0.5)}"/>`;
+  }
+  for (let i = 0; i < n; i += 3) {
+    const q = (i + 1.5) / n, x = lerp(x0, x1, q), yy = y + sag * 4 * q * (1 - q) + 6, g = 0.55 + 0.45 * Math.sin(T * 3 + i);
+    const col = N24.bulb[(i / 3 + (o.off || 0)) % 5 | 0];
+    s += `<circle cx="${f(x)}" cy="${f(yy)}" r="${f(22 * g)}" fill="${col}" opacity="${f(0.3 * g)}"/><circle cx="${f(x)}" cy="${f(yy)}" r="8" fill="${col}" stroke="${INK}" stroke-width="2.5"/>`;
+  }
+  if (o.bows) o.bows.forEach(q => {
+    const x = lerp(x0, x1, q), yy = y + sag * 4 * q * (1 - q);
+    s += `<path d="M${f(x)} ${f(yy)} l-34 -20 v40 Z M${f(x)} ${f(yy)} l34 -20 v40 Z M${f(x)} ${f(yy)} l-16 44 M${f(x)} ${f(yy)} l18 42" fill="${C.red}" stroke="${INK}" stroke-width="${f(SW * 0.55)}" stroke-linejoin="round"/><circle cx="${f(x)}" cy="${f(yy)}" r="9" fill="${C.red}" ${st(0.5)}/>`;
+  });
+  return s;
+}
+function stocking24(x, y, col, cuff, T, i) {
+  const sw = 4 * Math.sin(T * 1.3 + i);
+  const d = 'M-30 0 H30 V120 Q30 150 0 158 L-52 172 Q-82 176 -84 150 Q-86 128 -60 120 L-30 110 Z';
+  return `<g transform="translate(${f(x)} ${f(y)}) rotate(${f(sw)})"><path d="M0 -14 V0" stroke="${INK}" stroke-width="3"/><path d="${d}" fill="${col}" ${st(0.8)}/>` +
+    `<path d="M-38 120 Q-60 124 -64 146" fill="none" stroke="#FFFFFF" stroke-width="6" opacity="0.5" stroke-linecap="round"/>` +
+    `<rect x="-38" y="-4" width="76" height="34" rx="12" fill="${cuff}" ${st(0.7)}/>` +
+    `<path d="${starPath(12, 5, 5)}" transform="translate(0 70)" fill="${N24.gold}" ${st(0.4)}/></g>`;
+}
+function flames24(cx, by, T, sc = 1) {
+  let s = '';
+  [[-46, 0.75, 0], [0, 1, 1.3], [44, 0.8, 2.6]].forEach(([dx, h, ph]) => {
+    const k = 1 + 0.12 * Math.sin(T * 9 + ph) + 0.06 * Math.sin(T * 15 + ph * 2), hh = 150 * h * k * sc, ww = 46 * h * sc, wob = 8 * Math.sin(T * 7 + ph);
+    const F = (w2, h2, col) => `<path d="M${f(cx + dx - w2)} ${f(by)} Q${f(cx + dx - w2 * 1.2)} ${f(by - h2 * 0.5)} ${f(cx + dx + wob)} ${f(by - h2)} Q${f(cx + dx + w2 * 1.2)} ${f(by - h2 * 0.5)} ${f(cx + dx + w2)} ${f(by)} Z" fill="${col}"/>`;
+    s += F(ww, hh, '#FF6A2A') + F(ww * 0.68, hh * 0.72, '#FFB02E') + F(ww * 0.38, hh * 0.45, '#FFF0A0');
+  });
+  return s;
+}
+// salón completo (coordenadas de pantalla 1080x1920). o.fx = centro de la chimenea, o.tree = [x, base, alto]
+function salon24(T, o = {}) {
+  const fx = o.fx || 640, id = 'sl' + (uid++);
+  let s = `<defs><pattern id="${id}p" width="120" height="120" patternUnits="userSpaceOnUse"><rect width="120" height="120" fill="#1D5A45"/><rect width="60" height="120" fill="#22664F"/>` +
+    `<path d="M30 48 l8 12 -8 12 -8 -12 Z M90 108 l8 12 -8 12 -8 -12 Z M90 -12 l8 12 -8 12 -8 -12 Z" fill="${N24.gold}" opacity="0.55"/></pattern>` +
+    `<radialGradient id="${id}g" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#FFB347" stop-opacity="0.55"/><stop offset="1" stop-color="#FFB347" stop-opacity="0"/></radialGradient></defs>`;
+  // pared con papel pintado, zócalo de madera y suelo
+  s += `<rect x="-300" y="-300" width="${W + 600}" height="1450" fill="url(#${id}p)"/>`;
+  s += `<rect x="-300" y="1080" width="${W + 600}" height="330" fill="#7A3E22"/><rect x="-300" y="1080" width="${W + 600}" height="22" fill="#5A2C17"/>`;
+  for (let x = -40; x < W + 40; x += 180) s += `<rect x="${x + 20}" y="1130" width="140" height="230" rx="8" fill="#8C4A2A" stroke="#5A2C17" stroke-width="5"/>`;
+  s += `<rect x="-300" y="1395" width="${W + 600}" height="700" fill="#B9774A"/>`;
+  for (let i = 0; i < 6; i++) s += `<path d="M-300 ${1395 + i * 90} H${W + 300}" stroke="#8E5532" stroke-width="5"/>`;
+  for (let i = 0; i < 12; i++) s += `<path d="M${(i * 167 + (i % 2) * 80) % (W + 200) - 100} ${1395 + (i % 6) * 90} v90" stroke="#8E5532" stroke-width="4"/>`;
+  s += `<path d="M-300 1395 H${W + 300}" stroke="${INK}" stroke-width="${f(SW * 0.8)}"/>`;
+  // corona en la pared
+  if (o.wreath !== false) {
+    const [wx, wy] = o.wreath || [130, 560];
+    let wr = `<circle r="92" fill="none" stroke="${INK}" stroke-width="${f(46 + SW * 1.4)}"/><circle r="92" fill="none" stroke="#1F6B45" stroke-width="46"/>`;
+    for (let i = 0; i < 16; i++) { const a = i * PI / 8; wr += `<circle cx="${f(Math.cos(a) * 92)}" cy="${f(Math.sin(a) * 92)}" r="16" fill="#3FA06A"/>`; }
+    [0.3, 1.5, 2.6, 3.8, 5.0].forEach((a, i) => { wr += `<circle cx="${f(Math.cos(a) * 96)}" cy="${f(Math.sin(a) * 96)}" r="11" fill="${i % 2 ? N24.gold : C.red}" ${st(0.4)}/>`; });
+    wr += `<path d="M0 92 l-40 -24 v48 Z M0 92 l40 -24 v48 Z M0 92 l-20 56 M0 92 l22 54" fill="${C.red}" stroke="${INK}" stroke-width="${f(SW * 0.6)}" stroke-linejoin="round"/>`;
+    s += `<path d="M${wx} ${wy - 92} V${wy - 170}" stroke="${C.red}" stroke-width="8"/>` + at(wx, wy, 1, wr, 2 * Math.sin(T * 1.2));
+  }
+  // resplandor del fuego
+  s += `<ellipse cx="${fx}" cy="1300" rx="${f(560 + 20 * Math.sin(T * 7))}" ry="460" fill="url(#${id}g)"/>`;
+  // chimenea de ladrillo con repisa crema
+  const L = fx - 210, R = fx + 210;
+  s += `<rect x="${L + 10}" y="950" width="420" height="450" fill="${INK}"/><rect x="${L}" y="940" width="420" height="455" fill="#B5533C" ${st(1)}/>`;
+  for (let r = 0; r < 9; r++) for (let k = -1; k < 8; k++) { const bx = L + k * 60 + (r % 2) * 30; if (bx > L - 30 && bx < R) s += `<rect x="${f(Math.max(L + 4, bx + 3))}" y="${946 + r * 50}" width="${f(Math.min(54, R - 4 - Math.max(L + 4, bx + 3)))}" height="44" fill="#C4644A"/>`; }
+  s += `<path d="M${fx - 130} 1335 V1150 Q${fx - 130} 1060 ${fx} 1060 Q${fx + 130} 1060 ${fx + 130} 1150 V1335 Z" fill="#2A1A14" ${st(1)}/>`;
+  // troncos y fuego
+  s += `<rect x="${fx - 100}" y="1290" width="200" height="34" rx="16" fill="#7A4A2A" ${st(0.7)} transform="rotate(-6 ${fx} 1307)"/><rect x="${fx - 95}" y="1300" width="190" height="32" rx="15" fill="#8B5A3C" ${st(0.7)} transform="rotate(7 ${fx} 1316)"/>`;
+  s += flames24(fx, 1300, T);
+  s += `<rect x="${fx - 106}" y="1296" width="212" height="10" rx="5" fill="#FF6A2A" opacity="${f(0.6 + 0.3 * Math.sin(T * 11))}"/>`;
+  [0, 1, 2, 3, 4].forEach(i => { const u = (T * 0.9 + i * 0.37) % 1.4; if (u < 1) s += `<circle cx="${f(fx + (hash(i) - 0.5) * 120 + 14 * Math.sin(T * 5 + i))}" cy="${f(1250 - u * 180)}" r="${f(4 * (1 - u))}" fill="#FFD45A"/>`; });
+  // repisa, hogar y guirnalda con calcetines
+  s += `<rect x="${L - 44}" y="908" width="508" height="46" rx="8" fill="#F3E6CF" ${st(1)}/><rect x="${L - 30}" y="952" width="480" height="14" fill="#D9C7A6" ${st(0.5)}/>`;
+  s += `<rect x="${L - 30}" y="1335" width="480" height="60" fill="#E2D2B4" ${st(1)}/>`;
+  // velas y cascanueces sencillo encima de la repisa
+  [[L + 20, 70], [L + 60, 100], [R - 40, 85]].forEach(([x, h], i) => {
+    s += `<rect x="${x - 14}" y="${908 - h}" width="28" height="${h}" rx="4" fill="#FFF7E6" ${st(0.6)}/><path d="M${x} ${908 - h - 4} q-10 -18 0 -34 q10 16 0 34 Z" fill="#FFB02E" transform="translate(0 0) scale(1 ${f(1 + 0.12 * Math.sin(T * 10 + i))})" transform-origin="${x} ${908 - h}"/><circle cx="${x}" cy="${908 - h - 18}" r="${f(26 + 3 * Math.sin(T * 8 + i))}" fill="#FFD45A" opacity="0.25"/>`;
+  });
+  s += pine24(L - 50, R + 50, 912, 34, T, { bows: [0.02, 0.98] });
+  [[-140, C.red, '#FFFFFF'], [0, '#2E9E4F', '#FFFFFF'], [140, C.red, N24.gold]].forEach(([dx, c1, c2], i) => { s += stocking24(fx + dx, 966, c1, c2, T, i); });
+  // alfombra delante
+  s += `<ellipse cx="${fx}" cy="1500" rx="380" ry="70" fill="#8E1B1B" ${st(0.8)}/><ellipse cx="${fx}" cy="1500" rx="330" ry="50" fill="none" stroke="${N24.gold}" stroke-width="6" stroke-dasharray="18 12"/>`;
+  // árbol grande con espumillón y regalos
+  if (o.tree !== false) {
+    const [tx, tb, th] = o.tree || [985, 1410, 640];
+    s += tree24(tx, tb, th, T);
+    [[0.5, -0.24, 0.2], [0.68, -0.28, 0.27], [0.83, -0.32, 0.31]].forEach(([dy, a, b]) => {
+      const y = tb - th * (1 - dy);
+      s += `<path d="M${f(tx + a * th)} ${f(y - 20)} Q${f(tx)} ${f(y + 30)} ${f(tx + b * th)} ${f(y - 34)}" fill="none" stroke="${N24.gold}" stroke-width="8" stroke-linecap="round" stroke-dasharray="2 10"/>`;
+    });
+    s += giftC24(tx - 150, tb + 8, 120, 90, ...GIFTCOL[0]) + giftC24(tx + 10, tb + 14, 110, 120, ...GIFTCOL[3]) + giftC24(tx - 60, tb + 22, 90, 70, ...GIFTCOL[2]) + giftC24(tx + 120, tb + 20, 90, 80, ...GIFTCOL[4]);
+  }
+  return s;
+}
+
 /* ===================== EL CARTEL (diseño plano publicitario, sin contornos) ===================== */
 // unidades locales 1600 x 900 (16:9); devuelve el contenido (sin sombra ni recorte)
 function posterArt24() {
@@ -304,9 +401,7 @@ const P1 = { cx: 650, cy: 540, wd: 790 };
 S[1] = (t, T, sc) => {
   hd24(t, T);
   const c = cues(sc, { maria: 0, up: 0.6, drop: 1.1, land: 1.85, point: 2.6, org: 3.0 });
-  let w = interior24(T);
-  w += tree24(870, 1250, 400, T);
-  w += giftC24(760, 1262, 110, 80, ...GIFTCOL[0]) + giftC24(990, 1262, 90, 100, ...GIFTCOL[3]) + giftC24(880, 1268, 80, 60, ...GIFTCOL[2]);
+  let w = salon24(T) + garland24(-40, W + 40, 140, 50, T, 13);
   // el cartel cae desde arriba con rebote y se balancea un poco
   const kd = t < c.drop ? 0 : pop(t, c.drop, c.land - c.drop + 0.35);
   const yy = lerp(-500, P1.cy, kd), sw = t >= c.land ? 2.2 * Math.max(0, damp(t - c.land, 9, 2.6)) : -4 * (1 - kd);
@@ -332,7 +427,7 @@ S[1] = (t, T, sc) => {
   if (ko > 0.01) {
     const a = TX('org1', 'Ayuntamiento de Tudela +'), b = TX('org2', 'Asociación de Comerciantes (TUCC)');
     const sz = Math.min(fit(a, 34, 560), fit(b, 34, 560)), wd = Math.max(measure(a, sz), measure(b, sz)) + 60;
-    s += at(722, 1330, ko, box22(wd, 118, '#FFFFFF', { r: 22, sd: 9, sw: 0.8 }) + text(a, 0, -22, { size: sz, fill: INK, stroke: null, shadow: false }) + text(b, 0, 24, { size: sz, fill: C.red, stroke: null, shadow: false }), -1.5);
+    s += at(700, 836, ko, box22(wd, 118, '#FFFFFF', { r: 22, sd: 9, sw: 0.8 }) + text(a, 0, -22, { size: sz, fill: INK, stroke: null, shadow: false }) + text(b, 0, 24, { size: sz, fill: C.red, stroke: null, shadow: false }), -1.5);
   }
   return s;
 };
@@ -369,7 +464,7 @@ function polyAt(pts, u) {
 S[3] = (t, T, sc) => {
   hd24(t, T);
   const c = cues(sc, { count: [0.3, 1.3], boleto: 1.4, print: [0.3, 1.3], ticket: 1.6, hasta: 2.3, scratch: [2.9, 4.7], premio: 4.75, text: [5.2, 5.45] });
-  let s = interior24(T) + snow24(T, 18, 3, -40, 1400, { r: 0.7 }).replace(/#FFFFFF/g, '#F2B5AD');
+  let s = `<g filter="url(#blur24)"><defs><filter id="blur24" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="9"/></filter></defs>${salon24(T, { fx: 540, tree: [960, 1410, 640], wreath: [110, 560] })}</g><rect x="-300" y="-300" width="${W + 600}" height="${H + 600}" fill="#1E1A1A" opacity="0.25"/>` + garland24(-40, W + 40, 140, 50, T, 13);
   // contador «20 € = 1 BOLETO»
   const n = count(t, c.count[0], c.count[1], 20);
   const kc = pop(t, c.count[0] - 0.1, 0.45);
@@ -490,6 +585,8 @@ function window24(t, T, c, all = false) {
     s += `<path d="M${f(gx)} ${GY} L${f(gx - 260)} ${GY + GH} H${f(gx - 120)} L${f(gx + 140)} ${GY} Z" fill="#FFFFFF" opacity="0.45"/>`;
   }
   s += `<rect x="${GX}" y="${GY}" width="${GW}" height="${GH}" fill="none" ${st(1.4)}/>`;
+  s += pine24(GX - 30, GX + GW + 30, GY - 22, 40, T, { r: 30, bows: [0.03, 0.5, 0.97] });
+  s += snow24(T, 45, 7, -40, H + 40);
   return s;
 }
 S[4] = (t, T, sc) => {
