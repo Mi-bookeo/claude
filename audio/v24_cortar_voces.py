@@ -10,7 +10,7 @@ import numpy as np
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 V = lambda *p: os.path.join(ROOT, 'audio', 'voces', *p)
 SRC, STEM = V('original_maria24.mp3'), 'maria24'
-CUTS = [4.07, 10.38, 15.88, 23.66, 28.32, 31.76]
+CUTS = [4.07, 10.38, 15.88, 23.66, 28.32, 33.71]   # 33,71: pausa real entre «sales ganando.» y «Esta Navidad» (la de 31,8 s es la de «comercio local:»)
 def dur(p): return float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', p], capture_output=True, text=True, check=True).stdout)
 def trim(src, a, b):
     raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', src, '-ss', f'{a:.3f}', '-to', f'{b:.3f}', '-ac', '1', '-ar', '16000', '-f', 'f32le', '-'], capture_output=True, check=True).stdout

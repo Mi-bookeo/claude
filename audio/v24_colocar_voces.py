@@ -89,12 +89,13 @@ S[4]['cues']['shine'] = r2(S[4]['duration'] - 1.0)
 S[4]['still'] = r2(S[4]['duration'] - 0.3)
 # 5) María cierra: se señala con «ahora tú también» … (primero se señala, luego el escaparate)
 v = voice(6, LEAD); setv(5, [v])
-ta = word_t(v, 'Así que ya no solo apoyas al comercio local: ')
-S[5]['cues'].update({'self': [0.2, r2(ta - 0.25)], 'show': r2(ta - 0.05), 'l1': r2(ta - 0.1), 'l2': r2(word_t(v, 'Así que ya no solo apoyas al comercio local: ahora tú también ') - 0.1), 'stars': r2(ta + 0.2)})
+ta = v['segments'][1][0] if len(v['segments']) > 1 else word_t(v, 'Así que ya no solo apoyas al comercio local: ')   # «ahora…» empieza tras la pausa de los dos puntos
+S[5]['cues'].update({'self': [0.2, r2(ta - 0.25)], 'show': r2(ta - 0.05), 'l1': r2(ta - 0.1), 'l2': r2(ta + 0.65), 'stars': r2(ta + 0.2)})
 S[5]['still'] = r2(S[5]['duration'] - 0.2)
 # 6) lema
 v = voice(7, LEAD); setv(6, [v])
-S[6]['cues'].update({'l1': 0.1, 'l2': r2(word_t(v, 'Esta Navidad, ') - 0.1), 'l3': r2(word_t(v, 'Esta Navidad, compra en Tudela. ') - 0.1)})
+sg = v['segments']   # tres tramos: «Esta Navidad,» · «compra en Tudela.» · «Tiene premio.»
+S[6]['cues'].update({'l1': 0.1, 'l2': r2(sg[1][0] - 0.1), 'l3': r2(sg[2][0] - 0.1)})
 S[6]['still'] = r2(S[6]['duration'] - 0.5)
 cfg['_render'] = sorted(set(changed))
 cfg['_ayuda_voz'] = 'Generado por audio/v24_colocar_voces.py a partir de config24.json (no editar a mano).'

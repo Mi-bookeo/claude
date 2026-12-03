@@ -38,11 +38,11 @@ tecnología
 y alrededor de 100 regalos.
 
 10
-00:00:18,493 --> 00:00:21,895
+00:00:18,473 --> 00:00:20,672
 Esta Navidad,
 compra en Tudela.
 
 11
-00:00:21,935 --> 00:00:23,763
+00:00:20,712 --> 00:00:21,863
 Tiene premio.
 

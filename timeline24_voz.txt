@@ -5,7 +5,7 @@ escena/plano	inicio_s	fin_s	duracion_s	fotogramas	nombre
 02	13.400	19.267	5.867	176	FECHAS: zoom al cartel sobre el cielo de noche con copos; etiquetas con rebote «DEL 11 DE DICIEMBRE» y «AL 5 DE ENERO» y sello «58 COMERCIOS»
 03	19.267	27.433	8.167	245	RASCA Y GANA: ticket de compra con «20 €» que se imprime; de él sale un boleto dorado; una moneda rasca la capa plateada con partículas y aparece «¡PREMIO!»; contador «20 € = 1 BOLETO»; «Hasta 5 boletos por compra»; «RASCAS Y SABES AL MOMENTO SI HAS GANADO»
 04	27.433	32.467	5.033	151	EL ESCAPARATE DE LOS PREMIOS: escaparate de cristal de arriba abajo con luces navideñas; aparecen con pop una moto, dos bicicletas, una tablet y muchos regalos con lazos; el cristal brilla; «UNA MOTO, BICICLETAS, TECNOLOGÍA Y MÁS DE 100 REGALOS» con «alrededor de» pequeño encima de «100»
-05	32.467	36.333	3.867	116	MARÍA CIERRA: María delante del escaparate, sonriendo; se señala a sí misma y luego al escaparate; «AHORA TÚ TAMBIÉN SALES GANANDO» con rebote y estrellas
-06	36.333	41.833	5.500	165	LEMA: pantalla azul noche con copos y guirnalda; «ESTA NAVIDAD, COMPRA EN TUDELA. TIENE PREMIO.» en blanco y rojo con rebote
-07	41.833	44.833	3.000	90	CIERRE: pantalla roja, icono del logo (sin letras, el nombre ya va escrito) en un cuadrado blanco redondeado con rebote, «Escaparate de Tudela» y «escaparatetudela.es»; sin CTA ni palabras clave
-TOTAL	0.000	44.833
+05	32.467	38.067	5.600	168	MARÍA CIERRA: María delante del escaparate, sonriendo; se señala a sí misma y luego al escaparate; «AHORA TÚ TAMBIÉN SALES GANANDO» con rebote y estrellas
+06	38.067	41.700	3.633	109	LEMA: pantalla azul noche con copos y guirnalda; «ESTA NAVIDAD, COMPRA EN TUDELA. TIENE PREMIO.» en blanco y rojo con rebote
+07	41.700	44.700	3.000	90	CIERRE: pantalla roja, icono del logo (sin letras, el nombre ya va escrito) en un cuadrado blanco redondeado con rebote, «Escaparate de Tudela» y «escaparatetudela.es»; sin CTA ni palabras clave
+TOTAL	0.000	44.700
