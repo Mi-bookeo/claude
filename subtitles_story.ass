@@ -12,11 +12,11 @@ Style: Sub,Poppins,124,&H0000D4FF,&H00FFFFFF,&H00000000,&H00000000,-1,0,0,0,100,
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
-Dialogue: 0,0:00:02.63,0:00:05.14,Sub,,0,0,0,,{\k8}{\kf24}Para {\kf15}el {\kf129}97 % {\kf15}de\N{\kf19}los {\kf53}españoles,
-Dialogue: 0,0:00:05.18,0:00:06.39,Sub,,0,0,0,,{\k8}{\kf19}las {\kf58}promociones {\kf19}son {\kf29}clave
-Dialogue: 0,0:00:06.43,0:00:08.40,Sub,,0,0,0,,{\k8}{\kf10}a {\kf14}la {\kf24}hora {\kf15}de\N{\kf38}decidir {\kf20}qué {\kf43}comprar.
-Dialogue: 0,0:00:10.63,0:00:11.63,Sub,,0,0,0,,{\k8}{\kf58}Pruébalo {\kf46}gratis
-Dialogue: 0,0:00:11.67,0:00:14.14,Sub,,0,0,0,,{\k8}{\kf39}hasta {\kf19}el {\kf91}31 {\kf20}de {\kf45}enero.
-Dialogue: 0,0:00:14.69,0:00:15.90,Sub,,0,0,0,,{\k8}{\kf63}Escaparate {\kf16}de {\kf46}Tudela.
-Dialogue: 0,0:00:15.94,0:00:18.04,Sub,,0,0,0,,{\k8}{\kf41}Tu {\kf80}escaparate, {\kf16}en {\kf17}su {\kf60}móvil.
-Dialogue: 0,0:00:18.08,0:00:20.00,Sub,,0,0,0,,{\k8}{\kf17}Su {\kf45}compra, {\kf35}en {\kf17}tu {\kf45}tienda.
+Dialogue: 0,0:00:02.56,0:00:05.07,Sub,,0,0,0,,{\k8}{\kf24}Para {\kf15}el {\kf129}97 % {\kf15}de\N{\kf19}los {\kf53}españoles,
+Dialogue: 0,0:00:05.11,0:00:06.32,Sub,,0,0,0,,{\k8}{\kf19}las {\kf58}promociones {\kf19}son {\kf29}clave
+Dialogue: 0,0:00:06.36,0:00:08.33,Sub,,0,0,0,,{\k8}{\kf10}a {\kf14}la {\kf24}hora {\kf15}de\N{\kf38}decidir {\kf20}qué {\kf43}comprar.
+Dialogue: 0,0:00:08.59,0:00:09.59,Sub,,0,0,0,,{\k8}{\kf59}Pruébalo {\kf45}gratis
+Dialogue: 0,0:00:09.63,0:00:12.10,Sub,,0,0,0,,{\k8}{\kf39}hasta {\kf20}el {\kf90}31 {\kf20}de {\kf45}enero.
+Dialogue: 0,0:00:12.64,0:00:13.84,Sub,,0,0,0,,{\k8}{\kf62}Escaparate {\kf17}de {\kf45}Tudela.
+Dialogue: 0,0:00:13.88,0:00:15.99,Sub,,0,0,0,,{\k8}{\kf41}Tu {\kf80}escaparate, {\kf17}en {\kf17}su {\kf60}móvil.
+Dialogue: 0,0:00:16.03,0:00:17.95,Sub,,0,0,0,,{\k8}{\kf17}Su {\kf45}compra, {\kf35}en {\kf17}tu {\kf45}tienda.

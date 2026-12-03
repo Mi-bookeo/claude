@@ -4,7 +4,7 @@
    0) Voces de la narradora según config23.voz.json ('voices', las escribe v23_colocar_voces.py), a -20 dBFS RMS, sin acelerar.
    1) Efectos: audio/sfx/<nombre>.wav|.mp3 si existe; si no, se sintetizan con código (pop, whoosh, rip, paso, tic, ding,
       whoosh_c, clic, boing, bzz, notif, brillo, campanilla, ding_c, ding_b…).
-   2) Música: audio/musica23.mp3 (original, animada, 128 BPM, de v23_music.py), 17 dB por debajo de las voces y 6 dB más
+   2) Música: audio/musica23.mp3 (original, animada, 128 BPM, de v23_music.py), 15,5 dB por debajo de las voces (≈19 dB en la mezcla) y 6 dB más
       baja mientras se habla; fundido de entrada 0,5 s y de salida 1,5 s.
    Uso: python3 audio/v23_audio.py   (story: CONFIG=config23.story.json)
    Salida: audio/<mixWav> y el vídeo con audio (cfg.audioOut), volumen normalizado a -15 LUFS."""
@@ -228,7 +228,7 @@ while len(mus) < N:  # se repite con fundido cruzado de 2 s
     r = np.linspace(0, 1, xf)[:, None]
     mus = np.vstack([mus[:-xf], mus[-xf:] * (1 - r) + m0[:xf] * r, m0[xf:]])
 mus = mus[:N]
-mus *= 10 ** (-37 / 20) / max(np.sqrt((mus ** 2).mean()), 1e-9)          # voces a -20 dBFS -> música 17 dB por debajo
+mus *= 10 ** (-35.5 / 20) / max(np.sqrt((mus ** 2).mean()), 1e-9)          # voces a -20 dBFS -> música 17 dB por debajo
 env = np.convolve(np.abs(voice), np.ones(int(0.3 * SR)) / int(0.3 * SR), 'same')
 mus *= (10 ** (-6 * np.clip(env / 0.02, 0, 1) / 20))[:, None]            # y 6 dB más baja mientras se habla
 fi, fo = int(0.5 * SR), int(1.5 * SR)

@@ -9,5 +9,5 @@ escena/plano	inicio_s	fin_s	duracion_s	fotogramas	nombre
 06	38.000	47.000	9.000	270	EL ESCAPARATE LLEGA A SU BOLSILLO: logo pequeño arriba; móvil grande de Escaparate de Tudela con tarjetas de oferta, novedad y evento que entran desde abajo con rebote; líneas punteadas hacia los móviles en los bolsillos de tres vecinos de la serie (la clienta, Pedro y María), que se giran hacia la tienda «TU TIENDA», que se ilumina; «TU ESCAPARATE, EN SU MÓVIL»
 07	47.000	52.000	5.000	150	PRUÉBALO GRATIS: cartel rojo con letras blancas «PRUÉBALO GRATIS / HASTA EL 31 DE ENERO»; destello y confeti de estrellas
 08	52.000	59.000	7.000	210	CTA: fondo rojo; «¿TIENES UN COMERCIO?», botón blanco «COMENTA: ALTA» y «Enlace al formulario en la descripción»; entrada con rebote y destello
-09	59.000	62.000	3.000	90	CIERRE: pantalla roja, logo blanco con rebote, «Escaparate de Tudela», «Tu escaparate, en su móvil. Su compra, en tu tienda.» y «escaparatetudela.es»
+09	59.000	62.000	3.000	90	CIERRE: pantalla roja, icono del logo (sin letras, el nombre ya va escrito) en un cuadrado blanco redondeado con rebote, «Escaparate de Tudela», «Tu escaparate, en su móvil. Su compra, en tu tienda.» y «escaparatetudela.es»
 TOTAL	0.000	62.000

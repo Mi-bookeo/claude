@@ -3,7 +3,9 @@
    al inicio de cada escena y escribe config23.voz.json (Instagram y TikTok: misma imagen y audio) y config23.story.json.
    config23.json y video23_sin_audio.mp4 no se tocan.
    - Duración real con ffprobe; tramos con voz por energía (para el karaoke y los momentos de la animación).
-   - Si una voz no cabe en su escena, la escena se alarga y se renderizan solo esa escena y la siguiente (aquí: la 9).
+   - SILENCIOS RECORTADOS (regla fija desde el vídeo 23): cada escena con voz dura lo que su voz + 0,3 s (la voz entra a
+     0,08 s del corte), alargando o acortando la escena; sin colas de silencio, el reel va seguido. Los momentos de la
+     animación se adelantan para que todo ocurra antes del corte. La escena 0 (hook sin voz) no cambia.
    - Escena 8: el enlace aparece con «en la descripción» y, al decir «comenta alta», todo lo de arriba desaparece y queda
      solo «Comenta / ALTA» en grande hasta el corte a la tarjeta final (regla fija del CLAUDE.md) -> se renderiza la 8.
    - Story (1080x1920; nada importante por encima de y=250 ni por debajo de y=1240; subtítulos en y=1250..1550):
@@ -58,21 +60,28 @@ def word_t(v, prefix):
     return segs[-1][1]
 S = {s['id']: s for s in cfg['scenes']}
 changed = []
-def setv(i, vs, tail=0.4):
-    sc = S[i]; sc['voices'] = vs; need = max(end(v) for v in vs) + tail
-    if need > sc['duration'] + 1e-6: sc['duration'] = snap(need); changed.append(i)
+TAIL, LEAD = 0.3, 0.08
+def setv(i, vs, tail=TAIL):
+    """duración = fin de la voz + tail (se recorta el silencio del final, o se alarga si la voz no cabe)"""
+    sc = S[i]; sc['voices'] = vs; need = snap(max(end(v) for v in vs) + tail)
+    if abs(need - sc['duration']) > 1e-6: sc['duration'] = need; changed.append(i)
 
 # 0) hook sin voz
-for i in range(1, 8): setv(i, [voice(i, 0.15)])
-v8 = voice(8, 0.1); v9 = voice(9, end(v8) + 0.25); setv(8, [v8, v9], tail=0.8)
+for i in range(1, 8): setv(i, [voice(i, LEAD)])
+# animaciones adelantadas para que acaben antes del corte
+S[1]['cues'].update({'walk': [0.3, round(S[1]['duration'] - 0.75, 2)], 'enter': round(S[1]['duration'] - 0.75, 2), 't2': 1.4})
+S[3]['cues'].update({'checks': [1.6, 2.2, 2.8, 3.4]})
+S[5]['cues'].update({'empty': 0.8, 'card': 1.3, 'check': 1.8, 'walkL': [0.4, round(S[5]['duration'] - 0.2, 2)], 'walkR': [0.4, 2.9], 'enter': 2.9})
+S[6]['cues'].update({'lines': 2.3, 'turn': 3.9, 'lit': 4.9})
+v8 = voice(8, LEAD); v9 = voice(9, end(v8) + 0.15); setv(8, [v8, v9], tail=0.6)
 S[8]['cues'].update({'board': 0.1, 'flash': 0.1, 'btn': 0.6, 'link': round(word_t(v8, 'Si tienes un comercio, ') - 0.1, 2),
                      'big': round(word_t(v9, 'O ') - 0.05, 2)})
 S[8]['still'] = round(S[8]['cues']['big'] + 0.8, 2)
 S[8]['name'] = ('CTA: fondo rojo; «¿TIENES UN COMERCIO?», botón blanco «COMENTA: ALTA» y «Enlace al formulario en la descripción»; '
                 'al decir «comenta alta» todo desaparece y queda solo «Comenta / ALTA» en grande hasta el corte')
-setv(9, [voice(10, 0.1)], tail=0.6)
+setv(9, [voice(10, LEAD)], tail=0.6)
 S[9]['still'] = round(S[9]['duration'] - 0.8, 2)
-render = sorted(set(changed + [i + 1 for i in changed if i + 1 in S] + [8]))
+render = sorted(set(changed + [i + 1 for i in changed if i + 1 in S] + [8, 9]))
 cfg['_render'] = render
 cfg['_ayuda_voz'] = 'Generado por audio/v23_colocar_voces.py a partir de config23.json (no editar a mano). _render = escenas que cambian respecto a scenes23/.'
 json.dump(cfg, open(os.path.join(ROOT, 'config23.voz.json'), 'w'), ensure_ascii=False, indent=2)

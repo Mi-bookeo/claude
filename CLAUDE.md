@@ -45,6 +45,13 @@ Resto del estilo igual: Baloo 2 ExtraBold (Fontsize 112 ≈ 72 px), contorno neg
 por letras. Referencia: `audio/v17_subtitulos.py` (función `karaoke()`) de la rama `video-17-proxima-apertura`.
 Vale para Instagram y TikTok. El `.srt` sigue siendo texto normal.
 
+## Silencios recortados: reel seguido y dinámico (regla fija desde el vídeo 23)
+**En TODOS los vídeos con voz se recortan los silencios**: ninguna escena se queda con silencio al final. Al colocar las
+voces, cada escena dura lo que su voz + ~0,3 s (la voz entra a ~0,1 s del corte), tanto si hay que acortarla como si
+hay que alargarla, y las animaciones de esa escena se adelantan para que todo pase antes del corte. Solo el hook sin
+voz y la tarjeta final (que lleva el fundido de la música) pueden durar algo más. Más seguido = más dinámico.
+Referencia: `audio/v23_colocar_voces.py` (`setv()`, `TAIL`, `LEAD`) de la rama `video-23-compra-a-ciegas`.
+
 ## Personajes
 - **Todos los personajes se dibujan DE FRENTE**, mirando a cámara (nada de perfil ni 3/4), con cuello visible.
 - María: `src/maria.js` (diadema negra y rizos; referencia en la rama `video-11-marta-cuatro-motivos`).

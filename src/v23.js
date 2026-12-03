@@ -514,13 +514,14 @@ S[6] = (t, T, sc) => {
   return cam(comicZoom(t, 1.06), 540, 840, s);
 };
 
-/* ---------- 9) CIERRE: pantalla roja, logo blanco, nombre, lema en dos líneas y web ---------- */
+/* ---------- 9) CIERRE: pantalla roja, icono del logo (sin letras) en un cuadrado blanco redondeado, nombre, lema en dos líneas y web ---------- */
 S[9] = (t, T, sc) => {
   const c = cues(sc, { logo: 0.05, t1: 0.4, t2: 0.6, url: 0.85 });
   let s = `<rect width="${W}" height="${H}" fill="${C.red}"/>` + rays(540, 600, 16, t * 8, K.dred);
   const pulse = 1 + 0.03 * Math.sin(t * 2 * PI * 1.1);
   const kl = pop(t, c.logo, 0.5);
-  s += logoBadge(540, 560 + 6 * Math.sin(t * 3), 560, lerp(-10, 0, clamp(kl)), kl * pulse, 'logoW');
+  // solo el icono (logo.png, sin letras): «Escaparate de Tudela» ya va escrito debajo (regla del CLAUDE.md)
+  s += at(540, 560 + 6 * Math.sin(t * 3), kl * pulse, `<rect x="-246" y="-246" width="520" height="520" rx="80" fill="${INK}"/><rect x="-260" y="-260" width="520" height="520" rx="80" fill="#FFFFFF" ${st(1.4)}/>` + logoBadge(0, 6, 440, 0, 1, 'logoI'), lerp(-10, 0, clamp(kl)));
   const t1 = TX('marca', 'Escaparate de Tudela');
   s += at(540, 935, pop(t, c.t1, 0.5) * pulse, text(t1, 0, 0, { size: fit(t1, 96, 980), sw: SW * 2.2, sd: 9 }), -2);
   const k2 = pop(t, c.t2, 0.5);

@@ -86,7 +86,7 @@
     {
       "id": 2,
       "name": "EL 97 %: contador gigante 0 → 97 %; «de los consumidores españoles»; etiqueta con cartel de oferta «las promociones, clave al decidir qué comprar»; cartelitos «%» y «2x1» saltando alrededor; «Fuente: Shopfully, The State of Shopping 2025»",
-      "duration": 8.0,
+      "duration": 6.033,
       "still": 5.5,
       "cues": {
         "count": [
@@ -102,13 +102,13 @@
         {
           "file": "audio/voces/narradora23_2.mp3",
           "who": "narradora",
-          "start": 0.15,
+          "start": 0.08,
           "duration": 5.664,
           "text": "Para el noventa y siete por ciento de los españoles, las promociones son clave a la hora de decidir qué comprar.",
           "segments": [
             [
-              0.21,
-              5.65
+              0.14,
+              5.58
             ]
           ]
         }
@@ -117,7 +117,7 @@
     {
       "id": 7,
       "name": "PRUÉBALO GRATIS: cartel rojo con letras blancas «PRUÉBALO GRATIS / HASTA EL 31 DE ENERO»; destello y confeti de estrellas",
-      "duration": 4.133,
+      "duration": 4.067,
       "still": 1.6,
       "cues": {
         "sign": 0.1,
@@ -128,13 +128,13 @@
         {
           "file": "audio/voces/narradora23_7.mp3",
           "who": "narradora",
-          "start": 0.15,
+          "start": 0.08,
           "duration": 3.384,
           "text": "Pruébalo gratis hasta el treinta y uno de enero.",
           "segments": [
             [
-              0.21,
-              3.39
+              0.14,
+              3.32
             ]
           ]
         }
@@ -142,9 +142,9 @@
     },
     {
       "id": 9,
-      "name": "CIERRE: pantalla roja, logo blanco con rebote, «Escaparate de Tudela», «Tu escaparate, en su móvil. Su compra, en tu tienda.» y «escaparatetudela.es»",
-      "duration": 5.833,
-      "still": 5.03,
+      "name": "CIERRE: pantalla roja, icono del logo (sin letras, el nombre ya va escrito) en un cuadrado blanco redondeado con rebote, «Escaparate de Tudela», «Tu escaparate, en su móvil. Su compra, en tu tienda.» y «escaparatetudela.es»",
+      "duration": 5.8,
+      "still": 5.0,
       "cues": {
         "logo": 0.05,
         "t1": 0.4,
@@ -155,29 +155,29 @@
         {
           "file": "audio/voces/narradora23_10.mp3",
           "who": "narradora",
-          "start": 0.1,
+          "start": 0.08,
           "duration": 5.136,
           "text": "Escaparate de Tudela. Tu escaparate, en su móvil. Su compra, en tu tienda.",
           "segments": [
             [
-              0.14,
-              1.42
+              0.12,
+              1.4
             ],
             [
-              1.66,
-              2.44
+              1.64,
+              2.42
             ],
             [
-              2.56,
-              3.32
+              2.54,
+              3.3
             ],
             [
-              3.52,
-              4.16
+              3.5,
+              4.14
             ],
             [
-              4.34,
-              5.12
+              4.32,
+              5.1
             ]
           ]
         }

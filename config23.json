@@ -72,7 +72,7 @@
       "duration": 5.0, "still": 1.6, "cues": { "sign": 0.1, "l2": 0.35, "flash": 0.2 } },
     { "id": 8, "name": "CTA: fondo rojo; «¿TIENES UN COMERCIO?», botón blanco «COMENTA: ALTA» y «Enlace al formulario en la descripción»; entrada con rebote y destello",
       "duration": 7.0, "still": 3.0, "cues": { "board": 0.1, "btn": 0.6, "link": 1.1, "flash": 0.1 } },
-    { "id": 9, "name": "CIERRE: pantalla roja, logo blanco con rebote, «Escaparate de Tudela», «Tu escaparate, en su móvil. Su compra, en tu tienda.» y «escaparatetudela.es»",
+    { "id": 9, "name": "CIERRE: pantalla roja, icono del logo (sin letras, el nombre ya va escrito) en un cuadrado blanco redondeado con rebote, «Escaparate de Tudela», «Tu escaparate, en su móvil. Su compra, en tu tienda.» y «escaparatetudela.es»",
       "duration": 3.0, "still": 2.0, "cues": { "logo": 0.05, "t1": 0.4, "t2": 0.6, "url": 0.85 } }
   ]
 }
