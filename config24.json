@@ -50,7 +50,7 @@
   "scenes": [
     { "id": 0, "name": "HOOK: cielo azul noche con copos, tejados y guirnalda; caja roja con letras blancas «¿TE HAS ENTERADO?» / «COMPRAR EN TUDELA TIENE PREMIO» con rebote (sin voz)",
       "duration": 2.5, "still": 1.8, "cues": { "box": 0.1, "l1": 0.15, "l2": 0.4 } },
-    { "id": 1, "name": "MARÍA PRESENTA EL CARTEL: interior crema con guirnalda y árbol; María sonríe a cámara, levanta la mano y desde arriba cae con rebote el cartel horizontal de la Gran Tómbola de Navidad hasta quedar a su lado; destello, confeti y brillo del papel; María lo señala; «Ayuntamiento de Tudela + Asociación de Comerciantes (TUCC)»",
+    { "id": 1, "name": "MARÍA PRESENTA EL CARTEL: calle de comercios de la serie decorada de Navidad, de noche (4 tiendas, MODA más ancha; luces de colores, estrellas en las farolas, guirnaldas de pino, nieve en los toldos, coronas, arbolitos); María en medio de la calle sonríe a cámara, levanta la mano y desde arriba cae con rebote el cartel horizontal de la Gran Tómbola de Navidad encima de ella; destello, confeti y brillo del papel; María lo señala; «Ayuntamiento de Tudela + Asociación de Comerciantes (TUCC)»",
       "duration": 9.5, "still": 4.0, "cues": { "maria": 0.0, "up": 0.6, "drop": 1.1, "land": 1.85, "point": 2.6, "org": 3.0 } },
     { "id": 2, "name": "FECHAS: zoom al cartel sobre el cielo de noche con copos; etiquetas con rebote «DEL 11 DE DICIEMBRE» y «AL 5 DE ENERO» y sello «58 COMERCIOS»",
       "duration": 5.5, "still": 3.6, "cues": { "zoom": 0.0, "f1": 0.5, "f2": 1.1, "seal": 2.0 } },

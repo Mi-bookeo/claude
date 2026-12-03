@@ -190,6 +190,63 @@ function salon24(T, o = {}) {
   return s;
 }
 
+/* ===================== CALLE DE COMERCIOS NAVIDEÑA (la avenida de la serie, src/v10.js, decorada de Navidad) =====================
+   4 tiendas detrás de María (la de MODA, más ancha), de noche: luces de colores de farola a farola con estrellas, guirnaldas de
+   pino con lazos en las cornisas, nieve en los tejadillos, coronas en las puertas, arbolitos de Navidad, escaparates iluminados. */
+const CX24 = { base: 1180, h: 500, up: 150 };
+const CX_SHOPS = [{ x: 8, w: 236, k: 'FLORES', up: '#BFE3F2' }, { x: 256, w: 236, k: 'ZAPATOS', up: C.pink }, { x: 504, w: 330, k: 'MODA', up: '#FDE3EC' }, { x: 846, w: 226, k: 'LIBROS', up: '#FFF1C9' }];
+function wreath24(x, y, r, T) {
+  let g = `<circle r="${f(r)}" fill="none" stroke="${INK}" stroke-width="${f(r * 0.5 + SW * 1.2)}"/><circle r="${f(r)}" fill="none" stroke="#1F6B45" stroke-width="${f(r * 0.5)}"/>`;
+  for (let i = 0; i < 12; i++) { const a = i * PI / 6; g += `<circle cx="${f(Math.cos(a) * r)}" cy="${f(Math.sin(a) * r)}" r="${f(r * 0.17)}" fill="#3FA06A"/>`; }
+  [0.4, 1.9, 3.3, 4.6].forEach((a, i) => { g += `<circle cx="${f(Math.cos(a) * r * 1.05)}" cy="${f(Math.sin(a) * r * 1.05)}" r="${f(r * 0.13)}" fill="${i % 2 ? N24.gold : C.red}" stroke="${INK}" stroke-width="2"/>`; });
+  g += `<path d="M0 ${f(r)} l${f(-r * 0.45)} ${f(-r * 0.26)} v${f(r * 0.52)} Z M0 ${f(r)} l${f(r * 0.45)} ${f(-r * 0.26)} v${f(r * 0.52)} Z" fill="${C.red}" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/>`;
+  return at(x, y, 1, g, 2 * Math.sin(T * 1.4 + x));
+}
+function snowCap24(x0, x1, y, seed = 0) {
+  let d = `M${f(x0)} ${f(y + 6)} Q${f(x0)} ${f(y - 16)} ${f(x0 + 20)} ${f(y - 16)} H${f(x1 - 20)} Q${f(x1)} ${f(y - 16)} ${f(x1)} ${f(y + 6)}`;
+  const n = Math.max(3, Math.round((x1 - x0) / 45));
+  for (let i = n; i >= 0; i--) { const x = lerp(x0, x1, i / n), dr = 6 + 14 * hash(i * 3.1 + seed); d += ` Q${f(x + (x1 - x0) / n * 0.25)} ${f(y + 6 + dr)} ${f(x)} ${f(y + 6)}`; }
+  return `<path d="${d} Z" fill="#FFFFFF" stroke="${INK}" stroke-width="${f(SW * 0.7)}" stroke-linejoin="round"/>`;
+}
+function calleXmas24(T, o = {}) {
+  const b = CX24.base, top = b - CX24.h;
+  let s = nightSky24(T, { roofs: false });
+  CX_SHOPS.forEach((sh, i) => {
+    const ut = top - CX24.up;
+    s += upperFloor(sh.x + 8, ut, sh.w - 16, CX24.up, sh.up, false);
+    // ventanas de arriba encendidas
+    [0.2, 0.6].forEach(u => { const wx = sh.x + 8 + (sh.w - 16) * u, ww = (sh.w - 16) * 0.22; s += `<rect x="${f(wx + 4)}" y="${f(ut + CX24.up * 0.2 + 4)}" width="${f(ww - 8)}" height="${f(CX24.up * 0.52 - 8)}" rx="4" fill="${N24.win}" opacity="0.75"/>`; });
+    s += snowCap24(sh.x - 2, sh.x + sh.w + 2, ut - 18, i);
+    s += pine24(sh.x + 4, sh.x + sh.w - 4, ut + 12, 22, T, { r: 16, bows: [0.5], off: i });
+    if (sh.k === 'MODA') s += fashionShop(sh.x, b, sh.w, CX24.h, PINK_SHOP, { glow: true });
+    else s += catShop(sh.x, b, sh.w, CX24.h, sh.k);
+    const g = fashionGeo(sh.x, b, sh.w, CX24.h);
+    // escaparate con luz cálida y espumillón
+    if (sh.k !== 'MODA') s += `<rect x="${f(g.win.x + 4)}" y="${f(g.win.y + 4)}" width="${f(g.win.w - 8)}" height="${f(g.win.h - 8)}" rx="6" fill="${K10.warmL}" opacity="0.28"/>`;
+    s += garland24(g.win.x + 6, g.win.x + g.win.w - 6, g.win.y + 10, 18, T, Math.max(4, Math.round(g.win.w / 34)), { off: i });
+    // nieve sobre el toldo y corona en la puerta
+    s += snowCap24(sh.x - sh.w * 0.02, sh.x + sh.w * 1.02, g.ay - 2, i + 7);
+    s += wreath24(g.door.x + g.door.w / 2, g.door.y + g.door.h * 0.3, Math.min(30, g.door.w * 0.32), T);
+  });
+  // acera con nieve en el borde
+  s += `<rect x="-400" y="${b}" width="${W + 800}" height="1400" fill="${C.ground}"/>`;
+  for (let x = -400; x < W + 400; x += 180) s += `<line x1="${x}" y1="${b}" x2="${x - 140}" y2="${b + 1400}" stroke="${INK}" stroke-width="${f(SW * 0.5)}" opacity="0.5"/>`;
+  [1290, 1520].forEach(y => { s += `<line x1="-400" y1="${y}" x2="${W + 400}" y2="${y}" stroke="${INK}" stroke-width="${f(SW * 0.5)}" opacity="0.5"/>`; });
+  s += `<line x1="-400" y1="${b}" x2="${W + 400}" y2="${b}" stroke="${INK}" stroke-width="${f(SW)}"/>`;
+  s += `<path d="M-400 ${b} H${W + 400} V${b + 22} Q${W * 0.8} ${b + 34} ${W * 0.6} ${b + 22} T${W * 0.2} ${b + 24} T-400 ${b + 20} Z" fill="#FFFFFF" opacity="0.85"/>`;
+  // farolas con luces de colores y estrellas colgando
+  const lamps = [250, 498, 840], lt = top - CX24.up - 60;
+  [[-60, 250], [250, 498], [498, 840], [840, 1140]].forEach(([a, c], i) => {
+    s += garland24(a, c, lt - 40, 24, T, 8, { off: i });
+  });
+  lamps.forEach((x, i) => { const k = 0.9 + 0.1 * Math.sin(T * 3 + i);
+    s += lampPost10(x, b + 30, lt) + `<circle cx="${x}" cy="${f(lt - 24)}" r="${f(40 + 4 * Math.sin(T * 3 + x))}" fill="#FFE9A8" opacity="0.3"/>`;
+    s += `<circle cx="${x}" cy="${f(lt - 112)}" r="${f(50 * k)}" fill="${N24.goldL}" opacity="0.25"/>` + at(x, lt - 112, k, `<path d="${starPath(36, 16, 5)}" fill="${N24.gold}" ${st(0.7)}/>`, 6 * Math.sin(T * 2 + i)); });
+  // arbolitos de Navidad en macetas a los lados
+  [[80, b + 70, 230], [1000, b + 70, 230]].forEach(([x, bb, h]) => { s += `<rect x="${x - 46}" y="${bb - 50}" width="92" height="60" rx="10" fill="${C.red}" ${st(0.8)}/>` + tree24(x, bb - 50, h, T); });
+  return s;
+}
+
 /* ===================== EL CARTEL (diseño plano publicitario, sin contornos) ===================== */
 // unidades locales 1600 x 900 (16:9); devuelve el contenido (sin sombra ni recorte)
 function posterArt24() {
@@ -397,28 +454,28 @@ S[0] = (t, T, sc) => {
 };
 
 /* ---------- 1) MARÍA PRESENTA EL CARTEL ---------- */
-const P1 = { cx: 650, cy: 540, wd: 790 };
+const P1 = { cx: 540, cy: 368, wd: 600 };
 S[1] = (t, T, sc) => {
   hd24(t, T);
   const c = cues(sc, { maria: 0, up: 0.6, drop: 1.1, land: 1.85, point: 2.6, org: 3.0 });
-  let w = salon24(T) + garland24(-40, W + 40, 140, 50, T, 13);
+  let w = calleXmas24(T) + snow24(T, 40, 9);
   // el cartel cae desde arriba con rebote y se balancea un poco
   const kd = t < c.drop ? 0 : pop(t, c.drop, c.land - c.drop + 0.35);
   const yy = lerp(-500, P1.cy, kd), sw = t >= c.land ? 2.2 * Math.max(0, damp(t - c.land, 9, 2.6)) : -4 * (1 - kd);
   if (t >= c.drop) {
     // cordel del que cuelga
-    w += `<path d="M${P1.cx - 220} ${f(yy - 250)} L${P1.cx - 220} -40 M${P1.cx + 220} ${f(yy - 250)} L${P1.cx + 220} -40" stroke="${INK}" stroke-width="4" opacity="0.6"/>`;
+    w += `<path d="M${P1.cx - 200} ${f(yy - 160)} L${P1.cx - 200} -40 M${P1.cx + 200} ${f(yy - 160)} L${P1.cx + 200} -40" stroke="${INK}" stroke-width="4" opacity="0.6"/>`;
     w += poster24(P1.cx, yy, P1.wd, sw, { sheen: seg(t, c.land, c.land + 0.9), lift: t < c.land ? 1 : 0.4 });
   }
-  if (t >= c.land) w += flash22(P1.cx, P1.cy, t, c.land, 440, 0) + confetti24(P1.cx, P1.cy - 120, t, c.land, 46);
+  if (t >= c.land) w += flash22(P1.cx, P1.cy, t, c.land, 380, 0) + confetti24(P1.cx, P1.cy - 60, t, c.land, 46);
   // María en primer plano (izquierda), de frente
-  const km = pop(t, c.maria, 0.5), SC = 4.25, px = 250, py = 1395;
+  const km = pop(t, c.maria, 0.5), SC = 4.1, px = 540, py = 1395;
   const up = seg(t, c.up, c.up + 0.3) * (1 - seg(t, c.land + 0.1, c.land + 0.4)), pt = easeOut(seg(t, c.point, c.point + 0.35));
   let armF;
-  if (pt > 0.01) armF = { h: lerp2([214, 100], [229, 104], pt), side: 1, hand: 'point', dir: lerp(-80, -38, pt), hs: 1.4 };
+  if (pt > 0.01) armF = { h: lerp2([214, 100], [222, 89], pt), side: 1, hand: 'point', dir: lerp(-70, -96, pt), hs: 1.4 };
   else if (up > 0.01) armF = { h: lerp2([210.5, 152], [214, 92 + 2 * Math.sin(T * 6)], easeOut(up)), side: 1, hand: 'open', hs: 1.4, hrot: -10 };
   else armF = { h: [210.5, 152], side: -1, hand: 'fist', hs: 1.2 };
-  const o = { expr: t >= c.land ? 'joy' : 'happy', look: t >= c.point ? [1.2, -0.6] : [0, 0], head: t >= c.point ? 5 : 2 * Math.sin(T * 1.6), armF, armB: { h: [169.5, 152], side: 1, hand: 'fist', hs: 1.2 } };
+  const o = { expr: t >= c.land ? 'joy' : 'happy', look: t >= c.point ? [0.4, -1.2] : [0, 0], head: t >= c.point ? 3 : 2 * Math.sin(T * 1.6), armF, armB: { h: [169.5, 152], side: 1, hand: 'fist', hs: 1.2 } };
   if (t >= c.land && t < c.land + 0.4) o.bob = -12 * Math.max(0, damp(t - c.land, 14, 6));
   w += at(px, py, km, `<g transform="translate(${-px} ${-py})">${MW(px, py, SC, o)}</g>`);
   let s = cam(comicZoom(t, 1.06) * lerp(1, 1.03, t / sc.duration), 540, 900, w);
@@ -427,7 +484,7 @@ S[1] = (t, T, sc) => {
   if (ko > 0.01) {
     const a = TX('org1', 'Ayuntamiento de Tudela +'), b = TX('org2', 'Asociación de Comerciantes (TUCC)');
     const sz = Math.min(fit(a, 34, 560), fit(b, 34, 560)), wd = Math.max(measure(a, sz), measure(b, sz)) + 60;
-    s += at(700, 836, ko, box22(wd, 118, '#FFFFFF', { r: 22, sd: 9, sw: 0.8 }) + text(a, 0, -22, { size: sz, fill: INK, stroke: null, shadow: false }) + text(b, 0, 24, { size: sz, fill: C.red, stroke: null, shadow: false }), -1.5);
+    s += at(540, 604, ko, box22(wd, 118, '#FFFFFF', { r: 22, sd: 9, sw: 0.8 }) + text(a, 0, -22, { size: sz, fill: INK, stroke: null, shadow: false }) + text(b, 0, 24, { size: sz, fill: C.red, stroke: null, shadow: false }), -1.5);
   }
   return s;
 };
