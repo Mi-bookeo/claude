@@ -78,13 +78,13 @@ ts = word_t(v, 'Por cada veinte euros de compra, te dan un boleto de rasca y gan
 S[3]['cues'].update({'count': [0.2, 1.1], 'print': [0.2, 1.1], 'boleto': 1.2, 'ticket': r2(tb - 0.15), 'hasta': r2(tb + 0.6),
                      'scratch': [r2(tr - 0.1), r2(ts - 0.15)], 'premio': r2(ts - 0.1), 'text': [r2(tr), r2(ts)]})
 S[3]['still'] = r2(S[3]['duration'] - 0.4)
-# 4) escaparate de premios: cada premio con su palabra; los regalos con «cien regalos»
+# 4) escaparate de premios: cada premio sale cuando María lo nombra (inicios de palabra medidos en la energía de
+#    maria24_5.mp3: «moto» 1,35 · «bicicletas» 1,75 · «tecnología» 2,50 · «y alrededor de cien regalos» 3,45; + LEAD);
+#    la línea de arriba también sale palabra a palabra con cada premio ('words')
 v = voice(5, LEAD); setv(4, [v])
-P5 = 'Y entre los premios, '
-S[4]['cues'].update({'l1': 0.12, 'moto': r2(word_t(v, P5) - 0.05), 'bikes': [r2(word_t(v, P5 + 'una moto, ') - 0.05), r2(word_t(v, P5 + 'una moto, ') + 0.2)],
-                     'tablet': r2(word_t(v, P5 + 'una moto, bicicletas, ') - 0.05), 'l2': r2(word_t(v, P5 + 'una moto, bicicletas, tecnología ') - 0.1),
-                     'small': r2(word_t(v, P5 + 'una moto, bicicletas, tecnología y ') - 0.05), 'gifts': r2(word_t(v, P5 + 'una moto, bicicletas, tecnología y ') - 0.2),
-                     'every': 0.07})
+W5 = lambda x: r2(LEAD + x)
+S[4]['cues'].update({'words': 1, 'l1': 0.12, 'moto': W5(1.28), 'bikes': [W5(1.70), W5(1.90)], 'tablet': W5(2.45),
+                     'l2': W5(3.40), 'small': W5(3.55), 'gifts': W5(3.45), 'every': 0.05})
 S[4]['cues']['shine'] = r2(S[4]['duration'] - 1.0)
 S[4]['still'] = r2(S[4]['duration'] - 0.3)
 # 5) María cierra: se señala con «ahora tú también» … (primero se señala, luego el escaparate)

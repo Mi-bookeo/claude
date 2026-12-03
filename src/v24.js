@@ -651,16 +651,23 @@ S[4] = (t, T, sc) => {
   const c = cues(sc, { l1: 0.15, l2: 0.45, small: 0.75, moto: 0.5, bikes: [1.0, 1.3], tablet: 1.6, gifts: 1.9, every: 0.09, shine: 4.6 });
   let s = window24(t, T, c);
   if (t >= c.shine) s += [[180, 600, 30], [900, 640, 26], [540, 1000, 34], [300, 1200, 22], [820, 1210, 24]].map(([x, y, r], i) => sparkle(x, y, r, pop(t, c.shine + 0.1 * i, 0.4) * (0.75 + 0.25 * Math.sin(T * 8 + i)), i % 2 ? N24.gold : '#FFFFFF')).join('');
+  if (c.words) [[545, 1250, c.moto], [250, 1010, c.bikes[0]], [830, 1010, c.bikes[1]], [540, 640, c.tablet]].forEach(([x, y, t0]) => { if (t >= t0) s += flash22(x, y, t, t0, 230, 5); });
   s = cam(comicZoom(t, 1.05), 540, 800, s);
   // texto con «alrededor de» pequeño encima de «100»
-  const kb = pop(t, c.l1 - 0.1, 0.5);
+  const kb = pop(t, c.words ? c.moto - 0.15 : c.l1 - 0.1, 0.5);
   if (kb > 0.01) {
     const a = TX('s4a', 'UNA MOTO, BICICLETAS, TECNOLOGÍA'), b1 = TX('s4b1', 'Y MÁS DE '), b2 = TX('s4b2', '100'), b3 = TX('s4b3', ' REGALOS');
     const sa = fit(a, 66, 920), sb = Math.min(90, 90 * 900 / (measure(b1.trim() + b2.trim() + b3.trim(), 90) + 50)), gp = sb * 0.28, w1 = measure(b1.trim(), sb), w2 = measure(b2.trim(), sb), w3 = measure(b3.trim(), sb);
     const wb = w1 + w2 + w3 + 2 * gp, x0 = -wb / 2, xb2 = x0 + w1 + gp + w2 / 2;
     let g = box22(1010, 300, C.red);
     g += `<rect x="-489" y="-134" width="978" height="268" rx="16" fill="none" stroke="#FFFFFF" stroke-width="${f(SW * 0.55)}" stroke-dasharray="22 14" opacity="0.7"/>`;
-    g += at(0, -78, pop(t, c.l1, 0.45), text(a, 0, 0, { size: sa, sw: SW * 1.9, sd: 6 }));
+    // primera línea palabra a palabra, cada una con su premio (moto, bicicletas, tablet); sin esos momentos, entera con l1
+    if (c.moto !== undefined && c.words) {
+      const parts = a.split(', ').map((q, i, A) => q + (i < A.length - 1 ? ',' : '')), ga = sa * 0.28, ws = parts.map(q => measure(q, sa));
+      let xx = -(ws.reduce((u, v) => u + v, 0) + ga * (parts.length - 1)) / 2;
+      const T3 = [c.moto, c.bikes[0], c.tablet];
+      parts.forEach((q, i) => { g += at(xx + ws[i] / 2, -78, pop(t, T3[Math.min(i, 2)], 0.4), text(q, 0, 0, { size: sa, sw: SW * 1.9, sd: 6 })); xx += ws[i] + ga; });
+    } else g += at(0, -78, pop(t, c.l1, 0.45), text(a, 0, 0, { size: sa, sw: SW * 1.9, sd: 6 }));
     const k2 = pop(t, c.l2, 0.45);
     g += at(0, 62, k2, text(b1.trim(), x0, 0, { size: sb, sw: SW * 1.9, sd: 6, anchor: 'start' }) + text(b2.trim(), x0 + w1 + gp, 0, { size: sb, fill: K.yel, sw: SW * 1.9, sd: 6, anchor: 'start' }) + text(b3.trim(), x0 + w1 + w2 + 2 * gp, 0, { size: sb, sw: SW * 1.9, sd: 6, anchor: 'start' }));
     g += at(xb2, -2, pop(t, c.small, 0.45), text(TX('alrededor', 'alrededor de'), 0, -8, { size: 32, fill: '#FFFFFF', stroke: null, shadow: false }));
