@@ -1,0 +1,433 @@
+{
+  "title": "Se acabó comprar a ciegas",
+  "output": "tmp/video23_mudo.mp4",
+  "page": "index23.html",
+  "scenesDir": "tmp/scenes23_voz",
+  "stillsDir": "tmp/stills23_voz",
+  "timeline": "timeline23_voz.txt",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "encoder": {
+    "codec": "libx264",
+    "crf": 18,
+    "preset": "medium",
+    "pix_fmt": "yuv420p"
+  },
+  "_ayuda": "Tiempos en segundos. 'duration' = duración de la escena (ÚNICO sitio donde se fija). 'cues' = momentos de textos y acciones (tiempo local; se recolocan con el audio en la segunda pasada). 'still' = instante del PNG de stills23/. 'textos' y 'datos' = lo que sale en pantalla. Personajes de la serie, de frente y con color: la clienta (sara.js), y en la escena 6 también Pedro y María. Datos: Shopfully (The State of Shopping 2025), Shopfully y NielsenIQ, YouGov y Shopfully (2025); no añadir otros.",
+  "datos": {
+    "promos": 97,
+    "digital": 43,
+    "electronica": 91
+  },
+  "textos": {
+    "h1": "SE ACABÓ",
+    "h2": "COMPRAR A CIEGAS",
+    "s1a": "YA NO SALEN A VER QUÉ ENCUENTRAN.",
+    "s1b": "SALEN A TIRO HECHO",
+    "tienda": "TIENDA",
+    "s2pre": "de los consumidores españoles",
+    "s2a": "las promociones, clave",
+    "s2b": "al decidir qué comprar",
+    "tagPct": "%",
+    "tag2x1": "2x1",
+    "f2": "Fuente: Shopfully, The State of Shopping 2025",
+    "s3a": "PLANIFICAN SUS COMPRAS",
+    "s3b": "MIRANDO CANALES DIGITALES",
+    "f3": "Fuente: Shopfully y NielsenIQ",
+    "s4a": "EN ELECTRÓNICA, EL 91 %",
+    "s4b": "BUSCA INFO ANTES DE COMPRAR",
+    "cero": "0 %",
+    "cien": "100 %",
+    "f4": "Fuente: YouGov y Shopfully, 2025",
+    "s5a": "SI NO VEN TU OFERTA EN EL MÓVIL,",
+    "s5b": "NI SABEN QUE LA TIENES",
+    "oferta": "2x1",
+    "tOferta": "OFERTA",
+    "tNovedad": "NOVEDAD",
+    "tEvento": "EVENTO",
+    "s6": "TU ESCAPARATE, EN SU MÓVIL",
+    "tuTienda": "TU TIENDA",
+    "g1": "PRUÉBALO GRATIS",
+    "g2": "HASTA EL 31 DE ENERO",
+    "s8a": "¿TIENES UN",
+    "s8b": "COMERCIO?",
+    "s8c": "COMENTA: ALTA",
+    "s8d": "Enlace al formulario",
+    "s8e": "en la descripción",
+    "com1": "Comenta",
+    "com2": "ALTA",
+    "marca": "Escaparate de Tudela",
+    "lema1": "Tu escaparate, en su móvil.",
+    "lema2": "Su compra, en tu tienda.",
+    "web": "escaparatetudela.es"
+  },
+  "scenes": [
+    {
+      "id": 0,
+      "name": "HOOK: calle; la clienta andando con una venda en los ojos y las manos extendidas; aparece un móvil en su mano, la venda se desintegra y levanta la cabeza; caja roja «SE ACABÓ COMPRAR A CIEGAS» con rebote (sin voz)",
+      "duration": 2.5,
+      "still": 2.0,
+      "cues": {
+        "box": 0.1,
+        "l1": 0.15,
+        "l2": 0.35,
+        "phone": 0.75,
+        "blind": [
+          1.0,
+          1.5
+        ],
+        "lift": [
+          1.4,
+          1.8
+        ]
+      }
+    },
+    {
+      "id": 1,
+      "name": "A TIRO HECHO: la clienta sale de casa con el móvil en una mano y la lista de la compra en la otra y camina rápido en línea recta hasta la tienda (rótulo «TIENDA») por una flecha de trayecto; «YA NO SALEN A VER QUÉ ENCUENTRAN. SALEN A TIRO HECHO»",
+      "duration": 5.5,
+      "still": 3.2,
+      "cues": {
+        "t1": 0.15,
+        "t2": 1.6,
+        "door": 0.1,
+        "walk": [
+          0.35,
+          4.3
+        ],
+        "arrow": [
+          0.3,
+          1.1
+        ],
+        "enter": 4.3
+      },
+      "voices": [
+        {
+          "file": "audio/voces/narradora23_1.mp3",
+          "who": "narradora",
+          "start": 0.15,
+          "duration": 3.936,
+          "text": "La gente ya no sale a ver qué encuentra. Sale a tiro hecho.",
+          "segments": [
+            [
+              0.21,
+              2.27
+            ],
+            [
+              2.47,
+              3.91
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "EL 97 %: contador gigante 0 → 97 %; «de los consumidores españoles»; etiqueta con cartel de oferta «las promociones, clave al decidir qué comprar»; cartelitos «%» y «2x1» saltando alrededor; «Fuente: Shopfully, The State of Shopping 2025»",
+      "duration": 8.0,
+      "still": 5.5,
+      "cues": {
+        "count": [
+          0.2,
+          2.2
+        ],
+        "pre": 1.4,
+        "card": 2.4,
+        "tags": 0.5,
+        "src": 0.8
+      },
+      "voices": [
+        {
+          "file": "audio/voces/narradora23_2.mp3",
+          "who": "narradora",
+          "start": 0.15,
+          "duration": 5.664,
+          "text": "Para el noventa y siete por ciento de los españoles, las promociones son clave a la hora de decidir qué comprar.",
+          "segments": [
+            [
+              0.21,
+              5.65
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "EL 43 %: donut que se rellena hasta 43 % con un móvil en el centro; lista con checks que se marcan uno a uno; «PLANIFICAN SUS COMPRAS MIRANDO CANALES DIGITALES»; «Fuente: Shopfully y NielsenIQ»",
+      "duration": 8.0,
+      "still": 6.0,
+      "cues": {
+        "l": [
+          0.15,
+          0.4
+        ],
+        "donut": 0.9,
+        "list": 1.1,
+        "checks": [
+          2.0,
+          2.8,
+          3.6,
+          4.4
+        ],
+        "src": 1.2
+      },
+      "voices": [
+        {
+          "file": "audio/voces/narradora23_3.mp3",
+          "who": "narradora",
+          "start": 0.15,
+          "duration": 4.272,
+          "text": "Y el cuarenta y tres por ciento planifica sus compras mirando canales digitales.",
+          "segments": [
+            [
+              0.21,
+              4.27
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "name": "ELECTRÓNICA: auriculares y móvil; barra horizontal que crece hasta 91 %; «EN ELECTRÓNICA, EL 91 % BUSCA INFO ANTES DE COMPRAR»; «Fuente: YouGov y Shopfully, 2025»",
+      "duration": 7.0,
+      "still": 5.0,
+      "cues": {
+        "l": [
+          0.15,
+          0.4
+        ],
+        "icons": 0.5,
+        "bar": [
+          1.2,
+          3.2
+        ],
+        "src": 1.0
+      },
+      "voices": [
+        {
+          "file": "audio/voces/narradora23_4.mp3",
+          "who": "narradora",
+          "start": 0.15,
+          "duration": 4.992,
+          "text": "En electrónica, por ejemplo, el noventa y uno por ciento busca información antes de comprar.",
+          "segments": [
+            [
+              0.21,
+              4.97
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "name": "LA OFERTA INVISIBLE: pantalla dividida; izquierda escaparate con «2x1» y móvil con la pantalla vacía, la clienta pasa de largo hacia otra tienda; derecha el mismo escaparate, el móvil muestra la tarjeta «2x1» con check verde y la clienta entra; «SI NO VEN TU OFERTA EN EL MÓVIL, NI SABEN QUE LA TIENES»",
+      "duration": 7.0,
+      "still": 4.6,
+      "cues": {
+        "t1": 0.15,
+        "t2": 0.4,
+        "win": 0.0,
+        "phone": 0.4,
+        "empty": 1.0,
+        "card": 1.6,
+        "check": 2.2,
+        "walkL": [
+          0.6,
+          5.6
+        ],
+        "walkR": [
+          0.6,
+          3.6
+        ],
+        "enter": 3.6
+      },
+      "voices": [
+        {
+          "file": "audio/voces/narradora23_5.mp3",
+          "who": "narradora",
+          "start": 0.15,
+          "duration": 4.344,
+          "text": "Si en Tudela nadie ve tu oferta en el móvil, ni siquiera saben que la tienes.",
+          "segments": [
+            [
+              0.21,
+              2.43
+            ],
+            [
+              2.57,
+              4.33
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "name": "EL ESCAPARATE LLEGA A SU BOLSILLO: logo pequeño arriba; móvil grande de Escaparate de Tudela con tarjetas de oferta, novedad y evento que entran desde abajo con rebote; líneas punteadas hacia los móviles en los bolsillos de tres vecinos de la serie (la clienta, Pedro y María), que se giran hacia la tienda «TU TIENDA», que se ilumina; «TU ESCAPARATE, EN SU MÓVIL»",
+      "duration": 9.0,
+      "still": 7.2,
+      "cues": {
+        "logo": 0.05,
+        "title": 0.2,
+        "phone": 0.3,
+        "cards": [
+          0.8,
+          1.4,
+          2.0
+        ],
+        "sils": 0.6,
+        "lines": 2.6,
+        "every": 0.35,
+        "turn": 4.4,
+        "lit": 5.4
+      },
+      "voices": [
+        {
+          "file": "audio/voces/narradora23_6.mp3",
+          "who": "narradora",
+          "start": 0.15,
+          "duration": 6.744,
+          "text": "Con Escaparate de Tudela, tu escaparate llega al móvil de tus vecinos. Y cuando salgan de casa, será para comprarte a ti.",
+          "segments": [
+            [
+              0.21,
+              3.87
+            ],
+            [
+              4.05,
+              6.73
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "name": "PRUÉBALO GRATIS: cartel rojo con letras blancas «PRUÉBALO GRATIS / HASTA EL 31 DE ENERO»; destello y confeti de estrellas",
+      "duration": 5.0,
+      "still": 1.6,
+      "cues": {
+        "sign": 0.1,
+        "l2": 0.35,
+        "flash": 0.2
+      },
+      "voices": [
+        {
+          "file": "audio/voces/narradora23_7.mp3",
+          "who": "narradora",
+          "start": 0.15,
+          "duration": 3.384,
+          "text": "Pruébalo gratis hasta el treinta y uno de enero.",
+          "segments": [
+            [
+              0.21,
+              3.39
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "name": "CTA: fondo rojo; «¿TIENES UN COMERCIO?», botón blanco «COMENTA: ALTA» y «Enlace al formulario en la descripción»; al decir «comenta alta» todo desaparece y queda solo «Comenta / ALTA» en grande hasta el corte",
+      "duration": 7.0,
+      "still": 4.97,
+      "cues": {
+        "board": 0.1,
+        "btn": 0.6,
+        "link": 1.16,
+        "flash": 0.1,
+        "big": 4.17
+      },
+      "voices": [
+        {
+          "file": "audio/voces/narradora23_8.mp3",
+          "who": "narradora",
+          "start": 0.1,
+          "duration": 3.696,
+          "text": "Si tienes un comercio, en la descripción tienes el enlace al formulario.",
+          "segments": [
+            [
+              0.14,
+              3.64
+            ]
+          ]
+        },
+        {
+          "file": "audio/voces/narradora23_9.mp3",
+          "who": "narradora",
+          "start": 4.05,
+          "duration": 2.016,
+          "text": "O comenta alta y te lo enviamos.",
+          "segments": [
+            [
+              4.11,
+              5.89
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "name": "CIERRE: pantalla roja, logo blanco con rebote, «Escaparate de Tudela», «Tu escaparate, en su móvil. Su compra, en tu tienda.» y «escaparatetudela.es»",
+      "duration": 5.833,
+      "still": 5.03,
+      "cues": {
+        "logo": 0.05,
+        "t1": 0.4,
+        "t2": 0.6,
+        "url": 0.85
+      },
+      "voices": [
+        {
+          "file": "audio/voces/narradora23_10.mp3",
+          "who": "narradora",
+          "start": 0.1,
+          "duration": 5.136,
+          "text": "Escaparate de Tudela. Tu escaparate, en su móvil. Su compra, en tu tienda.",
+          "segments": [
+            [
+              0.14,
+              1.42
+            ],
+            [
+              1.66,
+              2.44
+            ],
+            [
+              2.56,
+              3.32
+            ],
+            [
+              3.52,
+              4.16
+            ],
+            [
+              4.34,
+              5.12
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "musicMp3": "audio/musica23.mp3",
+  "mixWav": "mezcla23.wav",
+  "audioOut": "tmp/video23_con_audio.mp4",
+  "ass": "subtitles.ass",
+  "subtitledOut": "video23_instagram.mp4",
+  "tiktokOut": "video23_tiktok.mp4",
+  "burnCrf": 23,
+  "burnPreset": "slow",
+  "burnTune": "animation",
+  "_render": [
+    8,
+    9
+  ],
+  "_ayuda_voz": "Generado por audio/v23_colocar_voces.py a partir de config23.json (no editar a mano). _render = escenas que cambian respecto a scenes23/."
+}

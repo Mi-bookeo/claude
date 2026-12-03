@@ -1,0 +1,40 @@
+[Script Info]
+Title: Se acabó comprar a ciegas
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Sub,Poppins,124,&H0000D4FF,&H00FFFFFF,&H00000000,&H00000000,-1,0,0,0,100,100,0,0,1,4,0,2,40,40,275,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:02.63,0:00:05.18,Sub,,0,0,0,,{\k8}{\kf17}La {\kf36}gente {\kf17}ya {\kf17}no {\kf30}sale\N{\kf11}a {\kf24}ver {\kf23}qué {\kf84}encuentra.
+Dialogue: 0,0:00:05.22,0:00:06.66,Sub,,0,0,0,,{\k8}{\kf29}Sale {\kf12}a {\kf29}tiro {\kf41}hecho.
+Dialogue: 0,0:00:08.13,0:00:10.64,Sub,,0,0,0,,{\k8}{\kf24}Para {\kf15}el {\kf129}97 % {\kf15}de\N{\kf19}los {\kf53}españoles,
+Dialogue: 0,0:00:10.68,0:00:11.89,Sub,,0,0,0,,{\k8}{\kf19}las {\kf58}promociones {\kf19}son {\kf29}clave
+Dialogue: 0,0:00:11.93,0:00:13.90,Sub,,0,0,0,,{\k8}{\kf10}a {\kf14}la {\kf24}hora {\kf15}de\N{\kf38}decidir {\kf20}qué {\kf43}comprar.
+Dialogue: 0,0:00:16.13,0:00:18.80,Sub,,0,0,0,,{\k8}{\kf10}Y {\kf15}el {\kf135}43 % {\kf51}planifica\N{\kf20}sus {\kf40}compras
+Dialogue: 0,0:00:18.84,0:00:20.52,Sub,,0,0,0,,{\k8}{\kf40}mirando {\kf40}canales {\kf55}digitales.
+Dialogue: 0,0:00:24.13,0:00:25.57,Sub,,0,0,0,,{\k8}{\kf15}En {\kf67}electrónica, {\kf20}por {\kf46}ejemplo,
+Dialogue: 0,0:00:25.61,0:00:27.93,Sub,,0,0,0,,{\k8}{\kf16}el {\kf128}91 % {\kf30}busca {\kf62}información
+Dialogue: 0,0:00:27.97,0:00:29.22,Sub,,0,0,0,,{\k8}{\kf31}antes {\kf15}de {\kf46}comprar.
+Dialogue: 0,0:00:31.13,0:00:33.53,Sub,,0,0,0,,{\k8}{\kf15}Si {\kf16}en {\kf35}Tudela {\kf31}nadie {\kf15}ve\N{\kf16}tu {\kf35}oferta {\kf16}en {\kf15}el {\kf50}móvil,
+Dialogue: 0,0:00:33.57,0:00:35.58,Sub,,0,0,0,,{\k8}{\kf15}ni {\kf46}siquiera {\kf30}saben\N{\kf21}que {\kf15}la {\kf41}tienes.
+Dialogue: 0,0:00:38.13,0:00:39.44,Sub,,0,0,0,,{\k8}{\kf21}Con {\kf57}Escaparate {\kf16}de {\kf41}Tudela,
+Dialogue: 0,0:00:39.48,0:00:41.96,Sub,,0,0,0,,{\k8}{\kf16}tu {\kf57}escaparate {\kf31}llega {\kf16}al\N{\kf31}móvil {\kf15}de {\kf21}tus {\kf65}vecinos.
+Dialogue: 0,0:00:42.00,0:00:43.26,Sub,,0,0,0,,{\k8}{\kf10}Y {\kf37}cuando {\kf36}salgan {\kf16}de {\kf31}casa,
+Dialogue: 0,0:00:43.30,0:00:44.98,Sub,,0,0,0,,{\k8}{\kf26}será {\kf26}para {\kf52}comprarte {\kf10}a {\kf21}ti.
+Dialogue: 0,0:00:47.13,0:00:48.13,Sub,,0,0,0,,{\k8}{\kf58}Pruébalo {\kf46}gratis
+Dialogue: 0,0:00:48.17,0:00:50.64,Sub,,0,0,0,,{\k8}{\kf39}hasta {\kf19}el {\kf91}31 {\kf20}de {\kf45}enero.
+Dialogue: 0,0:00:52.06,0:00:53.12,Sub,,0,0,0,,{\k8}{\kf14}Si {\kf34}tienes {\kf14}un {\kf48}comercio,
+Dialogue: 0,0:00:53.16,0:00:54.32,Sub,,0,0,0,,{\k8}{\kf15}en {\kf14}la {\kf58}descripción {\kf33}tienes
+Dialogue: 0,0:00:54.36,0:00:55.89,Sub,,0,0,0,,{\k8}{\kf15}el {\kf33}enlace {\kf14}al {\kf58}formulario.
+Dialogue: 0,0:00:56.03,0:00:56.80,Sub,,0,0,0,,{\k8}{\kf11}O {\kf43}comenta {\kf27}ALTA
+Dialogue: 0,0:00:56.84,0:00:58.14,Sub,,0,0,0,,{\k8}{\kf11}y {\kf16}te {\kf16}lo {\kf54}enviamos.
+Dialogue: 0,0:00:59.06,0:01:00.26,Sub,,0,0,0,,{\k8}{\kf62}Escaparate {\kf17}de {\kf45}Tudela.
+Dialogue: 0,0:01:00.30,0:01:02.41,Sub,,0,0,0,,{\k8}{\kf41}Tu {\kf80}escaparate, {\kf17}en {\kf17}su {\kf60}móvil.
+Dialogue: 0,0:01:02.45,0:01:04.37,Sub,,0,0,0,,{\k8}{\kf17}Su {\kf45}compra, {\kf35}en {\kf17}tu {\kf45}tienda.

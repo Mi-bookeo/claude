@@ -1,129 +1,67 @@
 /* Vídeo 23 — «Se acabó comprar a ciegas» (para comercios). Se carga DESPUÉS de v22.js: reutiliza sus piezas
    (fondo crema con semitono, cajas rojas, fuentes de datos, móviles, escaparates, tarjetas, destellos, init/renderFrame)
    y sustituye las escenas S[0]…S[6] y S[9]; S[7] (PRUÉBALO GRATIS) y S[8] (CTA) son las del vídeo 22 con los textos de
-   config23.json. Personas: solo siluetas genéricas sin rasgos (mismo gris #5B5050 que las siluetas del vídeo 21),
-   con el contorno y la sombra dura de la serie. Render determinista a partir de (t local, T global).
+   config23.json. Personajes de la serie, con color y de frente: la clienta (sara.js) como protagonista y, en la
+   escena 6, también Pedro (pedro_frente.js) y María (maria.js); index23.html carga sus dependencias. Render determinista a partir de (t local, T global).
    Zona de subtítulos (y ≥ 1400) libre; fuentes pequeñas justo encima de y=1400; margen superior 10 % (y ≥ 192). */
 'use strict';
 
-const K3 = { sil: '#5B5050', silB: '#463C3C', silL: '#7A6E6E', silLB: '#625757', glow: '#FFF1A6',
+const K3 = { glow: '#FFF1A6',
   wall: ['#F7E7D7', '#FAD3CC', '#E6D9D3', '#FFE9B8', '#F3DCCB'], house: '#FAD3CC', roof: '#A52222' };
 
-/* ===================== SILUETA GENÉRICA (sin rasgos) ===================== */
-// Unidades locales: alto 100, pies en y=0, mirando a +x. o = { x, base, h, dir (1 derecha / -1 izquierda; valores
-// intermedios = giro con aplastamiento), phase (paso), amp (0 = de pie), armF/armB y elbF/elbB (grados desde «abajo»,
-// positivo = hacia delante), tilt (cabeza, + = mirando abajo), lean, col/colB, propF/propB(hx, hy) -> svg local,
-// blind (progreso 0..1 de la venda desintegrándose; null = sin venda), pocket (0..1 brillo del móvil del bolsillo) }
-const D23 = a => [Math.sin(a * PI / 180), Math.cos(a * PI / 180)];
-function silPose23(o) {
-  const p = o.phase || 0, amp = o.amp === undefined ? 1 : o.amp;
-  const bob = -1.6 * (0.5 + 0.5 * Math.cos(2 * p)) * amp;
-  const hip = [0, -46 + bob], sh = [0, -77 + bob];
-  const leg = ph => {
-    const th = 26 * Math.sin(ph) * amp, bend = (4 + 36 * Math.max(0, Math.cos(ph))) * amp;
-    const d1 = D23(th), kn = [hip[0] + d1[0] * 23, hip[1] + d1[1] * 23];
-    const a2 = th - bend, d2 = D23(a2), an = [kn[0] + d2[0] * 23, kn[1] + d2[1] * 23];
-    const d3 = D23(a2 + 90), toe = [an[0] + d3[0] * 7, an[1] + d3[1] * 7];
-    return [hip, kn, an, toe];
-  };
-  const arm = (a, e) => {
-    const d1 = D23(a), el = [sh[0] + d1[0] * 16, sh[1] + d1[1] * 16];
-    const d2 = D23(a + e), hd = [el[0] + d2[0] * 15, el[1] + d2[1] * 15];
-    return [sh, el, hd];
-  };
-  const sw = 22 * Math.sin(p) * amp;
-  return { bob, hip, sh, legF: leg(p), legB: leg(p + PI),
-    armF: arm(o.armF !== undefined ? o.armF : -sw, o.elbF !== undefined ? o.elbF : 18),
-    armB: arm(o.armB !== undefined ? o.armB : sw, o.elbB !== undefined ? o.elbB : 18) };
-}
-// punto local -> mundo
-function silWorld23(o, lx, ly) {
-  const s = o.h / 100, dir = o.dir === undefined ? 1 : o.dir;
-  return [o.x + lx * s * dir, o.base + ly * s];
-}
-function sil23(o) {
-  const s = o.h / 100, dir = o.dir === undefined ? 1 : o.dir;
-  const lw = SW * (o.lw || 0.8) / s;
-  const col = o.col || K3.sil, colB = o.colB || K3.silB;
-  const P = silPose23(o);
-  const pts = a => a.map(([x, y], i) => (i ? 'L' : 'M') + f(x) + ' ' + f(y)).join(' ');
-  const limb = (a, wd, c) => `<path d="${pts(a)}" stroke="${INK}" stroke-width="${f(wd + lw * 2)}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>` +
-    `<path d="${pts(a)}" stroke="${c}" stroke-width="${wd}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
-  const stl = v => `stroke="${INK}" stroke-width="${f(lw * v)}" stroke-linejoin="round"`;
-  const hb = P.armB[2], hf = P.armF[2];
+/* ===================== PERSONAJES DE LA SERIE (de frente, con color) ===================== */
+// Protagonista: la CLIENTA de la serie (sara.js: melena ondulada castaña, chaqueta verde, top crema, vaqueros, bolso
+// cruzado). En la escena 6 la acompañan Pedro (pedro_frente.js) y María (maria.js). Todos de frente, mirando a cámara.
+// local -> mundo (suelo local en y=208 para la clienta, 204 para María; Pedro escala con PFR.tall)
+const cPt = (px, py, sc, lx, ly, gy = 208) => [px + (lx - 190) * sc, py + (ly - gy) * sc];
+// venda blanca sobre los ojos (coordenadas locales de la clienta); u = desintegración (0 entera, 1 desaparecida)
+function blindfoldC(u, T, w) {
   let g = '';
-  // brazo y pierna de atrás
-  g += limb(P.armB, 8, colB);
-  if (o.propB) g += o.propB(hb[0], hb[1], lw);
-  g += limb(P.legB, 11, colB);
-  // tronco
-  const b = P.bob;
-  g += `<path d="M-8 ${f(-84 + b)} Q-12 ${f(-84 + b)} -12 ${f(-79 + b)} L-10.5 ${f(-46 + b)} Q-10 ${f(-41 + b)} -5 ${f(-41 + b)} L6 ${f(-41 + b)} Q11 ${f(-41 + b)} 11 ${f(-46 + b)} L12.5 ${f(-79 + b)} Q12.5 ${f(-84 + b)} 8 ${f(-84 + b)} Z" fill="${col}" ${stl(1)}/>`;
-  // móvil en el bolsillo de atrás (escena 6)
-  if (o.pocket !== undefined) {
-    const lit = clamp(o.pocket);
-    if (lit > 0.01) g += `<circle cx="-12" cy="${f(-52 + b)}" r="${f(9 + 3 * lit)}" fill="${K3.glow}" opacity="${f(0.75 * lit)}"/>`;
-    g += `<rect x="-15.5" y="${f(-58 + b)}" width="6.5" height="11" rx="1.4" fill="#2B2626" ${stl(0.7)}/>`;
-    g += `<rect x="-14.6" y="${f(-56.8 + b)}" width="4.7" height="6.5" rx="0.8" fill="${lit > 0.01 ? K3.glow : '#6E6E6E'}"/>`;
-    g += `<path d="M-17 ${f(-50 + b)} H-5" stroke="${INK}" stroke-width="${f(lw * 0.7)}" stroke-linecap="round"/>`;
-  }
-  // cabeza (inclinable) + venda
-  const tilt = o.tilt || 0, nk = [0, -83 + b];
-  let hd = `<rect x="-4" y="${f(-89 + b)}" width="8" height="8" fill="${col}" ${stl(0.8)}/>`;
-  hd += `<circle cx="1.5" cy="${f(-95 + b)}" r="10.5" fill="${col}" ${stl(1)}/>`;
-  if (o.blind !== undefined && o.blind !== null) hd += blindfold23(o.blind, o.T || 0, b, lw);
-  g += `<g transform="rotate(${f(tilt)} ${f(nk[0])} ${f(nk[1])})">${hd}</g>`;
-  // pierna y brazo de delante
-  g += limb(P.legF, 11, col);
-  g += limb(P.armF, 8, col);
-  if (o.propF) g += o.propF(hf[0], hf[1], lw);
-  let out = `<g transform="translate(${f(o.x)} ${f(o.base)}) scale(${f(s * dir)} ${f(s)})${o.lean ? ` rotate(${f(o.lean)} 0 -46)` : ''}">${g}</g>`;
-  // sombra en el suelo (no se gira con la silueta)
-  if (o.shadow !== false) out = `<ellipse cx="${f(o.x)}" cy="${f(o.base + 2 * s)}" rx="${f(22 * s)}" ry="${f(3.6 * s)}" fill="${INK}" opacity="0.2"/>` + out;
-  return out;
-}
-// venda blanca sobre los ojos con nudo detrás; u = progreso de la desintegración (0 entera, 1 desaparecida)
-function blindfold23(u, T, b, lw) {
-  let g = '';
-  const n = 9, x0 = -9.8, x1 = 12.4, wd = (x1 - x0) / n, y = -99 + b;
-  // nudo y puntas (ondean)
-  const ku = 1 - clamp(u * 1.6);
+  const n = 10, x0 = 174.4, x1 = 205.6, wd = (x1 - x0) / n, y0 = 72.8, h = 9.6;
+  const ku = 1 - clamp(u * 1.8);
   if (ku > 0.01) {
-    const fl = 2.2 * Math.sin(T * 9);
-    g += `<g opacity="${f(ku)}"><path d="M-9 ${f(y + 2)} Q-15 ${f(y + 3 + fl)} -19 ${f(y + 7 + fl)} L-17 ${f(y + 9 + fl)} Q-13 ${f(y + 6)} -9 ${f(y + 5)} Z" fill="#FFFFFF" stroke="${INK}" stroke-width="${f(lw * 0.6)}" stroke-linejoin="round"/>` +
-      `<path d="M-9 ${f(y + 4)} Q-14 ${f(y + 9 - fl)} -16 ${f(y + 14 - fl)} L-13.5 ${f(y + 14.5 - fl)} Q-12 ${f(y + 9)} -8 ${f(y + 6)} Z" fill="#FFFFFF" stroke="${INK}" stroke-width="${f(lw * 0.6)}" stroke-linejoin="round"/>` +
-      `<circle cx="-9.5" cy="${f(y + 3.5)}" r="2.3" fill="#FFFFFF" stroke="${INK}" stroke-width="${f(lw * 0.6)}"/></g>`;
+    const fl = 1.6 * Math.sin(T * 9);
+    g += `<g opacity="${f(ku)}"><path d="M205 76 Q211 ${f(74 + fl)} 215 ${f(77 + fl)} L214 ${f(80 + fl)} Q210 ${f(78 + fl * 0.5)} 205 79 Z" fill="#FFFFFF" stroke="${INK}" stroke-width="${w(1.6)}" stroke-linejoin="round"/>` +
+      `<path d="M205 78 Q209 ${f(83 - fl)} 212 ${f(87 - fl)} L209.6 ${f(88.4 - fl)} Q207 ${f(84 - fl * 0.5)} 204 80 Z" fill="#FFFFFF" stroke="${INK}" stroke-width="${w(1.6)}" stroke-linejoin="round"/>` +
+      `<circle cx="205.4" cy="77.6" r="2.6" fill="#FFFFFF" stroke="${INK}" stroke-width="${w(1.6)}"/></g>`;
   }
   for (let i = 0; i < n; i++) {
-    const t0 = 0.55 * hash(i * 2.3 + 1), q = clamp((u - t0) / 0.45);
-    const x = x0 + i * wd;
-    if (q <= 0) {
-      g += `<rect x="${f(x)}" y="${f(y)}" width="${f(wd + 0.15)}" height="6.6" fill="#FFFFFF"/>`;
-      continue;
-    }
-    // la tira se rompe en partículas que suben y se desvanecen
+    const t0 = 0.55 * hash(i * 2.3 + 1), q = clamp((u - t0) / 0.45), x = x0 + i * wd;
+    if (q <= 0) { g += `<rect x="${f(x)}" y="${y0}" width="${f(wd + 0.12)}" height="${h}" fill="#FFFFFF"/><path d="M${f(x)} ${f(y0 + 3.2)} H${f(x + wd)}" stroke="#E6DEDC" stroke-width="${w(0.9)}"/>`; continue; }
     for (let j = 0; j < 3; j++) {
       const h1 = hash(i * 7.1 + j * 3.3), h2 = hash(i * 1.9 + j * 5.7);
-      const px = x + wd / 2 + (h1 - 0.6) * 22 * q, py = y + 1 + j * 2.2 - (10 + 18 * h2) * q;
-      const r = (1.6 + h2) * (1 - q);
-      if (r > 0.05) g += `<rect x="${f(px - r)}" y="${f(py - r)}" width="${f(r * 2)}" height="${f(r * 2)}" fill="${j % 2 ? '#FFFFFF' : K.yel}" opacity="${f(1 - q)}" transform="rotate(${f(q * 160 + i * 20)} ${f(px)} ${f(py)})"/>`;
+      const px = x + wd / 2 + (h1 - 0.4) * 26 * q, py = y0 + 2 + j * 3 - (12 + 22 * h2) * q, r = (1.4 + h2) * (1 - q);
+      if (r > 0.05) g += `<rect x="${f(px - r)}" y="${f(py - r)}" width="${f(r * 2)}" height="${f(r * 2)}" fill="${j % 2 ? '#FFFFFF' : K.yel}" stroke="${INK}" stroke-width="${w(0.6)}" opacity="${f(1 - q)}" transform="rotate(${f(q * 160 + i * 20)} ${f(px)} ${f(py)})"/>`;
     }
   }
-  if (u < 0.999) g += `<path d="M${x0} ${f(y)} H${x1} M${x0} ${f(y + 6.6)} H${x1}" stroke="${INK}" stroke-width="${f(lw * 0.6)}" opacity="${f(1 - clamp(u * 2))}"/>`;
+  if (u < 0.999) g += `<path d="M${x0} ${y0} H${x1} M${x0} ${y0 + h} H${x1}" stroke="${INK}" stroke-width="${w(1.8)}" stroke-linecap="round" opacity="${f(1 - clamp(u * 2))}"/>`;
   return g;
 }
-// accesorios en la mano (coordenadas locales de la silueta)
-const phoneProp23 = (lit = 0, sc = 1) => (hx, hy, lw) => {
+// lista de la compra colgando de la mano (item de armC: se dibuja bajo la mano)
+const listItem23 = (H, w) => `<g transform="translate(${f(H[0])} ${f(H[1] + 2)}) rotate(-8)"><rect x="-7" y="0" width="14" height="18" rx="1.2" fill="#FFFFFF" stroke="${INK}" stroke-width="${w(1.8)}"/>` +
+  [4.5, 8.5, 12.5].map((y, i) => `<path d="M-3.6 ${y} l1.2 1.2 l2 -2.4" stroke="${K.ok}" stroke-width="${w(1)}" fill="none" stroke-linecap="round"/><path d="M0.4 ${y} H${[4.6, 3.4, 4][i]}" stroke="${C.red}" stroke-width="${w(1.2)}" stroke-linecap="round"/>`).join('') + `</g>`;
+// móvil que asoma del bolsillo (mundo); lit 0..1 = pantalla encendida
+function pocketPhone23(x, y, sc, lit) {
+  const k = SW * 0.8 / sc;
   let g = '';
-  if (lit > 0.01) g += `<circle cx="${f(hx + 2)}" cy="${f(hy - 5)}" r="${f(14 * sc * lit)}" fill="${K3.glow}" opacity="${f(0.7 * clamp(lit))}"/>`;
-  g += `<g transform="translate(${f(hx + 1)} ${f(hy - 4)}) scale(${f(sc)})"><rect x="-5" y="-9" width="10" height="17" rx="2" fill="#2B2626" stroke="${INK}" stroke-width="${f(lw * 0.8 / sc)}"/>` +
-    `<rect x="-3.6" y="-7.2" width="7.2" height="12" rx="1" fill="${lit > 0.01 ? '#FFFFFF' : '#8A8A8A'}"/>` +
-    (lit > 0.01 ? `<rect x="-3.6" y="-7.2" width="7.2" height="2.6" fill="${C.red}"/><rect x="-2.6" y="-3.4" width="5.2" height="2" rx="0.8" fill="#E8E1DF"/><rect x="-2.6" y="-0.4" width="5.2" height="2" rx="0.8" fill="#E8E1DF"/>` : '') + `</g>`;
-  return g;
-};
-const listProp23 = () => (hx, hy, lw) =>
-  `<g transform="translate(${f(hx + 1)} ${f(hy - 3)}) rotate(-12)"><rect x="-6" y="-12" width="12" height="16" rx="1" fill="#FFFFFF" stroke="${INK}" stroke-width="${f(lw * 0.7)}"/>` +
-  [-8.5, -5, -1.5].map(y => `<path d="M-3.8 ${y} H4" stroke="${C.red}" stroke-width="1.5" stroke-linecap="round"/>`).join('') + `</g>`;
+  if (lit > 0.01) g += `<circle cy="-5" r="${f(10 + 3 * lit)}" fill="${K3.glow}" opacity="${f(0.8 * clamp(lit))}"/>`;
+  g += `<rect x="-4" y="-11" width="8" height="13" rx="1.6" fill="#2B2626" stroke="${INK}" stroke-width="${f(k)}"/>`;
+  g += `<rect x="-2.8" y="-9.8" width="5.6" height="7.4" rx="0.8" fill="${lit > 0.01 ? '#FFFFFF' : '#6E6E6E'}"/>`;
+  if (lit > 0.01) g += `<rect x="-2.8" y="-9.8" width="5.6" height="1.8" fill="${C.red}"/>`;
+  g += `<path d="M-6.5 -1 H6.5" stroke="${INK}" stroke-width="${f(k)}" stroke-linecap="round"/>`;
+  return at(x, y, sc, g);
+}
+// clienta con parámetros comunes (respiración, parpadeo, paso)
+function clienta23(px, py, sc, T, o = {}) {
+  const walking = o.walkPh !== undefined;
+  const base = { bob: (walking ? -1.5 * Math.abs(Math.sin(o.walkPh)) : 0) + breathA(T, sc), blink: blinkA(T, 0.7), expr: 'smile',
+    walk: walking ? o.walkPh : undefined, sway: walking ? 4 * Math.sin(o.walkPh) : 2 * Math.sin(T * 2), head: walking ? 2 * Math.sin(o.walkPh) : 0,
+    armB: { h: [168 - (walking ? 4 * Math.sin(o.walkPh) : 0), 140], side: 1, hand: 'fist', hs: 1.2 },
+    armF: { h: [212 + (walking ? 4 * Math.sin(o.walkPh) : 0), 140], side: -1, hand: 'fist', hs: 1.2 } };
+  const oo = Object.assign(base, o);
+  if (o.bobAdd) oo.bob += o.bobAdd;
+  return shadowEll(px, py + 4, 34 * sc) + placeClienta(px, py, sc, oo);
+}
 
 /* ===================== CALLE, CASA Y TIENDAS ===================== */
 // calle: cielo, fachadas lejanas y acera con semitono; gy = línea del suelo
@@ -261,49 +199,43 @@ function dots23(p0, p1, p2, u, n = 16, r = 7, col = C.red) {
 
 /* ============================ ESCENAS ============================ */
 
-/* ---------- 0) HOOK: silueta con venda; aparece el móvil, la venda se desintegra, levanta la cabeza ---------- */
+/* ---------- 0) HOOK: la clienta con venda; aparece el móvil, la venda se desintegra y levanta la cabeza ---------- */
 S[0] = (t, T, sc) => {
   const c = cues(sc, { box: 0.1, l1: 0.15, l2: 0.35, phone: 0.75, blind: [1.0, 1.5], lift: [1.4, 1.8] });
-  const GY = 1330;
+  const GY = 1330, SC = 4.2;
   let w = street23(GY, T);
-  // pasos: lentos y a tientas con la venda; decididos al levantar la cabeza
-  const kl = easeInOut(seg(t, c.lift[0], c.lift[1]));
-  const ph = 2 * PI * (0.75 * t + 1.0 * Math.max(0, t - c.lift[0]) * kl);
-  const x = 360 + 40 * t + 90 * Math.max(0, t - c.lift[0]) * kl;
-  const ub = seg(t, c.blind[0], c.blind[1]);
-  const kp = pop(t, c.phone, 0.45);
-  const o = { x, base: GY + 20, h: 720, phase: ph, amp: lerp(0.55, 0.9, kl), T,
-    armF: lerp(84, 38, kl), elbF: lerp(4, 72, kl), armB: lerp(72, -18 * Math.sin(ph), kl), elbB: lerp(4, 18, kl),
-    tilt: lerp(9, -10, kl) + 4 * Math.sin(seg(t, c.lift[1], c.lift[1] + 0.5) * PI) * 0,
-    blind: t < c.blind[0] ? 0 : ub,
-    propF: kp > 0.01 ? (hx, hy, lw) => `<g transform="translate(${f(hx)} ${f(hy)}) scale(${f(kp)}) translate(${f(-hx)} ${f(-hy)})">${phoneProp23(t >= c.phone ? 1 : 0, 1.25)(hx, hy, lw)}</g>` : null };
-  if (t < c.lift[0]) o.lean = 3;
-  w += sil23(o);
-  // destello cuando aparece el móvil
-  if (t >= c.phone) {
-    const hp = silPose23(o).armF[2], [hx, hy] = silWorld23(o, hp[0], hp[1] - 4);
-    w += flash22(hx, hy, t, c.phone, 170, 6);
-  }
-  // signos de duda mientras va a ciegas
+  const kl = easeInOut(seg(t, c.lift[0], c.lift[1])), gro = 1 - kl;
+  const x = 470 + 30 * t + 70 * Math.max(0, t - c.lift[0]) * kl;
+  const ub = t < c.blind[0] ? 0 : seg(t, c.blind[0], c.blind[1]);
+  const hop = t >= c.lift[0] ? -14 * Math.max(0, damp(t - c.lift[0], 10, 5)) : 0;
+  const gw = Math.sin(T * 4.2);
+  const armF = t < c.phone ? { h: [231 + 3 * gw, 97 + 2 * gw], side: 1, hand: 'open', hs: 1.35 }
+    : { h: lerp2([231, 97], [222, 106], kl), side: 1, hand: 'phone', hs: lerp(1.25, 1.7, kl) * clamp(pop(t, c.phone, 0.4) + 0.001), rot: 10 };
+  const armB = { h: lerp2([149 - 3 * gw, 97 - 2 * gw], [168, 140], kl), side: -1, hand: kl > 0.5 ? 'fist' : 'open', hs: kl > 0.5 ? 1.2 : 1.35 };
+  if (kl > 0.5) armB.side = 1;
+  w += clienta23(x, GY, SC, T, { walkPh: 2 * PI * (0.9 * t + 1.2 * Math.max(0, t - c.lift[0]) * kl),
+    expr: t < c.blind[1] ? 'worried' : 'joy', look: kl > 0.3 ? [0.8, -0.9] : [0, 0], head: t < c.lift[0] ? 5 * Math.sin(T * 2.4) : 0,
+    bobAdd: 4 * gro + hop, armF, armB, front: t < c.blind[1] ? (wf => blindfoldC(ub, T, wf)) : undefined });
+  if (t >= c.phone) { const [hx, hy] = cPt(x, GY, SC, 231, 86); w += flash22(hx + 60, hy, t, c.phone, 170, 0); [[150, -120, 30], [190, 40, 24], [100, 150, 20]].forEach(([dx, dy, r], i) => { w += sparkle(hx + dx, hy + dy, r, pop(t, c.phone + 0.05 * i, 0.4) * (0.75 + 0.25 * Math.sin(T * 8 + i)), i % 2 ? K.yel : '#FFFFFF'); }); }
+  // interrogaciones mientras va a ciegas
   if (t < c.blind[1]) {
-    const kq = pop(t, 0.25, 0.4) * (1 - clamp(seg(t, c.blind[0], c.blind[1])));
-    const [qx, qy] = silWorld23(o, 4, -122);
-    w += at(qx + 70, qy, kq, text('?', 0, 0, { size: 120, fill: K.yel, sw: SW * 2, sd: 6 }), 12 + 6 * Math.sin(T * 5));
-    w += at(qx - 40, qy + 30, kq * 0.8, text('?', 0, 0, { size: 90, fill: '#FFFFFF', sw: SW * 2, sd: 5 }), -14 + 6 * Math.sin(T * 4));
+    const kq = pop(t, 0.25, 0.4) * (1 - seg(t, c.blind[0], c.blind[1]));
+    const [qx, qy] = cPt(x, GY, SC, 190, 44);
+    w += at(qx + 120, qy, kq, text('?', 0, 0, { size: 120, fill: K.yel, sw: SW * 2, sd: 6 }), 12 + 6 * Math.sin(T * 5));
+    w += at(qx - 120, qy + 30, kq * 0.8, text('?', 0, 0, { size: 90, fill: '#FFFFFF', sw: SW * 2, sd: 5 }), -14 + 6 * Math.sin(T * 4));
   }
   let s = cam(comicZoom(t, 1.08) * lerp(1, 1.04, t / sc.duration), 540, 900, w);
   s += redBox22(540, 345, 980, [[TX('h1', 'SE ACABÓ'), 120, c.l1], [TX('h2', 'COMPRAR A CIEGAS'), 104, c.l2, K.yel]], t, pop(t, c.box, 0.5), { lh: 122, pad: 56, rot: lerp(-6, -2, clamp(pop(t, c.box, 0.5))) });
   return s;
 };
 
-/* ---------- 1) A TIRO HECHO: de casa a la tienda en línea recta, con móvil y lista ---------- */
+/* ---------- 1) A TIRO HECHO: la clienta sale de casa con el móvil y la lista y va recta a la tienda ---------- */
 S[1] = (t, T, sc) => {
   const c = cues(sc, { t1: 0.15, t2: 1.6, door: 0.1, walk: [0.35, 4.3], arrow: [0.3, 1.1], enter: 4.3 });
-  const GY = 1230;
+  const GY = 1230, SC = 2.35;
   let w = street23(GY, T, { blds: [[340, 220, 520], [560, 200, 440]] });
   w += house23(40, GY, 300, 470, easeOut(seg(t, c.door, c.door + 0.35)));
   w += farShop22(860, GY, 380, 430);
-  // flecha de trayecto (recta) de la puerta de casa a la de la tienda
   const x0 = 230, x1 = 925, ay = 1318;
   const ka = easeOut(seg(t, c.arrow[0], c.arrow[1]));
   if (ka > 0) {
@@ -312,17 +244,15 @@ S[1] = (t, T, sc) => {
     w += `<line x1="${x0}" y1="${ay}" x2="${f(xe)}" y2="${ay}" stroke="${C.red}" stroke-width="18" stroke-linecap="round" stroke-dasharray="1 44" stroke-dashoffset="${f(-T * 90)}"/>`;
     w += at(xe + 30, ay, pop(t, c.arrow[1] - 0.1, 0.4), `<path d="M-30 -36 L34 0 L-30 36 Z" transform="translate(6 6)" fill="${INK}"/><path d="M-30 -36 L34 0 L-30 36 Z" fill="${C.red}" ${st(0.9)}/>`);
   }
-  // silueta: sale por la puerta y camina rápido, recta, hasta la puerta de la tienda
   const u = clamp((t - c.walk[0]) / (c.walk[1] - c.walk[0]));
-  const xs = lerp(235, 930, u);
+  const xs = lerp(250, 930, u);
   const walking = t >= c.walk[0] && t < c.walk[1];
   const ke = 1 - clamp(seg(t, c.enter, c.enter + 0.35));
   if (t >= c.walk[0] - 0.05 && ke > 0.01) {
-    const o = { x: xs, base: 1290, h: 340, phase: 2 * PI * 2.0 * Math.max(0, t - c.walk[0]), amp: walking ? 1 : 0.2, lean: 4, T,
-      armF: 44, elbF: 70, armB: -14 * Math.sin(2 * PI * 2.0 * t), elbB: 60,
-      propF: phoneProp23(1, 1.15), propB: listProp23() };
-    let g = sil23(o);
-    // líneas de velocidad detrás
+    const ph = 2 * PI * 2.0 * Math.max(0, t - c.walk[0]);
+    let g = clienta23(xs, 1290, SC, T, { walkPh: walking ? ph : undefined, expr: 'determined', look: [1.4, 0],
+      armF: { h: [223, 108], side: 1, hand: 'phone', hs: 1.6, rot: 12 },
+      armB: { h: [164 - 3 * Math.sin(ph), 138], side: 1, hand: 'fist', hs: 1.2, item: listItem23 } });
     if (walking) for (let i = 0; i < 3; i++) {
       const yy = 1290 - 340 * (0.45 + 0.14 * i), len = 70 + 30 * hash(i + Math.floor(T * 8));
       g += `<path d="M${f(xs - 75 - 10 * i)} ${f(yy)} H${f(xs - 75 - 10 * i - len)}" stroke="${INK}" stroke-width="7" stroke-linecap="round" opacity="0.55"/>`;
@@ -484,18 +414,22 @@ S[5] = (t, T, sc) => {
     q += at(ox + 440, 790, kp, phone22(-82, -150, 164, 300, scr, { sw: 0.8 }), right ? 5 : -5);
     if (!right && t >= c.empty + 0.3) q += at(ox + 505, 655, pop(t, c.empty + 0.3, 0.45), cross23(34));
     if (right && t >= c.check) { q += at(ox + 505, 655, pop(t, c.check, 0.45), check22(36)); q += flash22(ox + 440, 790, t, c.check, 160, 5); }
-    // silueta
+    // la clienta: a la izquierda pasa de largo hacia la otra tienda; a la derecha ve la oferta y entra
+    const SCc = 1.95;
     if (!right) {
       const u = seg(t, c.walkL[0], c.walkL[1]), x = lerp(ox - 60, ox + 440, u);
       const ke = 1 - seg(t, c.walkL[1] - 0.3, c.walkL[1]);
       const walking = t > c.walkL[0] && t < c.walkL[1];
-      if (ke > 0.01) q += `<g opacity="${f(ke)}">${sil23({ x, base: GY + 16, h: 290, phase: 2 * PI * 1.5 * t, amp: walking ? 1 : 0.2, T, armF: 44, elbF: 72, propF: phoneProp23(0, 1.2) })}</g>`;
+      if (ke > 0.01) q += `<g opacity="${f(ke)}">${clienta23(x, GY + 14, SCc, T, { walkPh: walking ? 2 * PI * 1.5 * t : undefined, expr: 'smile', look: [1.4, 0] })}</g>`;
     } else {
+      const ue = seg(t, c.enter, c.enter + 0.4);
       const u = easeOut(seg(t, c.walkR[0], c.walkR[1]) * 1.05), x = lerp(ox - 60, ox + 175, clamp(u));
-      const ke = 1 - seg(t, c.enter, c.enter + 0.4);
+      const ke = 1 - ue;
       const walking = t > c.walkR[0] && t < c.walkR[1] - 0.15;
-      // al ver la tarjeta se gira hacia la tienda (de frente a la puerta = se aleja hacia el fondo)
-      if (ke > 0.01) q += `<g opacity="${f(ke)}">${sil23({ x, base: GY + 16 - 20 * seg(t, c.enter, c.enter + 0.4), h: 290 * (1 - 0.15 * seg(t, c.enter, c.enter + 0.4)), phase: 2 * PI * 1.5 * t, amp: walking ? 1 : 0.15, T, armF: 44, elbF: 72, propF: phoneProp23(t >= c.card ? 1 : 0, 1.2) })}</g>`;
+      const sees = t >= c.check;
+      if (ke > 0.01) q += `<g opacity="${f(ke)}">${clienta23(x, GY + 14 - 20 * ue, SCc * (1 - 0.15 * ue), T, { walkPh: walking ? 2 * PI * 1.5 * t : undefined,
+        expr: sees ? 'joy' : 'smile', look: sees ? [-0.6, -0.4] : [1.4, 0],
+        armF: t >= c.card ? { h: [223, 108], side: 1, hand: 'phone', hs: 1.6, rot: 12 } : undefined })}</g>`;
       if (t >= c.enter) q += flash22(ox + 175, 1180, t, c.enter, 120, 5);
     }
     g += `<g clip-path="url(#${id})">${q}</g>`;
@@ -509,13 +443,26 @@ S[5] = (t, T, sc) => {
 };
 
 /* ---------- 6) EL ESCAPARATE LLEGA A SU BOLSILLO ---------- */
-const SILS6 = [[150, 0], [360, 1], [570, 2], [780, 3]];
+// vecinos de la serie, de frente: clienta, Pedro y María (x, quién)
+const PEOPLE6 = [[175, 'clienta'], [445, 'pedro'], [705, 'maria']];
+const pocketLocal6 = { clienta: [200, 147, 208], pedro: [199, 146, 208], maria: [199, 152, 204] };
+function person6(who, x, base, sc, T, o) {
+  if (who === 'clienta') return clienta23(x, base, sc, T, o);
+  if (who === 'pedro') {
+    const s = sc;
+    return shadowEll(x, base + 4, 34 * sc) + placePF(x, base, s, Object.assign({ expr: 'normal', blink: blinkA(T, 1.9), bob: breathA(T, sc) }, o));
+  }
+  return shadowEll(x, base + 4, 34 * sc) + placeMaria(x, base, sc, Object.assign({ expr: 'happy', blink: blinkA(T, 2.6), bob: breathA(T, sc), curl: 3 * Math.sin(T * 2) }, o));
+}
+function pocketPt6(who, x, base, sc) {
+  const [lx, ly, gy] = pocketLocal6[who];
+  return cPt(x, base, who === 'pedro' ? sc * PFR.tall : sc, lx, ly, gy);
+}
 S[6] = (t, T, sc) => {
   const c = cues(sc, { logo: 0.05, title: 0.2, phone: 0.3, cards: [0.8, 1.4, 2.0], sils: 0.6, lines: 2.6, every: 0.35, turn: 4.4, lit: 5.4 });
   let s = bg22();
   s += logoBadge(540, 250, 120, 0, pop(t, c.logo, 0.5), 'logoR');
   s += redBox22(540, 395, 960, [[TX('s6', 'TU ESCAPARATE, EN SU MÓVIL'), 80, c.title + 0.05]], t, pop(t, c.title, 0.5), { lh: 96, pad: 44, rot: -1.5 });
-  // tienda «TU TIENDA» que se ilumina
   const kl = t >= c.lit ? t - c.lit : 0;
   s += shopLit23(820, 1030, 380, 420, TX('tuTienda', 'TU TIENDA'), t >= c.lit ? 0.5 + kl : 0, T);
   if (t >= c.lit) { s += flash22(820, 820, t, c.lit, 260, 0); [[640, 1080, 26], [1010, 1075, 22], [1000, 560, 24]].forEach(([x, y, r], i) => { s += sparkle(x, y, r, pop(t, c.lit + 0.06 * i, 0.4) * (0.75 + 0.25 * Math.sin(T * 8 + i)), i % 2 ? K.yel : '#FFFFFF'); }); }
@@ -535,40 +482,32 @@ S[6] = (t, T, sc) => {
     return q;
   };
   s += at(PX + PW / 2, PY + PH / 2, kp, `<g transform="translate(${-(PX + PW / 2)} ${-(PY + PH / 2)})">${phone22(PX, PY, PW, PH, scr)}</g>`, -3);
-  // siluetas con el móvil en el bolsillo
-  const GYs = 1385, HS = 265;
-  SILS6.forEach(([x, j]) => {
+  // vecinos con el móvil en el bolsillo: les llega la línea, el móvil vibra y se giran hacia la tienda
+  const GYs = 1385, SCp = 1.9;
+  PEOPLE6.forEach(([x, who], j) => {
     const ks = pop(t, c.sils + 0.1 * j, 0.45);
     if (ks <= 0.01) return;
-    const tArr = c.lines + j * c.every + 0.7;   // llega la línea a su bolsillo
-    const tTurn = c.turn + 0.15 * j;
-    const turnU = easeInOut(seg(t, tTurn, tTurn + 0.25));
-    const dir = lerp(-1, 1, turnU);
-    const o = { x, base: GYs, h: HS * (0.92 + 0.08 * (j % 2)), dir: Math.abs(dir) < 0.12 ? (dir < 0 ? -0.12 : 0.12) : dir,
-      amp: 0, phase: 0, armF: 6 + 3 * Math.sin(T * 1.4 + j), armB: -4, elbF: 14, elbB: 12,
-      tilt: t >= tArr && t < tTurn ? 14 : (t >= tTurn ? -6 : 3), T,
-      col: j % 2 ? K3.silL : K3.sil, colB: j % 2 ? K3.silLB : K3.silB,
-      pocket: t >= tArr ? 0.6 + 0.4 * Math.sin((t - tArr) * 10) : 0 };
-    const hopY = t >= tArr ? -14 * Math.max(0, damp(t - tArr, 18, 7)) : 0;
-    o.base += hopY;
-    s += at(x, GYs, ks, `<g transform="translate(${-x} ${-GYs})">${sil23(o)}</g>`);
-    if (t >= tArr && t < tArr + 0.4) {
-      const [px, py] = silWorld23(o, -12, -52), q = (t - tArr) / 0.4;
-      s += `<circle cx="${f(px)}" cy="${f(py)}" r="${f(lerp(14, 60, q))}" fill="none" stroke="${K.yel}" stroke-width="${f(8 * (1 - q) + 1)}" opacity="${f(1 - q)}"/>`;
-    }
-    // si se ha girado, flechita de «van a tu tienda»
-    if (t >= tTurn + 0.3) {
-      const [hx, hy] = silWorld23(o, 0, -122);
-      s += at(hx, hy, pop(t, tTurn + 0.3, 0.4), `<path d="M-18 -10 L4 -10 L4 -22 L26 0 L4 22 L4 10 L-18 10 Z" fill="${K.yel}" ${st(0.6)}/>`);
-    }
+    const tArr = c.lines + j * c.every + 0.7, tTurn = c.turn + 0.15 * j;
+    const arrived = t >= tArr, turned = t >= tTurn;
+    const hop = arrived ? -12 * Math.max(0, damp(t - tArr, 18, 7)) : 0;
+    const tu = easeOut(seg(t, tTurn, tTurn + 0.3));
+    const o = { expr: turned ? (who === 'pedro' ? 'grin' : 'joy') : (arrived ? 'surprise' : (who === 'pedro' ? 'normal' : 'happy')),
+      look: turned ? [1.8, -0.4] : (arrived ? [0.4, 1.6] : [-1.2, 0]), head: lerp(arrived ? -4 : -2, 7, tu),
+      bobAdd: hop };
+    if (who === 'pedro') o.bob = breathA(T, SCp) + hop;
+    if (turned) o.armF = { h: lerp2([212, 140], [228, 92], tu), side: 1, hand: 'point', hs: 1.35 };
+    let g = person6(who, x, GYs, SCp, T, o);
+    const [px, py] = pocketPt6(who, x, GYs, SCp);
+    const sh = arrived && t < tTurn ? 3 * Math.sin((t - tArr) * 60) * Math.max(0, 1 - (t - tArr) * 1.5) : 0;
+    g += pocketPhone23(px + sh, py + hop, SCp * 1.1, arrived ? 0.6 + 0.4 * Math.sin((t - tArr) * 10) : 0);
+    if (arrived && t < tArr + 0.4) { const q = (t - tArr) / 0.4; g += `<circle cx="${f(px)}" cy="${f(py)}" r="${f(lerp(14, 60, q))}" fill="none" stroke="${K.yel}" stroke-width="${f(8 * (1 - q) + 1)}" opacity="${f(1 - q)}"/>`; }
+    s += at(x, GYs, ks, `<g transform="translate(${-x} ${-GYs})">${g}</g>`);
   });
   // líneas punteadas del móvil grande a cada bolsillo
-  SILS6.forEach(([x, j]) => {
+  PEOPLE6.forEach(([x, who], j) => {
     const t0 = c.lines + j * c.every, u = clamp((t - t0) / 0.7);
     if (u <= 0) return;
-    const dirNow = t >= c.turn + 0.15 * j + 0.125 ? 1 : -1;
-    const o = { x, base: GYs, h: HS * (0.92 + 0.08 * (j % 2)), dir: dirNow };
-    const p2 = silWorld23(o, -12, -52), p0 = [PX + PW * 0.55, PY + PH - 10];
+    const p2 = pocketPt6(who, x, GYs, SCp), p0 = [PX + PW * 0.55, PY + PH - 10];
     const p1 = [lerp(p0[0], p2[0], 0.5), Math.max(p0[1], p2[1]) + 40];
     s += `<g opacity="${f(t > c.lit + 0.6 ? Math.max(0.35, 1 - (t - c.lit - 0.6)) : 1)}">${dots23(p0, p1, p2, u, 14, 8)}</g>`;
   });
@@ -593,5 +532,34 @@ S[9] = (t, T, sc) => {
   }
   s += pill22(TX('web', 'escaparatetudela.es'), 540, 1290, pop(t, c.url, 0.5), { size: 52, col: INK });
   [[150, 900, 30], [930, 890, 26], [120, 1250, 18], [960, 1260, 20]].forEach(([x, y, r], i) => { s += sparkle(x, y, r, pop(t, c.t1 + 0.1 * i, 0.4) * (0.75 + 0.25 * Math.sin(t * 8 + i)), i % 2 ? K.yel : '#FFFFFF'); });
+  return s;
+};
+
+/* ---------- 8) CTA con «Comenta ALTA» en grande (regla fija del CLAUDE.md, versión con voz) ----------
+   Hasta cues.big es la escena 8 del vídeo 22 con los textos de config23.json. Desde cues.big (cuando la voz dice
+   «comenta alta») desaparece todo lo de arriba y queda solo «Comenta» y, debajo y aún más grande, «ALTA» en una franja
+   roja con letras amarillas, hasta el corte a la tarjeta final. Sin cues.big (config23.json) la escena no cambia. */
+const S8_22 = S[8];
+S[8] = (t, T, sc) => {
+  const c = cues(sc, {});
+  if (c.big === undefined || t < c.big) return S8_22(t, T, sc);
+  const u = t - c.big;
+  let s = `<rect width="${W}" height="${H}" fill="${C.red}"/>` + rays(540, 820, 18, t * 7, K.dred);
+  if (u < 0.25) s += `<rect width="${W}" height="${H}" fill="#FFFFFF" opacity="${f(0.6 * (1 - u / 0.25))}"/>`;
+  const pulse = 1 + 0.025 * Math.sin(u * 2 * PI * 1.1);
+  const w1 = TX('com1', 'Comenta'), w2 = TX('com2', 'ALTA');
+  s += at(540, 600, pop(u, 0, 0.45) * pulse, text(w1, 0, 0, { size: fit(w1, 170, 960), sw: SW * 2.6, sd: 10 }), -3);
+  const kb = pop(u, 0.12, 0.5);
+  if (kb > 0.01) {
+    const sz = fit(w2, 330, 860), bw = measure(w2, sz) + 160, bh = sz * 1.25;
+    let g = box22(bw, bh, C.red, { r: 30, sd: 18, sw: 1.4 });
+    g += `<rect x="${f(-bw / 2 + 18)}" y="${f(-bh / 2 + 18)}" width="${f(bw - 36)}" height="${f(bh - 36)}" rx="18" fill="none" stroke="#FFFFFF" stroke-width="${f(SW * 0.6)}" stroke-dasharray="24 16" opacity="0.75"/>`;
+    g += text(w2, 0, 8, { size: sz, fill: K.yel, sw: SW * 3, sd: 12 });
+    s += at(540, 930, kb * pulse, g, 2);
+  }
+  s += flash22(540, 930, t, c.big + 0.12, 520, 0);
+  [[130, 380, 44], [950, 400, 38], [110, 1180, 30], [970, 1200, 34]].forEach(([x, y, r], i) => {
+    s += sparkle(x, y, r, pop(u, 0.1 + 0.05 * i, 0.4) * (0.75 + 0.25 * Math.sin(u * 8 + i * 1.7)), i % 2 ? K.yel : '#FFFFFF');
+  });
   return s;
 };

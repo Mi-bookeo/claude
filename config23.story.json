@@ -1,0 +1,208 @@
+{
+  "title": "Story · Se acabó comprar a ciegas",
+  "output": "tmp/story23_mudo.mp4",
+  "page": "index23.html",
+  "scenesDir": "tmp/story23_scenes",
+  "stillsDir": "tmp/story23_stills",
+  "timeline": "tmp/story23_timeline.txt",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "encoder": {
+    "codec": "libx264",
+    "crf": 18,
+    "preset": "medium",
+    "pix_fmt": "yuv420p"
+  },
+  "_ayuda": "Tiempos en segundos. 'duration' = duración de la escena (ÚNICO sitio donde se fija). 'cues' = momentos de textos y acciones (tiempo local; se recolocan con el audio en la segunda pasada). 'still' = instante del PNG de stills23/. 'textos' y 'datos' = lo que sale en pantalla. Personajes de la serie, de frente y con color: la clienta (sara.js), y en la escena 6 también Pedro y María. Datos: Shopfully (The State of Shopping 2025), Shopfully y NielsenIQ, YouGov y Shopfully (2025); no añadir otros.",
+  "datos": {
+    "promos": 97,
+    "digital": 43,
+    "electronica": 91
+  },
+  "textos": {
+    "h1": "SE ACABÓ",
+    "h2": "COMPRAR A CIEGAS",
+    "s1a": "YA NO SALEN A VER QUÉ ENCUENTRAN.",
+    "s1b": "SALEN A TIRO HECHO",
+    "tienda": "TIENDA",
+    "s2pre": "de los consumidores españoles",
+    "s2a": "las promociones, clave",
+    "s2b": "al decidir qué comprar",
+    "tagPct": "%",
+    "tag2x1": "2x1",
+    "f2": "Fuente: Shopfully, The State of Shopping 2025",
+    "s3a": "PLANIFICAN SUS COMPRAS",
+    "s3b": "MIRANDO CANALES DIGITALES",
+    "f3": "Fuente: Shopfully y NielsenIQ",
+    "s4a": "EN ELECTRÓNICA, EL 91 %",
+    "s4b": "BUSCA INFO ANTES DE COMPRAR",
+    "cero": "0 %",
+    "cien": "100 %",
+    "f4": "Fuente: YouGov y Shopfully, 2025",
+    "s5a": "SI NO VEN TU OFERTA EN EL MÓVIL,",
+    "s5b": "NI SABEN QUE LA TIENES",
+    "oferta": "2x1",
+    "tOferta": "OFERTA",
+    "tNovedad": "NOVEDAD",
+    "tEvento": "EVENTO",
+    "s6": "TU ESCAPARATE, EN SU MÓVIL",
+    "tuTienda": "TU TIENDA",
+    "g1": "PRUÉBALO GRATIS",
+    "g2": "HASTA EL 31 DE ENERO",
+    "s8a": "¿TIENES UN",
+    "s8b": "COMERCIO?",
+    "s8c": "COMENTA: ALTA",
+    "s8d": "Enlace al formulario",
+    "s8e": "en la descripción",
+    "com1": "Comenta",
+    "com2": "ALTA",
+    "marca": "Escaparate de Tudela",
+    "lema1": "Tu escaparate, en su móvil.",
+    "lema2": "Su compra, en tu tienda.",
+    "web": "escaparatetudela.es"
+  },
+  "scenes": [
+    {
+      "id": 0,
+      "name": "HOOK: calle; la clienta andando con una venda en los ojos y las manos extendidas; aparece un móvil en su mano, la venda se desintegra y levanta la cabeza; caja roja «SE ACABÓ COMPRAR A CIEGAS» con rebote (sin voz)",
+      "duration": 2.5,
+      "still": 2.0,
+      "cues": {
+        "box": 0.1,
+        "l1": 0.15,
+        "l2": 0.35,
+        "phone": 0.75,
+        "blind": [
+          1.0,
+          1.5
+        ],
+        "lift": [
+          1.4,
+          1.8
+        ]
+      }
+    },
+    {
+      "id": 2,
+      "name": "EL 97 %: contador gigante 0 → 97 %; «de los consumidores españoles»; etiqueta con cartel de oferta «las promociones, clave al decidir qué comprar»; cartelitos «%» y «2x1» saltando alrededor; «Fuente: Shopfully, The State of Shopping 2025»",
+      "duration": 8.0,
+      "still": 5.5,
+      "cues": {
+        "count": [
+          0.2,
+          2.2
+        ],
+        "pre": 1.4,
+        "card": 2.4,
+        "tags": 0.5,
+        "src": 0.8
+      },
+      "voices": [
+        {
+          "file": "audio/voces/narradora23_2.mp3",
+          "who": "narradora",
+          "start": 0.15,
+          "duration": 5.664,
+          "text": "Para el noventa y siete por ciento de los españoles, las promociones son clave a la hora de decidir qué comprar.",
+          "segments": [
+            [
+              0.21,
+              5.65
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "name": "PRUÉBALO GRATIS: cartel rojo con letras blancas «PRUÉBALO GRATIS / HASTA EL 31 DE ENERO»; destello y confeti de estrellas",
+      "duration": 4.133,
+      "still": 1.6,
+      "cues": {
+        "sign": 0.1,
+        "l2": 0.35,
+        "flash": 0.2
+      },
+      "voices": [
+        {
+          "file": "audio/voces/narradora23_7.mp3",
+          "who": "narradora",
+          "start": 0.15,
+          "duration": 3.384,
+          "text": "Pruébalo gratis hasta el treinta y uno de enero.",
+          "segments": [
+            [
+              0.21,
+              3.39
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "name": "CIERRE: pantalla roja, logo blanco con rebote, «Escaparate de Tudela», «Tu escaparate, en su móvil. Su compra, en tu tienda.» y «escaparatetudela.es»",
+      "duration": 5.833,
+      "still": 5.03,
+      "cues": {
+        "logo": 0.05,
+        "t1": 0.4,
+        "t2": 0.6,
+        "url": 0.85
+      },
+      "voices": [
+        {
+          "file": "audio/voces/narradora23_10.mp3",
+          "who": "narradora",
+          "start": 0.1,
+          "duration": 5.136,
+          "text": "Escaparate de Tudela. Tu escaparate, en su móvil. Su compra, en tu tienda.",
+          "segments": [
+            [
+              0.14,
+              1.42
+            ],
+            [
+              1.66,
+              2.44
+            ],
+            [
+              2.56,
+              3.32
+            ],
+            [
+              3.52,
+              4.16
+            ],
+            [
+              4.34,
+              5.12
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "musicMp3": "audio/musica23.mp3",
+  "mixWav": "mezcla23_story.wav",
+  "audioOut": "tmp/story23_con_audio.mp4",
+  "ass": "subtitles_story.ass",
+  "subtitledOut": "video23_story.mp4",
+  "tiktokOut": "video23_tiktok.mp4",
+  "burnCrf": 23,
+  "burnPreset": "slow",
+  "burnTune": "animation",
+  "_render": [
+    0,
+    2,
+    7,
+    9
+  ],
+  "_ayuda_voz": "Generado por audio/v23_colocar_voces.py a partir de config23.json (no editar a mano). _render = escenas que cambian respecto a scenes23/.",
+  "story": true,
+  "storyFit": [
+    0.82,
+    505
+  ]
+}
