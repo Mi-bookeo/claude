@@ -1,0 +1,25 @@
+[Script Info]
+Title: La Gran Tómbola de Navidad
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Sub,Baloo 2 ExtraBold,112,&H002EC1F2,&H00FFFFFF,&H001A1A1E,&H801A1A1E,0,0,0,0,100,100,0,0,1,4,3,2,30,30,375,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:02.54,0:00:03.73,Sub,,0,0,0,,{\k8}{\kf24}¿Te {\kf24}has {\kf75}enterado?
+Dialogue: 0,0:00:03.77,0:00:06.74,Sub,,0,0,0,,{\k8}{\kf30}Esta {\kf54}Navidad, {\kf48}comprar\N{\kf18}en {\kf41}Tudela {\kf36}tiene {\kf48}premio.
+Dialogue: 0,0:00:06.78,0:00:08.24,Sub,,0,0,0,,{\k8}{\kf17}El {\kf72}Ayuntamiento {\kf17}de {\kf44}Tudela,
+Dialogue: 0,0:00:08.28,0:00:10.52,Sub,,0,0,0,,{\k8}{\kf34}junto {\kf22}con {\kf17}la {\kf61}asociación\N{\kf16}de {\kf78}comerciantes,
+Dialogue: 0,0:00:10.56,0:00:11.30,Sub,,0,0,0,,{\k8}{\kf17}ha {\kf61}organizado
+Dialogue: 0,0:00:11.34,0:00:13.23,Sub,,0,0,0,,{\k8}{\kf17}la {\kf28}Gran {\kf44}Tómbola {\kf17}de {\kf50}Navidad.
+Dialogue: 0,0:00:13.44,0:00:14.55,Sub,,0,0,0,,{\k8}{\kf11}Y {\kf33}entre {\kf22}los {\kf49}premios,
+Dialogue: 0,0:00:14.59,0:00:16.35,Sub,,0,0,0,,{\k8}{\kf22}una {\kf33}moto, {\kf65}bicicletas,\N{\kf60}tecnología
+Dialogue: 0,0:00:16.39,0:00:18.31,Sub,,0,0,0,,{\k8}{\kf11}y {\kf55}alrededor {\kf16}de {\kf28}100 {\kf49}regalos.
+Dialogue: 0,0:00:18.49,0:00:21.90,Sub,,0,0,0,,{\k8}{\kf46}Esta {\kf82}Navidad,\N{\kf102}compra {\kf27}en {\kf88}Tudela.
+Dialogue: 0,0:00:21.94,0:00:23.76,Sub,,0,0,0,,{\k8}{\kf76}Tiene {\kf73}premio.

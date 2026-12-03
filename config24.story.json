@@ -1,0 +1,220 @@
+{
+  "title": "Story · La Gran Tómbola de Navidad",
+  "output": "tmp/story24_mudo.mp4",
+  "page": "index24.html",
+  "scenesDir": "tmp/story24_scenes",
+  "stillsDir": "tmp/story24_stills",
+  "timeline": "tmp/story24_timeline.txt",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "encoder": {
+    "codec": "libx264",
+    "crf": 18,
+    "preset": "medium",
+    "pix_fmt": "yuv420p"
+  },
+  "_ayuda": "Tiempos en segundos. 'duration' = duración de la escena (ÚNICO sitio donde se fija). 'cues' = momentos de textos y acciones (tiempo local; se recolocan con el audio en la segunda pasada, recortando silencios). 'still' = instante del PNG de stills24/. 'textos' = lo que sale en pantalla. Protagonista: María (src/maria.js), de frente. El cartel de la Tómbola se recrea en src/v24.js (poster24) a partir de assets/referencias/cartel_tombola_referencia.png; si existe assets/cartel_original.png se usa ese.",
+  "textos": {
+    "h1": "¿TE HAS ENTERADO?",
+    "h2": "COMPRAR EN TUDELA TIENE PREMIO",
+    "org1": "Ayuntamiento de Tudela +",
+    "org2": "Asociación de Comerciantes (TUCC)",
+    "pAnio": "2026",
+    "pGran": "Gran",
+    "pT1": "Tómbola",
+    "pT2": "de Navidad",
+    "pS1": "¡Estas Navidades comprar en el",
+    "pS2": "comercio local de Tudela tiene premio!",
+    "pB1": "¡Grandes premios y regalos",
+    "pB2": "directos por tus compras!",
+    "f1": "DEL 11 DE DICIEMBRE",
+    "f2": "AL 5 DE ENERO",
+    "sello1": "58",
+    "sello2": "COMERCIOS",
+    "eur": "20 €",
+    "boleto": "= 1 BOLETO",
+    "total": "TOTAL",
+    "premio": "¡PREMIO!",
+    "hasta5": "Hasta 5 boletos por compra",
+    "s3a": "RASCAS Y SABES AL MOMENTO",
+    "s3b": "SI HAS GANADO",
+    "s4a": "UNA MOTO, BICICLETAS, TECNOLOGÍA",
+    "s4b1": "Y MÁS DE ",
+    "s4b2": "100",
+    "s4b3": " REGALOS",
+    "alrededor": "alrededor de",
+    "s5a": "AHORA TÚ TAMBIÉN",
+    "s5b": "SALES GANANDO",
+    "s6a": "ESTA NAVIDAD,",
+    "s6b": "COMPRA EN TUDELA.",
+    "s6c": "TIENE PREMIO.",
+    "marca": "Escaparate de Tudela",
+    "web": "escaparatetudela.es"
+  },
+  "scenes": [
+    {
+      "id": 0,
+      "name": "HOOK: cielo azul noche con copos, tejados y guirnalda; caja roja con letras blancas «¿TE HAS ENTERADO?» / «COMPRAR EN TUDELA TIENE PREMIO» con rebote (sin voz)",
+      "duration": 2.5,
+      "still": 1.8,
+      "cues": {
+        "box": 0.1,
+        "l1": 0.15,
+        "l2": 0.4
+      }
+    },
+    {
+      "id": 1,
+      "name": "MARÍA PRESENTA EL CARTEL: calle de comercios de la serie decorada de Navidad, de noche (4 tiendas, MODA más ancha; luces de colores, estrellas en las farolas, guirnaldas de pino, nieve en los toldos, coronas, arbolitos); María en medio de la calle sonríe a cámara, levanta la mano y desde arriba cae con rebote el cartel horizontal de la Gran Tómbola de Navidad encima de ella; destello, confeti y brillo del papel; María lo señala; «Ayuntamiento de Tudela + Asociación de Comerciantes (TUCC)»",
+      "duration": 10.9,
+      "still": 5.85,
+      "cues": {
+        "maria": 0.0,
+        "up": 0.5,
+        "drop": 2.02,
+        "land": 2.77,
+        "point": 3.47,
+        "org": 4.35
+      },
+      "voices": [
+        {
+          "file": "audio/voces/maria24_1.mp3",
+          "who": "maria",
+          "start": 0.08,
+          "duration": 4.104,
+          "text": "¿Te has enterado? Esta Navidad, comprar en Tudela tiene premio.",
+          "segments": [
+            [
+              0.12,
+              0.92
+            ],
+            [
+              1.08,
+              4.1
+            ]
+          ]
+        },
+        {
+          "file": "audio/voces/maria24_2.mp3",
+          "who": "maria",
+          "start": 4.3,
+          "duration": 6.312,
+          "text": "El Ayuntamiento de Tudela, junto con la asociación de comerciantes, ha organizado la Gran Tómbola de Navidad.",
+          "segments": [
+            [
+              4.36,
+              10.48
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "name": "EL ESCAPARATE DE LOS PREMIOS: escaparate de cristal de arriba abajo con luces navideñas; aparecen con pop una moto, dos bicicletas, una tablet y muchos regalos con lazos; el cristal brilla; «UNA MOTO, BICICLETAS, TECNOLOGÍA Y MÁS DE 100 REGALOS» con «alrededor de» pequeño encima de «100»",
+      "duration": 5.033,
+      "still": 4.73,
+      "cues": {
+        "l1": 0.12,
+        "l2": 3.01,
+        "small": 3.17,
+        "moto": 1.23,
+        "bikes": [
+          1.79,
+          2.04
+        ],
+        "tablet": 2.45,
+        "gifts": 3.02,
+        "every": 0.07,
+        "shine": 4.03
+      },
+      "voices": [
+        {
+          "file": "audio/voces/maria24_5.mp3",
+          "who": "maria",
+          "start": 0.08,
+          "duration": 4.656,
+          "text": "Y entre los premios, una moto, bicicletas, tecnología y alrededor de cien regalos.",
+          "segments": [
+            [
+              0.12,
+              4.66
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "name": "LEMA: pantalla azul noche con copos y guirnalda; «ESTA NAVIDAD, COMPRA EN TUDELA. TIENE PREMIO.» en blanco y rojo con rebote",
+      "duration": 5.5,
+      "still": 5.0,
+      "cues": {
+        "l1": 0.1,
+        "l2": 1.35,
+        "l3": 3.55
+      },
+      "voices": [
+        {
+          "file": "audio/voces/maria24_7.mp3",
+          "who": "maria",
+          "start": 0.08,
+          "duration": 5.136,
+          "text": "Esta Navidad, compra en Tudela. Tiene premio.",
+          "segments": [
+            [
+              0.14,
+              1.64
+            ],
+            [
+              2.02,
+              2.84
+            ],
+            [
+              2.98,
+              3.94
+            ],
+            [
+              4.16,
+              5.08
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "name": "CIERRE: pantalla roja, icono del logo (sin letras, el nombre ya va escrito) en un cuadrado blanco redondeado con rebote, «Escaparate de Tudela» y «escaparatetudela.es»; sin CTA ni palabras clave",
+      "duration": 3.0,
+      "still": 2.0,
+      "cues": {
+        "logo": 0.05,
+        "t1": 0.4,
+        "url": 0.7
+      }
+    }
+  ],
+  "musicMp3": "audio/musica24.mp3",
+  "mixWav": "mezcla24_story.wav",
+  "audioOut": "tmp/story24_con_audio.mp4",
+  "ass": "subtitles24_story.ass",
+  "subtitledOut": "video24_story.mp4",
+  "tiktokOut": "video24_tiktok.mp4",
+  "burnCrf": 23,
+  "burnPreset": "slow",
+  "burnTune": "animation",
+  "_render": [
+    0,
+    1,
+    4,
+    6,
+    7
+  ],
+  "_ayuda_voz": "Generado por audio/v24_colocar_voces.py a partir de config24.json (no editar a mano).",
+  "story": true,
+  "storyFit": [
+    0.82,
+    505
+  ]
+}

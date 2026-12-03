@@ -1,0 +1,35 @@
+[Script Info]
+Title: La Gran Tómbola de Navidad
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Sub,Baloo 2 ExtraBold,112,&H002EC1F2,&H00FFFFFF,&H001A1A1E,&H801A1A1E,0,0,0,0,100,100,0,0,1,4,3,2,30,30,275,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:02.54,0:00:03.73,Sub,,0,0,0,,{\k8}{\kf24}¿Te {\kf24}has {\kf75}enterado?
+Dialogue: 0,0:00:03.77,0:00:06.74,Sub,,0,0,0,,{\k8}{\kf30}Esta {\kf54}Navidad, {\kf48}comprar\N{\kf18}en {\kf41}Tudela {\kf36}tiene {\kf48}premio.
+Dialogue: 0,0:00:06.78,0:00:08.24,Sub,,0,0,0,,{\k8}{\kf17}El {\kf72}Ayuntamiento {\kf17}de {\kf44}Tudela,
+Dialogue: 0,0:00:08.28,0:00:10.52,Sub,,0,0,0,,{\k8}{\kf34}junto {\kf22}con {\kf17}la {\kf61}asociación\N{\kf16}de {\kf78}comerciantes,
+Dialogue: 0,0:00:10.56,0:00:11.30,Sub,,0,0,0,,{\k8}{\kf17}ha {\kf61}organizado
+Dialogue: 0,0:00:11.34,0:00:13.23,Sub,,0,0,0,,{\k8}{\kf17}la {\kf28}Gran {\kf44}Tómbola {\kf17}de {\kf50}Navidad.
+Dialogue: 0,0:00:13.46,0:00:15.29,Sub,,0,0,0,,{\k8}{\kf35}Será {\kf27}del {\kf35}11 {\kf21}de {\kf69}diciembre
+Dialogue: 0,0:00:15.33,0:00:16.61,Sub,,0,0,0,,{\k8}{\kf21}al {\kf42}5 {\kf20}de {\kf49}enero,
+Dialogue: 0,0:00:16.65,0:00:19.13,Sub,,0,0,0,,{\k8}{\kf21}en {\kf118}58 {\kf76}comercios.
+Dialogue: 0,0:00:19.33,0:00:21.57,Sub,,0,0,0,,{\k8}{\kf27}Por {\kf35}cada {\kf90}20 € {\kf21}de {\kf55}compra,
+Dialogue: 0,0:00:21.61,0:00:24.09,Sub,,0,0,0,,{\k8}{\kf21}te {\kf28}dan {\kf20}un {\kf49}boleto\N{\kf37}de {\kf41}rasca {\kf14}y {\kf42}gana.
+Dialogue: 0,0:00:24.13,0:00:25.89,Sub,,0,0,0,,{\k8}{\kf48}Rascas {\kf14}y {\kf42}sabes {\kf20}al {\kf56}momento
+Dialogue: 0,0:00:25.93,0:00:27.30,Sub,,0,0,0,,{\k8}{\kf21}si {\kf27}has {\kf56}ganado.
+Dialogue: 0,0:00:27.47,0:00:28.58,Sub,,0,0,0,,{\k8}{\kf11}Y {\kf33}entre {\kf22}los {\kf49}premios,
+Dialogue: 0,0:00:28.62,0:00:30.39,Sub,,0,0,0,,{\k8}{\kf22}una {\kf33}moto, {\kf66}bicicletas,\N{\kf60}tecnología
+Dialogue: 0,0:00:30.43,0:00:32.34,Sub,,0,0,0,,{\k8}{\kf11}y {\kf54}alrededor {\kf17}de {\kf27}100 {\kf49}regalos.
+Dialogue: 0,0:00:32.53,0:00:33.61,Sub,,0,0,0,,{\k8}{\kf17}Así {\kf17}que {\kf13}ya {\kf13}no {\kf22}solo {\kf30}apoyas
+Dialogue: 0,0:00:33.65,0:00:34.43,Sub,,0,0,0,,{\k8}{\kf13}al {\kf39}comercio {\kf30}local:
+Dialogue: 0,0:00:34.47,0:00:36.18,Sub,,0,0,0,,{\k8}{\kf26}ahora {\kf12}tú {\kf35}también\N{\kf26}sales {\kf39}ganando.
+Dialogue: 0,0:00:36.39,0:00:39.80,Sub,,0,0,0,,{\k8}{\kf46}Esta {\kf82}Navidad,\N{\kf102}compra {\kf27}en {\kf88}Tudela.
+Dialogue: 0,0:00:39.84,0:00:41.66,Sub,,0,0,0,,{\k8}{\kf76}Tiene {\kf73}premio.
