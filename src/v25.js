@@ -477,7 +477,7 @@ S[7] = (t, T, sc) => {
     g += `<rect x="${f(sx + 18)}" y="${f(sy + 14)}" width="56" height="56" rx="12" fill="#FFFFFF"/>` + logoBadge(sx + 46, sy + 42, 50, 0, 1, 'logoI');
     g += text(TX('marca', 'Escaparate de Tudela'), sx + 90, sy + 44, { size: fit(TX('marca', 'Escaparate de Tudela'), 34, sw - 110), fill: '#FFFFFF', stroke: null, shadow: false, anchor: 'start' });
     kinds.forEach((k, i) => {
-      const t0 = c.cards + i * c.every, u = pop(t, t0, 0.55);
+      const t0 = c.cardT ? c.cardT[i] : c.cards + i * c.every, u = pop(t, t0, 0.55);   // cardT: cada tarjeta cuando la voz la nombra
       if (u <= 0.001) return;
       const yy = sy + 104 + i * 136, y0 = yy + lerp(sh, 0, u);
       g += card22(sx + 18, y0, sw - 36, 116, k);
@@ -490,7 +490,7 @@ S[7] = (t, T, sc) => {
   const kL = pop(t, c.logo, 0.5);
   if (kL > 0.01) s += at(540, 262, kL, `<svg x="-85" y="-85" width="170" height="170" viewBox="0 0 500 500"><use href="#logoW"/></svg>`);
   s += redBox22(540, 478, 1010, [[TX('s7a', 'TODO LO QUE PASA EN TUDELA,'), 74, c.l1], [TX('s7b', 'EN TU MÓVIL'), 100, c.l2, K.yel]], t, pop(t, c.l1 - 0.1, 0.5), { lh: 104, pad: 46, rot: -1.5 });
-  [[110, 760, 30], [970, 800, 26], [120, 1180, 22], [960, 1200, 28]].forEach(([x, y, r], i) => { s += sparkle(x, y, r, pop(t, c.cards + 0.3 * i, 0.4) * (0.75 + 0.25 * Math.sin(T * 8 + i)), i % 2 ? N24.gold : '#FFFFFF'); });
+  [[110, 760, 30], [970, 800, 26], [120, 1180, 22], [960, 1200, 28]].forEach(([x, y, r], i) => { s += sparkle(x, y, r, pop(t, (c.cardT ? c.cardT[0] : c.cards) + 0.3 * i, 0.4) * (0.75 + 0.25 * Math.sin(T * 8 + i)), i % 2 ? N24.gold : '#FFFFFF'); });
   return s;
 };
 

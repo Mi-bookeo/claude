@@ -1,0 +1,25 @@
+[Script Info]
+Title: ¿Dónde fue eso?
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Sub,Baloo 2 ExtraBold,112,&H002EC1F2,&H00FFFFFF,&H001A1A1E,&H801A1A1E,0,0,0,0,100,100,0,0,1,4,3,2,30,30,375,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:02.54,0:00:03.84,Sub,,0,0,0,,{\k8}{\kf37}¡Ayer {\kf24}fue {\kf24}una {\kf49}pasada!
+Dialogue: 0,0:00:03.88,0:00:06.16,Sub,,0,0,0,,{\k8}{\kf37}Pinté {\kf36}mi {\kf43}propio\N{\kf42}adorno {\kf19}de {\kf55}Navidad.
+Dialogue: 0,0:00:06.20,0:00:07.66,Sub,,0,0,0,,{\k8}{\kf62}¡Mira {\kf25}qué {\kf63}bonito!
+Dialogue: 0,0:00:07.70,0:00:09.51,Sub,,0,0,0,,{\k8}{\kf24}¡No {\kf36}cabía {\kf19}ni {\kf18}un {\kf55}alfiler!
+Dialogue: 0,0:00:09.55,0:00:11.40,Sub,,0,0,0,,{\k8}{\kf28}¡Qué {\kf40}bonito {\kf16}te {\kf17}ha {\kf51}quedado!
+Dialogue: 0,0:00:11.71,0:00:14.07,Sub,,0,0,0,,{\k8}{\kf15}Lo {\kf57}anunciaron {\kf16}en\N{\kf57}Escaparate {\kf16}de {\kf79}Tudela.
+Dialogue: 0,0:00:14.11,0:00:15.83,Sub,,0,0,0,,{\k8}{\kf16}Me {\kf31}llegó {\kf32}al {\kf61}móvil {\kf10}y {\kf26}fui.
+Dialogue: 0,0:00:15.87,0:00:17.20,Sub,,0,0,0,,{\k8}{\kf42}¡Estaba {\kf26}a {\kf32}tope!
+Dialogue: 0,0:00:17.49,0:00:19.38,Sub,,0,0,0,,{\k8}{\kf29}¡Pues {\kf14}no {\kf14}me {\kf33}pierdo\N{\kf14}el {\kf52}siguiente!
+Dialogue: 0,0:00:19.62,0:00:21.11,Sub,,0,0,0,,{\k8}{\kf81}Escaparate {\kf20}de {\kf52}Tudela.
+Dialogue: 0,0:00:21.15,0:00:23.27,Sub,,0,0,0,,{\k8}{\kf49}Que {\kf20}no {\kf19}se {\kf20}te {\kf32}pase {\kf39}nada.

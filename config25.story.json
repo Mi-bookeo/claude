@@ -1,0 +1,269 @@
+{
+  "title": "Story · ¿Dónde fue eso?",
+  "output": "tmp/story25_mudo.mp4",
+  "page": "index25.html",
+  "scenesDir": "tmp/story25_scenes",
+  "stillsDir": "tmp/story25_stills",
+  "timeline": "tmp/story25_timeline.txt",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "encoder": {
+    "codec": "libx264",
+    "crf": 18,
+    "preset": "medium",
+    "pix_fmt": "yuv420p"
+  },
+  "_ayuda": "Tiempos en segundos. 'duration' = duración de la escena (ÚNICO sitio donde se fija). 'cues' = momentos de textos y acciones (tiempo local; se recolocan con el audio en la segunda pasada, recortando silencios); 'talk*' = tramos en que mueve la boca cada personaje. 'still' = instante del PNG de stills25/. 'textos' = lo que sale en pantalla. Personajes de frente: Marta (src/marta_frente.js), la amiga y la vecina (src/amiga_vecina25.js). El adorno pintado a mano se dibuja una sola vez (bola25 en src/v25.js).",
+  "textos": {
+    "h1": "¿TE ENTERAS DE LO QUE PASA EN TUDELA…",
+    "h2": "CUANDO YA HA PASADO?",
+    "tienda": "TIENDA",
+    "cTaller": "TALLER",
+    "cAdornos": "ADORNOS",
+    "cEvento": "EVENTO",
+    "marca": "Escaparate de Tudela",
+    "tEvento": "EVENTOS",
+    "tOfertas": "OFERTAS",
+    "tNovedades": "NOVEDADES",
+    "evTag": "EVENTO",
+    "evT1": "Taller de adornos",
+    "evT2": "navideños",
+    "evSub": "Pinta tu propio adorno · Tienda",
+    "notif1": "Nuevo evento",
+    "notif2": "Taller de adornos navideños",
+    "sello1": "¡ESTABA",
+    "sello2": "A TOPE!",
+    "s6a": "¡PUES NO ME PIERDO",
+    "s6b": "EL SIGUIENTE!",
+    "s7a": "TODO LO QUE PASA EN TUDELA,",
+    "s7b": "EN TU MÓVIL",
+    "s8a": "¿QUIERES",
+    "s8b": "ENTERARTE?",
+    "s8c": "COMENTA: CANAL",
+    "s8d": "Enlace al canal",
+    "s8e": "en la descripción",
+    "com1": "Comenta",
+    "com2": "CANAL",
+    "lema": "Que no se te pase nada",
+    "web": "escaparatetudela.es"
+  },
+  "scenes": [
+    {
+      "id": 0,
+      "name": "HOOK: calle navideña de noche con copos y guirnalda; caja roja con letras blancas «¿TE ENTERAS DE LO QUE PASA EN TUDELA…» / «CUANDO YA HA PASADO?» con rebote (sin voz)",
+      "duration": 2.5,
+      "still": 1.8,
+      "cues": {
+        "box": 0.1,
+        "l1": 0.15,
+        "l2": 0.45
+      }
+    },
+    {
+      "id": 1,
+      "name": "EL RELATO DE MARTA: Marta y su amiga en la calle con luces; Marta enseña con orgullo el adorno pintado a mano y cuenta con gestos amplios; burbuja con el recuerdo (TIENDA con mesa larga, gente sonriente pintando bolas, pinceles, botes y purpurina); la amiga abre los ojos, señala el adorno y sonríe",
+      "duration": 9.167,
+      "still": 7.69,
+      "cues": {
+        "show": 0.1,
+        "bubble": 1.91,
+        "react": 4.06,
+        "point": 5.66,
+        "talk": [
+          [
+            0.12,
+            6.8
+          ]
+        ],
+        "talkA": [
+          [
+            7.13,
+            8.65
+          ]
+        ]
+      },
+      "voices": [
+        {
+          "file": "audio/voces/marta25_1.mp3",
+          "who": "marta",
+          "start": 0.08,
+          "duration": 6.888,
+          "text": "¡Ayer fue una pasada! Pinté mi propio adorno de Navidad. ¡Mira qué bonito! ¡No cabía ni un alfiler!",
+          "segments": [
+            [
+              0.12,
+              1.88
+            ],
+            [
+              2.06,
+              3.9
+            ],
+            [
+              4.16,
+              5.1
+            ],
+            [
+              5.24,
+              6.8
+            ]
+          ]
+        },
+        {
+          "file": "audio/voces/amiga25_1.mp3",
+          "who": "amiga",
+          "start": 7.09,
+          "duration": 1.776,
+          "text": "¡Qué bonito te ha quedado!",
+          "segments": [
+            [
+              7.13,
+              8.65
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "name": "«LO ANUNCIARON EN ESCAPARATE DE TUDELA»: móvil grande con la app (tarjeta «EVENTO», «Taller de adornos navideños», «Pinta tu propio adorno · Tienda»), notificación con rebote, sello rojo «¡ESTABA A TOPE!»; Marta guiña un ojo y levanta el adorno",
+      "duration": 5.767,
+      "still": 5.52,
+      "cues": {
+        "phone": 0,
+        "card": 0.25,
+        "notif": 2.14,
+        "stamp": 3.83,
+        "wink": 4.48,
+        "talk": [
+          [
+            0.12,
+            5.28
+          ]
+        ]
+      },
+      "voices": [
+        {
+          "file": "audio/voces/marta25_3.mp3",
+          "who": "marta",
+          "start": 0.08,
+          "duration": 5.4,
+          "text": "Lo anunciaron en Escaparate de Tudela. Me llegó al móvil y fui. ¡Estaba a tope!",
+          "segments": [
+            [
+              0.12,
+              1.86
+            ],
+            [
+              2.24,
+              3.1
+            ],
+            [
+              3.26,
+              3.58
+            ],
+            [
+              3.88,
+              4.76
+            ],
+            [
+              4.92,
+              5.28
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "name": "LA VECINA SACA EL MÓVIL: sonríe y levanta el pulgar, estrellitas; «¡PUES NO ME PIERDO EL SIGUIENTE!» con rebote",
+      "duration": 2.167,
+      "still": 1.97,
+      "cues": {
+        "phone": 0.0,
+        "thumb": 0.3,
+        "stars": 0.35,
+        "l1": 0.08,
+        "l2": 0.97,
+        "talk": [
+          [
+            0.14,
+            1.7
+          ]
+        ]
+      },
+      "voices": [
+        {
+          "file": "audio/voces/vecina25_3.mp3",
+          "who": "vecina",
+          "start": 0.08,
+          "duration": 1.776,
+          "text": "¡Pues no me pierdo el siguiente!",
+          "segments": [
+            [
+              0.14,
+              1.7
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "name": "CIERRE: pantalla roja, icono del logo con rebote, «Escaparate de Tudela», «Que no se te pase nada» y «escaparatetudela.es»",
+      "duration": 4.433,
+      "still": 4.13,
+      "cues": {
+        "logo": 0.0,
+        "t1": 0.15,
+        "t2": 1.9,
+        "url": 2.5
+      },
+      "voices": [
+        {
+          "file": "audio/voces/narradora25_4.mp3",
+          "who": "narradora",
+          "start": 0.08,
+          "duration": 3.456,
+          "text": "Escaparate de Tudela. Que no se te pase nada.",
+          "segments": [
+            [
+              0.1,
+              0.26
+            ],
+            [
+              0.36,
+              1.76
+            ],
+            [
+              2.0,
+              3.42
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "musicMp3": "audio/musica25.mp3",
+  "mixWav": "mezcla25_story.wav",
+  "audioOut": "tmp/story25_con_audio.mp4",
+  "ass": "subtitles25_story.ass",
+  "subtitledOut": "video25_story.mp4",
+  "tiktokOut": "video25_tiktok.mp4",
+  "burnCrf": 23,
+  "burnPreset": "slow",
+  "burnTune": "animation",
+  "_render": [
+    0,
+    1,
+    5,
+    6,
+    9
+  ],
+  "_ayuda_voz": "Generado por audio/v25_colocar_voces.py a partir de config25.json (no editar a mano).",
+  "story": true,
+  "storyFit": [
+    0.82,
+    505
+  ]
+}

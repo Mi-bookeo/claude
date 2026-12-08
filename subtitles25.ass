@@ -1,0 +1,38 @@
+[Script Info]
+Title: ¿Dónde fue eso?
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Sub,Baloo 2 ExtraBold,112,&H002EC1F2,&H00FFFFFF,&H001A1A1E,&H801A1A1E,0,0,0,0,100,100,0,0,1,4,3,2,30,30,175,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:02.54,0:00:03.84,Sub,,0,0,0,,{\k8}{\kf37}¡Ayer {\kf24}fue {\kf24}una {\kf49}pasada!
+Dialogue: 0,0:00:03.88,0:00:06.16,Sub,,0,0,0,,{\k8}{\kf37}Pinté {\kf36}mi {\kf43}propio\N{\kf42}adorno {\kf19}de {\kf55}Navidad.
+Dialogue: 0,0:00:06.20,0:00:07.66,Sub,,0,0,0,,{\k8}{\kf62}¡Mira {\kf25}qué {\kf63}bonito!
+Dialogue: 0,0:00:07.70,0:00:09.51,Sub,,0,0,0,,{\k8}{\kf24}¡No {\kf36}cabía {\kf19}ni {\kf18}un {\kf55}alfiler!
+Dialogue: 0,0:00:09.55,0:00:11.40,Sub,,0,0,0,,{\k8}{\kf28}¡Qué {\kf40}bonito {\kf16}te {\kf17}ha {\kf51}quedado!
+Dialogue: 0,0:00:11.73,0:00:13.23,Sub,,0,0,0,,{\k8}{\kf51}Perdonad, {\kf36}¿de {\kf21}qué {\kf46}habláis?
+Dialogue: 0,0:00:13.27,0:00:14.88,Sub,,0,0,0,,{\k8}{\kf61}¿Dónde {\kf16}ha {\kf25}sido {\kf26}eso?
+Dialogue: 0,0:00:15.16,0:00:16.69,Sub,,0,0,0,,{\k8}{\kf13}En {\kf18}una {\kf32}tienda {\kf18}del {\kf76}centro.
+Dialogue: 0,0:00:16.73,0:00:18.49,Sub,,0,0,0,,{\k8}{\kf13}Un {\kf31}taller {\kf14}de\N{\kf36}adornos {\kf49}navideños.
+Dialogue: 0,0:00:18.74,0:00:20.49,Sub,,0,0,0,,{\k8}{\kf25}¡Yo {\kf35}no {\kf19}me {\kf44}enteré {\kf18}de {\kf38}nada!
+Dialogue: 0,0:00:20.53,0:00:22.27,Sub,,0,0,0,,{\k8}{\kf66}¿Cómo {\kf19}lo {\kf56}sabíais?
+Dialogue: 0,0:00:22.54,0:00:24.91,Sub,,0,0,0,,{\k8}{\kf16}Lo {\kf57}anunciaron {\kf15}en\N{\kf58}Escaparate {\kf15}de {\kf80}Tudela.
+Dialogue: 0,0:00:24.95,0:00:26.67,Sub,,0,0,0,,{\k8}{\kf15}Me {\kf32}llegó {\kf31}al {\kf61}móvil {\kf11}y {\kf26}fui.
+Dialogue: 0,0:00:26.71,0:00:28.03,Sub,,0,0,0,,{\k8}{\kf41}¡Estaba {\kf27}a {\kf31}tope!
+Dialogue: 0,0:00:28.33,0:00:30.22,Sub,,0,0,0,,{\k8}{\kf28}¡Pues {\kf14}no {\kf14}me {\kf33}pierdo\N{\kf15}el {\kf52}siguiente!
+Dialogue: 0,0:00:30.47,0:00:32.09,Sub,,0,0,0,,{\k8}{\kf52}Eventos, {\kf46}ofertas {\kf11}y {\kf57}novedades
+Dialogue: 0,0:00:32.13,0:00:33.69,Sub,,0,0,0,,{\k8}{\kf17}de {\kf23}los {\kf57}comercios {\kf18}de {\kf45}Tudela,
+Dialogue: 0,0:00:33.73,0:00:35.26,Sub,,0,0,0,,{\k8}{\kf52}directos {\kf11}a {\kf17}tu {\kf40}móvil.
+Dialogue: 0,0:00:35.39,0:00:36.68,Sub,,0,0,0,,{\k8}{\kf16}En {\kf16}la {\kf64}descripción {\kf37}tienes
+Dialogue: 0,0:00:36.72,0:00:38.03,Sub,,0,0,0,,{\k8}{\kf16}el {\kf37}enlace {\kf16}al {\kf38}canal.
+Dialogue: 0,0:00:38.07,0:00:39.06,Sub,,0,0,0,,{\k8}{\kf13}O {\kf51}comenta {\kf39}CANAL
+Dialogue: 0,0:00:39.10,0:00:40.60,Sub,,0,0,0,,{\k8}{\kf13}y {\kf20}te {\kf19}lo {\kf65}enviamos.
+Dialogue: 0,0:00:40.82,0:00:42.31,Sub,,0,0,0,,{\k8}{\kf81}Escaparate {\kf20}de {\kf52}Tudela.
+Dialogue: 0,0:00:42.35,0:00:44.47,Sub,,0,0,0,,{\k8}{\kf49}Que {\kf20}no {\kf19}se {\kf20}te {\kf32}pase {\kf39}nada.
