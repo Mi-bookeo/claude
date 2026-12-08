@@ -13,13 +13,12 @@ Style: Sub,Baloo 2 ExtraBold,112,&H002EC1F2,&H00FFFFFF,&H001A1A1E,&H801A1A1E,0,0
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 Dialogue: 0,0:00:02.54,0:00:03.84,Sub,,0,0,0,,{\k8}{\kf37}¡Ayer {\kf24}fue {\kf24}una {\kf49}pasada!
-Dialogue: 0,0:00:03.88,0:00:06.16,Sub,,0,0,0,,{\k8}{\kf37}Pinté {\kf36}mi {\kf43}propio\N{\kf42}adorno {\kf19}de {\kf55}Navidad.
-Dialogue: 0,0:00:06.20,0:00:07.66,Sub,,0,0,0,,{\k8}{\kf62}¡Mira {\kf25}qué {\kf63}bonito!
-Dialogue: 0,0:00:07.70,0:00:09.51,Sub,,0,0,0,,{\k8}{\kf24}¡No {\kf36}cabía {\kf19}ni {\kf18}un {\kf55}alfiler!
-Dialogue: 0,0:00:09.55,0:00:11.40,Sub,,0,0,0,,{\k8}{\kf28}¡Qué {\kf40}bonito {\kf16}te {\kf17}ha {\kf51}quedado!
-Dialogue: 0,0:00:11.71,0:00:14.07,Sub,,0,0,0,,{\k8}{\kf15}Lo {\kf57}anunciaron {\kf16}en\N{\kf57}Escaparate {\kf16}de {\kf79}Tudela.
-Dialogue: 0,0:00:14.11,0:00:15.83,Sub,,0,0,0,,{\k8}{\kf16}Me {\kf31}llegó {\kf32}al {\kf61}móvil {\kf10}y {\kf26}fui.
-Dialogue: 0,0:00:15.87,0:00:17.20,Sub,,0,0,0,,{\k8}{\kf42}¡Estaba {\kf26}a {\kf32}tope!
-Dialogue: 0,0:00:17.49,0:00:19.38,Sub,,0,0,0,,{\k8}{\kf29}¡Pues {\kf14}no {\kf14}me {\kf33}pierdo\N{\kf14}el {\kf52}siguiente!
-Dialogue: 0,0:00:19.62,0:00:21.11,Sub,,0,0,0,,{\k8}{\kf81}Escaparate {\kf20}de {\kf52}Tudela.
-Dialogue: 0,0:00:21.15,0:00:23.27,Sub,,0,0,0,,{\k8}{\kf49}Que {\kf20}no {\kf19}se {\kf20}te {\kf32}pase {\kf39}nada.
+Dialogue: 0,0:00:03.88,0:00:06.14,Sub,,0,0,0,,{\k8}{\kf37}Pinté {\kf34}mi {\kf43}propio\N{\kf43}adorno {\kf18}de {\kf55}Navidad.
+Dialogue: 0,0:00:06.18,0:00:07.76,Sub,,0,0,0,,{\k8}{\kf61}¡Mira {\kf24}qué {\kf49}bonito!
+Dialogue: 0,0:00:07.80,0:00:09.65,Sub,,0,0,0,,{\k8}{\kf28}¡Qué {\kf40}bonito {\kf16}te {\kf17}ha {\kf51}quedado!
+Dialogue: 0,0:00:09.94,0:00:12.31,Sub,,0,0,0,,{\k8}{\kf16}Lo {\kf57}anunciaron {\kf15}en\N{\kf58}Escaparate {\kf15}de {\kf80}Tudela.
+Dialogue: 0,0:00:12.35,0:00:14.07,Sub,,0,0,0,,{\k8}{\kf15}Me {\kf32}llegó {\kf31}al {\kf61}móvil {\kf11}y {\kf26}fui.
+Dialogue: 0,0:00:14.11,0:00:15.43,Sub,,0,0,0,,{\k8}{\kf41}¡Estaba {\kf27}a {\kf31}tope!
+Dialogue: 0,0:00:15.73,0:00:17.62,Sub,,0,0,0,,{\k8}{\kf28}¡Pues {\kf14}no {\kf14}me {\kf33}pierdo\N{\kf15}el {\kf52}siguiente!
+Dialogue: 0,0:00:17.85,0:00:19.34,Sub,,0,0,0,,{\k8}{\kf82}Escaparate {\kf19}de {\kf52}Tudela.
+Dialogue: 0,0:00:19.38,0:00:21.50,Sub,,0,0,0,,{\k8}{\kf50}Que {\kf19}no {\kf20}se {\kf19}te {\kf32}pase {\kf39}nada.

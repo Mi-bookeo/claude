@@ -63,23 +63,23 @@
     {
       "id": 1,
       "name": "EL RELATO DE MARTA: Marta y su amiga en la calle con luces; Marta enseña con orgullo el adorno pintado a mano y cuenta con gestos amplios; burbuja con el recuerdo (TIENDA con mesa larga, gente sonriente pintando bolas, pinceles, botes y purpurina); la amiga abre los ojos, señala el adorno y sonríe",
-      "duration": 9.167,
-      "still": 7.69,
+      "duration": 7.4,
+      "still": 5.94,
       "cues": {
         "show": 0.1,
-        "bubble": 1.91,
+        "bubble": 1.89,
         "react": 4.06,
-        "point": 5.66,
+        "point": 5.04,
         "talk": [
           [
             0.12,
-            6.8
+            5.1
           ]
         ],
         "talkA": [
           [
-            7.13,
-            8.65
+            5.38,
+            6.9
           ]
         ]
       },
@@ -88,37 +88,33 @@
           "file": "audio/voces/marta25_1.mp3",
           "who": "marta",
           "start": 0.08,
-          "duration": 6.888,
-          "text": "¡Ayer fue una pasada! Pinté mi propio adorno de Navidad. ¡Mira qué bonito! ¡No cabía ni un alfiler!",
+          "duration": 5.136,
+          "text": "¡Ayer fue una pasada! Pinté mi propio adorno de Navidad. ¡Mira qué bonito!",
           "segments": [
             [
               0.12,
               1.88
             ],
             [
-              2.06,
-              3.9
+              2.04,
+              3.92
             ],
             [
               4.16,
               5.1
-            ],
-            [
-              5.24,
-              6.8
             ]
           ]
         },
         {
           "file": "audio/voces/amiga25_1.mp3",
           "who": "amiga",
-          "start": 7.09,
+          "start": 5.34,
           "duration": 1.776,
           "text": "¡Qué bonito te ha quedado!",
           "segments": [
             [
-              7.13,
-              8.65
+              5.38,
+              6.9
             ]
           ]
         }

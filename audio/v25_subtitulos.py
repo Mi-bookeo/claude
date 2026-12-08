@@ -11,7 +11,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 cfg = json.load(open(os.path.join(ROOT, os.environ.get('CONFIG', 'config25.voz.json'))))
 NB = ' '
 BLOCKS = {
-    'marta25_1': ['¡Ayer fue una pasada!', 'Pinté mi propio adorno de Navidad.', '¡Mira qué bonito!', '¡No cabía ni un alfiler!'],
+    'marta25_1': ['¡Ayer fue una pasada!', 'Pinté mi propio adorno de Navidad.', '¡Mira qué bonito!'],
     'amiga25_1': ['¡Qué bonito te ha quedado!'],
     'vecina25_1': ['Perdonad, ¿de qué habláis?', '¿Dónde ha sido eso?'],
     'marta25_2': ['En una tienda del centro.', 'Un taller de adornos navideños.'],

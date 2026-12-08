@@ -20,7 +20,7 @@ cfg.update({'output': 'tmp/video25_mudo.mp4', 'scenesDir': 'tmp/scenes25_voz', '
             'musicMp3': 'audio/musica25.mp3', 'mixWav': 'mezcla25.wav', 'audioOut': 'tmp/video25_con_audio.mp4', 'ass': 'subtitles25.ass',
             'subtitledOut': 'video25_instagram.mp4', 'tiktokOut': 'video25_tiktok.mp4', 'burnCrf': 23, 'burnPreset': 'slow', 'burnTune': 'animation'})
 TEXT = {
-    'marta25_1': '¡Ayer fue una pasada! Pinté mi propio adorno de Navidad. ¡Mira qué bonito! ¡No cabía ni un alfiler!',
+    'marta25_1': '¡Ayer fue una pasada! Pinté mi propio adorno de Navidad. ¡Mira qué bonito!',
     'marta25_2': 'En una tienda del centro. Un taller de adornos navideños.',
     'marta25_3': 'Lo anunciaron en Escaparate de Tudela. Me llegó al móvil y fui. ¡Estaba a tope!',
     'amiga25_1': '¡Qué bonito te ha quedado!',
