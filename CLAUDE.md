@@ -54,6 +54,11 @@ Referencia: `audio/v23_colocar_voces.py` (`setv()`, `TAIL`, `LEAD`) de la rama `
 
 ## Personajes
 - **Todos los personajes se dibujan DE FRENTE**, mirando a cámara (nada de perfil ni 3/4), con cuello visible.
+- Marta (la de la coleta y zapatos rojos): **siempre de frente** desde el vídeo 25 (lo pidió el usuario): `src/marta_frente.js`
+  (`placeMartaF()`, suelo y=204; dos piernas, cara a cámara, coleta castaña con pinza roja, vestido azul sin mangas,
+  zapatos rojos). No usar las versiones antiguas de perfil (`placeMarta()` de lib.js, `marta11()` de v11.js).
+- Amiga (gorro verde con pompón, plumífero mostaza) y vecina (moño castaño rojizo, abrigo largo verde azulado), vídeo 25:
+  `src/amiga_vecina25.js` (`placeAmiga()`, `placeVecina()`, de frente, suelo y=204).
 - María: `src/maria.js` (diadema negra y rizos; referencia en la rama `video-11-marta-cuatro-motivos`).
 - Mari Carmen: `src/maricarmen.js` (de frente y con cuello desde el vídeo 15; mismos rizos castaños, gafas rojas,
   delantal rojo, pantalón azul marino). Sustituye a la versión de perfil del vídeo 06; misma interfaz `placeMC()`.

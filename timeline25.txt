@@ -1,0 +1,13 @@
+¿Dónde fue eso? (lo anunciaron en Escaparate de Tudela) — timeline (1080x1920, 30 fps)
+escena/plano	inicio_s	fin_s	duracion_s	fotogramas	nombre
+00	0.000	2.500	2.500	75	HOOK: calle navideña de noche con copos y guirnalda; caja roja con letras blancas «¿TE ENTERAS DE LO QUE PASA EN TUDELA…» / «CUANDO YA HA PASADO?» con rebote (sin voz)
+01	2.500	9.000	6.500	195	EL RELATO DE MARTA: Marta y su amiga en la calle con luces; Marta enseña con orgullo el adorno pintado a mano y cuenta con gestos amplios; burbuja con el recuerdo (TIENDA con mesa larga, gente sonriente pintando bolas, pinceles, botes y purpurina); la amiga abre los ojos, señala el adorno y sonríe
+02	9.000	15.000	6.000	180	LA VECINA SE ACERCA: entra por la derecha, «?» que salta sobre su cabeza, se pone entre las dos mirando el adorno con curiosidad; pequeño zoom hacia ella
+03	15.000	21.000	6.000	180	«UNA TIENDA DEL CENTRO»: Marta señala con el adorno hacia el fondo de la calle, donde está el rótulo «TIENDA» iluminado y bolas pintadas en el escaparate; burbuja con un pincel y copos de nieve
+04	21.000	27.000	6.000	180	«YO NO ME ENTERÉ»: la vecina se lleva las manos a la cabeza con pena; carteles «TALLER», «ADORNOS» y «EVENTO» que se caen y se quedan en el suelo; Marta sonríe y saca el móvil sin soltar el adorno
+05	27.000	34.000	7.000	210	«LO ANUNCIARON EN ESCAPARATE DE TUDELA»: móvil grande con la app (tarjeta «EVENTO», «Taller de adornos navideños», «Pinta tu propio adorno · Tienda»), notificación con rebote, sello rojo «¡ESTABA A TOPE!»; Marta guiña un ojo y levanta el adorno
+06	34.000	39.000	5.000	150	LA VECINA SACA EL MÓVIL: sonríe y levanta el pulgar, estrellitas; «¡PUES NO ME PIERDO EL SIGUIENTE!» con rebote
+07	39.000	44.000	5.000	150	EL VALOR: móvil grande con tarjetas de eventos, ofertas y novedades que entran desde abajo con rebote; «TODO LO QUE PASA EN TUDELA, EN TU MÓVIL»; logo pequeño arriba
+08	44.000	50.000	6.000	180	CTA: fondo rojo; «¿QUIERES ENTERARTE?», «Enlace al canal en la descripción» y botón blanco «COMENTA: CANAL» con rebote y destello; desde «big», solo «Comenta / CANAL» en grande (regla del CLAUDE.md)
+09	50.000	53.000	3.000	90	CIERRE: pantalla roja, icono del logo con rebote, «Escaparate de Tudela», «Que no se te pase nada» y «escaparatetudela.es»
+TOTAL	0.000	53.000
