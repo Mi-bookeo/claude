@@ -207,20 +207,59 @@ function shop26(x, base, wd, ht, T, o = {}) {
   s += `<rect x="${x}" y="${f(base - ht * 0.05)}" width="${f(dx - x)}" height="${f(ht * 0.05)}" fill="${K.dred}" ${st(0.8)}/>`;
   return { s, door: [dx + dw / 2, dy + dh * 0.45] };
 }
-// silueta de peatón DE FRENTE, cabeza baja, que pasa de lado (sin cara)
-function walker26(x, base, sc, T, i) {
-  const ph = T * 9 + i * 2, hop = Math.abs(Math.sin(ph)) * 8 * sc;
-  const col = i % 2 ? K26.sil : K26.silS;
+// PEATONES de la escena 1: personas con el estilo de María (mismas proporciones, contorno, colores planos y sombra
+// del mismo color, nunca negra), DE ESPALDAS porque miran el escaparate. Sistema local de María: suelo y=204, centro
+// x=190, cabeza en (190, 91.5). o.walk = fase de paso (undefined = quietos), o.look = giro leve de cabeza (grados).
+const PEOPLE26 = [
+  { hair: '#C58B3B', hairS: '#9C6A28', style: 'long', coat: '#3C9D5D', coatS: '#2C7A47', legs: '#22394F', shoe: '#5A3A2A', bag: '#A9743F', skin: '#F6C9A0', skinS: '#E9B88F' },
+  { hair: '#3A2A22', hairS: '#24190F', style: 'short', coat: '#E0A53A', coatS: '#B9832A', legs: '#4A6FA5', shoe: '#2B2626', skin: '#D9A07A', skinS: '#C68A64' },
+  { hair: '#C9C4C0', hairS: '#A39D99', style: 'bun', coat: '#7E57C2', coatS: '#5E3F99', legs: '#5A5252', shoe: '#7A4A2A', bag: '#D32F2F', skin: '#F6C9A0', skinS: '#E9B88F' }
+];
+function backPerson26(P, o) {
+  const k = o.k || 1, w = v => f(v * k), sk = (v = 3) => `stroke="${INK}" stroke-width="${w(v)}" stroke-linejoin="round"`;
+  const ph = o.walk, walking = ph !== undefined;
+  const sw = walking ? Math.sin(ph) : 0;
   let g = '';
-  const l1 = 60 + 10 * Math.sin(ph), l2 = 60 - 10 * Math.sin(ph);
-  g += `<rect x="-34" y="${f(-l1)}" width="26" height="${f(l1)}" rx="12" fill="${col}" ${st(0.8 / sc)}/><rect x="8" y="${f(-l2)}" width="26" height="${f(l2)}" rx="12" fill="${col}" ${st(0.8 / sc)}/>`;
-  g += `<path d="M-60 -50 Q-62 -200 -40 -215 Q0 -232 40 -215 Q62 -200 60 -50 Z" fill="${col}" ${st(1 / sc)}/>`;
-  // brazos pegados y manos juntas delante (mirando el suelo)
-  g += `<path d="M-48 -190 Q-70 -130 -26 -104 M48 -190 Q70 -130 26 -104" fill="none" stroke="${INK}" stroke-width="${f(SW * 0.9 / sc)}" stroke-linecap="round"/>`;
-  // cabeza baja: hundida entre los hombros y algo inclinada
-  g += `<circle cx="0" cy="-232" r="40" fill="${col}" ${st(1 / sc)}/>`;
-  g += `<path d="M-26 -212 Q0 -200 26 -212" stroke="${INK}" stroke-width="${f(SW * 0.7 / sc)}" fill="none" opacity="0.6"/>`;
-  return `<g transform="translate(${f(x)} ${f(base - hop)}) scale(${f(sc)})">${g}</g>`;
+  // piernas (de espaldas) y zapatos; al andar se alternan
+  const leg = (x, lift, col) => `<rect x="${x}" y="${f(170 - lift)}" width="7" height="${f(30)}" rx="2.6" fill="${col}" ${sk()}/>` +
+    `<path d="M${f(x - 1.6)} ${f(204 - lift)} V${f(201.4 - lift)} Q${f(x - 1.6)} ${f(199 - lift)} ${f(x + 1)} ${f(199 - lift)} H${f(x + 6)} Q${f(x + 8.6)} ${f(199 - lift)} ${f(x + 8.6)} ${f(201.4 - lift)} V${f(204 - lift)}Z" fill="${P.shoe}" ${sk(2.6)}/>`;
+  g += leg(181, walking ? Math.max(0, sw) * 4 : 0, P.legs) + leg(192, walking ? Math.max(0, -sw) * 4 : 0, P.legs);
+  // brazos colgando (balanceo al andar)
+  const arm = (x0, dir, swing, col) => {
+    const hx = x0 + dir * 3 + swing, hy = 150;
+    return `<path d="M${x0} 119 L${f(hx)} ${hy}" stroke="${INK}" stroke-width="${f(7.4 + +w(3))}" stroke-linecap="round"/><path d="M${x0} 119 L${f(hx)} ${hy}" stroke="${col}" stroke-width="${f(7.4 - +w(3))}" stroke-linecap="round"/>` +
+      `<circle cx="${f(hx)}" cy="${f(hy + 3)}" r="3.6" fill="${P.skin}" ${sk(2.2)}/>`;
+  };
+  g += arm(175, -1, -4 * sw, P.coatS) + arm(205, 1, 4 * sw, P.coat);
+  // abrigo / jersey de espaldas: costura central y lado en sombra del mismo color
+  const body = 'M175.5 116 Q177 111 190 110 Q203 111 204.5 116 L207 174 Q190 177 173 174Z';
+  g += `<path d="${body}" fill="${P.coat}"/><path d="M175.5 116 Q177 111 184 110.4 Q180 140 181 175.6 Q176 175 173 174Z" fill="${P.coatS}"/>`;
+  g += `<path d="M190 118 V175" stroke="${P.coatS}" stroke-width="${w(1.3)}" stroke-linecap="round"/><path d="M175 160 Q190 163 205 160" stroke="${P.coatS}" stroke-width="${w(1.2)}" fill="none"/>`;
+  g += `<path d="${body}" fill="none" ${sk()}/>`;
+  // bolso cruzado
+  if (P.bag) g += `<path d="M201 114 L180 156" stroke="${INK}" stroke-width="${w(4.2)}" stroke-linecap="round"/><path d="M201 114 L180 156" stroke="${P.bag}" stroke-width="${f(Math.max(0.6, 2.2 - +w(1)))}" stroke-linecap="round"/>` +
+    `<rect x="170" y="152" width="15" height="12" rx="2.5" fill="${P.bag}" ${sk(2.4)}/>`;
+  // cuello y cabeza vistos por detrás (orejas a los lados)
+  let hd = `<rect x="186" y="101" width="8" height="12" rx="2" fill="${P.skinS}" ${sk()}/>`;
+  hd += `<circle cx="174.6" cy="92" r="3.4" fill="${P.skinS}" ${sk(2.4)}/><circle cx="205.4" cy="92" r="3.4" fill="${P.skinS}" ${sk(2.4)}/>`;
+  hd += `<ellipse cx="190" cy="91.6" rx="16" ry="16.4" fill="${P.skin}" ${sk()}/>`;
+  if (P.style === 'long') {
+    hd += `<path d="M173.6 92 Q171 72 190 71 Q209 72 206.4 92 Q209 108 207 121 Q190 125 173 121 Q171 108 173.6 92Z" fill="${P.hair}" ${sk()}/>`;
+    hd += `<path d="M184 80 Q182 100 183.5 120 M196 80 Q198 100 196.5 120 M190 76 V121" stroke="${P.hairS}" stroke-width="${w(1.2)}" fill="none" stroke-linecap="round"/>`;
+  } else if (P.style === 'short') {
+    hd += `<path d="M174 95 Q172 74 190 73.5 Q208 74 206 95 Q204 101.5 197 102 Q190 99.5 183 102 Q176 101.5 174 95Z" fill="${P.hair}" ${sk()}/>`;
+    hd += `<path d="M182 82 Q186 79 190 82 Q194 79 198 82" stroke="${P.hairS}" stroke-width="${w(1.2)}" fill="none" stroke-linecap="round"/>`;
+  } else {
+    hd += `<path d="M174 94 Q172 74 190 73.5 Q208 74 206 94 Q203 100 190 99 Q177 100 174 94Z" fill="${P.hair}" ${sk()}/>`;
+    hd += `<circle cx="190" cy="73" r="7.6" fill="${P.hair}" ${sk()}/><path d="M185.5 73 Q190 69 194.5 73" stroke="${P.hairS}" stroke-width="${w(1.1)}" fill="none"/>`;
+    hd += `<path d="M181 84 Q190 80 199 84 M179 90 Q190 86 201 90" stroke="${P.hairS}" stroke-width="${w(1.1)}" fill="none" stroke-linecap="round"/>`;
+  }
+  g += `<g transform="rotate(${f(o.look || 0)} 190 106)">${hd}</g>`;
+  return `<g transform="translate(0 ${f(o.bob || 0)})">${g}</g>`;
+}
+function placePerson26(px, py, sc, P, o = {}) {
+  o.k = SW / (3 * sc);
+  return shadowEll(px, py + 4, 22 * sc) + `<g transform="translate(${f(px - 190 * sc)} ${f(py - 204 * sc)}) scale(${f(sc)})">${backPerson26(P, o)}</g>`;
 }
 // ticket con «€» y alas
 function ticket26(x, y, sc, T, rot) {
@@ -348,7 +387,7 @@ S[0] = (t, T, sc) => {
 /* ---------- 1) FUERA, DELANTE DE LA TIENDA ---------- */
 S[1] = (t, T, sc) => {
   hd26(T);
-  const c = cues(sc, { l1: 0.15, l2: 0.55, tickets: [0.5, 1.2, 1.9, 2.6, 3.3, 4.0], walkers: [0, 0.9, 2.2, 3.4], uf: 2.3 });
+  const c = cues(sc, { l1: 0.15, l2: 0.55, tickets: [0.5, 1.2, 1.9, 2.6, 3.3, 4.0], leave: [1.0, 1.6, 2.2], uf: 3.0 });
   let w = `<rect width="${W}" height="${H}" fill="${K.sky}"/>` + whiteClouds(T);
   w += `<rect x="-20" y="1330" width="${W + 40}" height="${H}" fill="${K26.side}"/><line x1="-20" y1="1330" x2="${W + 20}" y2="1330" stroke="${INK}" stroke-width="${f(SW)}"/>`;
   for (let x = -60; x < W + 200; x += 210) w += `<line x1="${x}" y1="1330" x2="${x - 120}" y2="${H}" stroke="${INK}" stroke-width="${f(SW * 0.5)}" opacity="0.5"/>`;
@@ -363,13 +402,15 @@ S[1] = (t, T, sc) => {
     const y = sh.door[1] - 520 * u + 120 * u * u * (0.3 + hash(i)) - 80;
     w += ticket26(x, y, 0.9 + 0.5 * easeOut(u / 0.3), T + i, dir * 12 * Math.sin(u * 5 + i));
   });
-  // gente que pasa de largo, con la cabeza baja (detrás de María)
-  c.walkers.forEach((t0, i) => {
-    const u = t - t0, dir = i % 2 ? -1 : 1, v = 330;
-    if (u < 0) return;
-    const x = dir > 0 ? -120 + v * u : W + 120 - v * u;
-    if (x < -160 || x > W + 160) return;
-    w += walker26(x, 1400 + (i % 2) * 22, 1.25 + 0.08 * (i % 2), T, i);
+  // gente mirando el escaparate (de espaldas); mientras María habla se van andando hacia los lados sin entrar
+  const SPOTS = [[175, 1418, 3.5, -1], [320, 1432, 3.7, -1], [470, 1412, 3.45, 1]];
+  SPOTS.forEach(([x0, y0, scl, dir], i) => {
+    const t0 = c.leave[i], u = t - t0, walking = u >= 0;
+    const x = walking ? x0 + dir * 360 * u : x0;
+    if (x < -220 || x > W + 220) return;
+    const o = walking ? { walk: u * 11 + i, bob: -Math.abs(Math.sin(u * 11 + i)) * 2.2, look: dir * 6 }
+      : { look: 4 * Math.sin(T * 0.9 + i * 2), bob: breathA(T + i * 0.5, scl) };
+    w += placePerson26(x, y0, scl, PEOPLE26[i], o);
   });
   // María: gesto de «uf»
   const ku = clamp((t - c.uf) / 0.3), sigh = t >= c.uf && t < c.uf + 1.8;
