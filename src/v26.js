@@ -607,3 +607,54 @@ S[12] = (t, T, sc) => {
   if (t >= c.type[1]) s += flash22(540, 660, t, c.type[1], 480, 0);
   return s;
 };
+
+/* ============================ HISTORIAS ESTÁTICAS (encuesta y respuesta) ============================ */
+// Imágenes fijas 1080x1920 para dos stories (config26.historias.json). María igual que en el vídeo.
+// Zonas: nada importante por encima de y=250; en la 20, la franja y=1400–1680 queda libre para el sticker de encuesta.
+function card26(wd, ht, lines, o = {}) {
+  let g = box22(wd, ht, o.fill || '#FFFFFF', { r: 30, sd: 14, sw: 1.2 });
+  if (o.dash) g += `<rect x="${f(-wd / 2 + 16)}" y="${f(-ht / 2 + 16)}" width="${f(wd - 32)}" height="${f(ht - 32)}" rx="18" fill="none" stroke="${o.dash}" stroke-width="${f(SW * 0.55)}" stroke-dasharray="20 12" opacity="0.8"/>`;
+  lines.forEach(([str, size, y, col, stroke]) => { g += text(str, 0, y, { size: fit(str, size, wd - 70), fill: col, stroke: stroke === undefined ? INK : stroke, sw: SW * 1.8, sd: 6, shadow: stroke !== null }); });
+  return g;
+}
+S[20] = (t, T, sc) => {
+  hd26(1.0);
+  let s = bg22() + `<g opacity="0.45">${rays(540, 900, 18, 4, '#F8D9D3')}</g>`;
+  // María sujeta un cartel en cada mano, a los lados (sin taparle la cara)
+  const px = 540, py = 1330, sc_ = 4.9, hy = py - (204 - 128) * sc_;
+  s += at(225, hy - 100, 1, card26(290, 240, [['2x1', 140, 6, C.red, '#FFFFFF']], { dash: C.red }), -6);
+  s += at(865, hy - 100, 1, card26(320, 250, [['2ª UNIDAD', 58, -50, INK, null], ['GRATIS', 84, 42, C.red, '#FFFFFF']], { dash: C.red }), 5);
+  s += MW26(px, py, sc_, { expr: 'happy', head: -5, blink: false, bob: 0, curl: 0,
+    armB: { h: [160, 128], side: 1, hand: 'fist', hs: 1.35 }, armF: { h: [220, 128], side: -1, hand: 'fist', hs: 1.35 } });
+  // la pregunta
+  s += redBox22(540, 400, 1010, [['¿QUÉ PROMOCIÓN', 92, -1], ['CONVIERTE MÁS?', 104, -1, K.yel], ['¿Cuál le gusta más a la gente?', 56, -1]], 1, 1, { lh: 104, pad: 56, rot: -2 });
+  s += pill22('¡VOTA AQUÍ!', 540, 1395, 1, { size: 44, fill: '#FFFFFF', col: C.red });
+  s += sparkSet26(2, 0, [[110, 680, 34], [970, 660, 30], [90, 1150, 26], [990, 1180, 28]]);
+  return s;
+};
+S[21] = (t, T, sc) => {
+  hd26(1.0);
+  let s = bg22() + `<g opacity="0.45">${rays(540, 460, 18, 4, '#F8D9D3')}</g>`;
+  // la respuesta, en grande
+  let g = box22(1000, 400, C.red, { r: 36, sd: 18, sw: 1.3 });
+  g += `<rect x="-480" y="-180" width="960" height="360" rx="22" fill="none" stroke="#FFFFFF" stroke-width="${f(SW * 0.6)}" stroke-dasharray="24 14" opacity="0.75"/>`;
+  g += text('LA RESPUESTA:', 0, -120, { size: 56, fill: '#FFFFFF', stroke: null, shadow: false });
+  g += text('2ª UNIDAD', 0, -28, { size: 104, sw: SW * 2.2, sd: 8 });
+  g += text('GRATIS', 0, 96, { size: 150, fill: K.yel, sw: SW * 2.6, sd: 10 });
+  s += at(540, 470, 1, g, -2);
+  s += at(930, 300, 1, check22(70), 8);
+  s += sparkSet26(2, 0, [[70, 250, 34], [1010, 640, 30], [80, 700, 26], [560, 215, 24]]);
+  // cartelico de los estudios
+  let c = box22(900, 300, '#FFFFFF', { r: 28, sd: 14, sw: 1.1 });
+  c += `<rect x="-300" y="-178" width="600" height="72" rx="36" fill="${INK}" transform="translate(6 6)"/><rect x="-300" y="-178" width="600" height="72" rx="36" fill="${C.red}" ${st(0.9)}/>`;
+  c += text('SEGÚN DIFERENTES ESTUDIOS', 0, -142, { size: fit('SEGÚN DIFERENTES ESTUDIOS', 40, 560), fill: '#FFFFFF', stroke: null, shadow: false });
+  c += text('conseguir algo GRATIS', 0, -32, { size: 58, fill: INK, stroke: null, shadow: false });
+  c += text('atrae mucho más', 0, 38, { size: 58, fill: C.red, stroke: null, shadow: false });
+  c += text('y convierte mejor', 0, 104, { size: 50, fill: INK, stroke: null, shadow: false });
+  s += at(540, 900, 1, c, 1.5);
+  // María, contenta, señala la respuesta
+  s += MW26(560, 1690, 4.2, { expr: 'sparkle', head: 4, blink: false, bob: 0, curl: 0,
+    armF: { h: [216, 72], side: -1, hand: 'point', dir: -70, hs: 1.4 }, armB: { h: [168, 150], side: 1, hand: 'thumb', hs: 1.35 } });
+  s += sparkSet26(2, 0, [[110, 1180, 34], [960, 1200, 30], [120, 1480, 26], [980, 1460, 28]]);
+  return s;
+};

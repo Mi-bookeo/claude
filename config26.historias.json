@@ -1,0 +1,58 @@
+{
+  "title": "Historias estáticas: ¿2x1 o 2ª unidad gratis?",
+  "output": "tmp/historias26.mp4",
+  "page": "index26.html",
+  "scenesDir": "tmp/historias26",
+  "stillsDir": "historias26",
+  "timeline": "tmp/historias26.txt",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "encoder": {
+    "codec": "libx264",
+    "crf": 18,
+    "preset": "medium",
+    "pix_fmt": "yuv420p"
+  },
+  "_ayuda": "Dos imágenes fijas para stories (S[20] encuesta, S[21] respuesta en src/v26.js). node render26.js stills 20,21 con CONFIG=config26.historias.json -> historias26/.",
+  "textos": {
+    "cartel1": "IMPORTANTE",
+    "cartel2a": "PARA COMERCIOS",
+    "cartel2b": "DE TUDELA",
+    "cartel3a": "¿Tienes un comercio o un servicio?",
+    "cartel3b": "Te interesa",
+    "toc": "TOC",
+    "tienda": "TIENDA",
+    "oferta26": "OFERTA",
+    "uf": "UF…",
+    "s1a": "TUS CLIENTES NO SE ENTERAN",
+    "s1b": "CADA DÍA SE ESCAPA UNA VENTA",
+    "s2a": "PUBLICA EN UN MINUTO…",
+    "s2b": "¡INCLUSO CON LA VOZ!",
+    "s3a": "PRUÉBALO",
+    "s3b": "GRATIS",
+    "s3c": "HASTA EL 31 DE ENERO",
+    "s4a": "COMENTA: QUIERO",
+    "quiero": "QUIERO",
+    "s4b": "O NOS PASAMOS",
+    "s4c": "POR TU COMERCIO",
+    "min5": "5 MIN",
+    "marca": "Escaparate de Tudela",
+    "lema": "Tus ofertas, donde ellos miran",
+    "web": "escaparatetudela.es"
+  },
+  "scenes": [
+    {
+      "id": 20,
+      "name": "Encuesta: ¿qué promoción convierte más? 2x1 o 2ª unidad gratis (María con un cartel en cada mano; hueco para la encuesta)",
+      "duration": 1,
+      "still": 0
+    },
+    {
+      "id": 21,
+      "name": "Respuesta: 2ª unidad gratis; según diferentes estudios, conseguir algo gratis atrae mucho más y convierte mejor",
+      "duration": 1,
+      "still": 0
+    }
+  ]
+}
