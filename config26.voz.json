@@ -1,0 +1,339 @@
+{
+  "title": "Toc, toc… ¿tienes un comercio?",
+  "output": "tmp/video26_mudo.mp4",
+  "page": "index26.html",
+  "scenesDir": "tmp/scenes26_voz",
+  "stillsDir": "tmp/stills26_voz",
+  "timeline": "timeline26_voz.txt",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "encoder": {
+    "codec": "libx264",
+    "crf": 18,
+    "preset": "medium",
+    "pix_fmt": "yuv420p"
+  },
+  "_ayuda": "Tiempos en segundos. 'duration' = duración de la escena (ÚNICO sitio donde se fija). 'cues' = momentos (tiempo local). 'talk' = tramos en que María mueve la boca (los recoloca audio/v26_colocar_voces.py con la duración real de cada voz). 'still' = instante del PNG de stills26/. 'textos' = lo que sale en pantalla. Protagonista: María (src/maria.js, sin cambios). Piezas reutilizadas en reel y story: cartel colgante (hangSign26), puerta de cristal (doorScene26), tienda (shop26), móvil (phone22), cartel rojo (redSign26), burbuja (bubble26) en src/v26.js.",
+  "textos": {
+    "cartel1": "IMPORTANTE",
+    "cartel2a": "PARA COMERCIOS",
+    "cartel2b": "DE TUDELA",
+    "cartel3a": "¿Tienes un comercio o un servicio?",
+    "cartel3b": "Te interesa",
+    "toc": "TOC",
+    "tienda": "TIENDA",
+    "oferta26": "OFERTA",
+    "uf": "UF…",
+    "s1a": "TUS CLIENTES NO SE ENTERAN",
+    "s1b": "CADA DÍA SE ESCAPA UNA VENTA",
+    "s2a": "PUBLICA EN UN MINUTO…",
+    "s2b": "¡INCLUSO CON LA VOZ!",
+    "s3a": "PRUÉBALO",
+    "s3b": "GRATIS",
+    "s3c": "HASTA EL 31 DE ENERO",
+    "s4a": "COMENTA: QUIERO",
+    "quiero": "QUIERO",
+    "s4b": "O NOS PASAMOS",
+    "s4c": "POR TU COMERCIO",
+    "min5": "5 MIN",
+    "marca": "Escaparate de Tudela",
+    "lema": "Tus ofertas, donde ellos miran",
+    "web": "escaparatetudela.es"
+  },
+  "scenes": [
+    {
+      "id": 0,
+      "name": "PUERTA, CARTEL Y «TOC, TOC, TOC» (hook sin caja): puerta de cristal vista desde dentro con el cartel colgante rojo «IMPORTANTE · PARA COMERCIOS DE TUDELA · ¿Tienes un comercio o un servicio? Te interesa» en el centro; María al otro lado golpea con los nudillos (cada golpe balancea el cartel, ondula el cristal y saca «TOC» con rebote), habla y al final saluda con la mano",
+      "duration": 5.3,
+      "still": 0.95,
+      "talk": [
+        [
+          0.84,
+          1.22
+        ],
+        [
+          1.38,
+          3.38
+        ],
+        [
+          3.78,
+          4.56
+        ]
+      ],
+      "cues": {
+        "knocks": [
+          0.1,
+          0.45,
+          0.8
+        ],
+        "wave": 4.08,
+        "tocOut": 3.49
+      },
+      "voices": [
+        {
+          "file": "audio/voces/narradora26_1.mp3",
+          "who": "maria",
+          "start": 0.8,
+          "duration": 3.936,
+          "text": "Oye… ¿tienes un comercio o un servicio en Tudela? Esto es para ti.",
+          "segments": [
+            [
+              0.84,
+              1.22
+            ],
+            [
+              1.38,
+              3.38
+            ],
+            [
+              3.78,
+              4.56
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": 1,
+      "name": "FUERA, DELANTE DE LA TIENDA: rótulo «TIENDA», cartel «OFERTA» apagado; tres personas de colores (estilo María) miran el escaparate de espaldas y, mientras María habla, se van andando hacia los lados; tickets con «€» y alas que se escapan por la puerta; María hace «uf»; «TUS CLIENTES NO SE ENTERAN» / «CADA DÍA SE ESCAPA UNA VENTA»",
+      "duration": 8.2,
+      "still": 6.92,
+      "talk": [
+        [
+          0.18,
+          3.32
+        ],
+        [
+          3.56,
+          5.1
+        ],
+        [
+          5.44,
+          7.74
+        ]
+      ],
+      "cues": {
+        "l1": 3.03,
+        "l2": 4.82,
+        "tickets": [
+          4.62,
+          5.07,
+          5.52,
+          5.97,
+          6.42,
+          6.87
+        ],
+        "leave": [
+          3.13,
+          3.63,
+          4.13
+        ],
+        "uf": 7.02
+      },
+      "voices": [
+        {
+          "file": "audio/voces/narradora26_2.mp3",
+          "who": "maria",
+          "start": 0.08,
+          "duration": 7.824,
+          "text": "Seguro que tienes ofertas, novedades y cosas que contar… y tus clientes no se enteran. Y cada día que pasa, es una venta que se escapa.",
+          "segments": [
+            [
+              0.18,
+              3.32
+            ],
+            [
+              3.56,
+              5.1
+            ],
+            [
+              5.44,
+              7.74
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "LA SOLUCIÓN: móvil grande con Escaparate de Tudela; tarjetas de ofertas, novedades y eventos entran desde abajo; micrófono rojo que late con ondas; líneas punteadas a móviles de clientes con notificaciones; logo pequeño arriba; «PUBLICA EN UN MINUTO… ¡INCLUSO CON LA VOZ!»",
+      "duration": 8.767,
+      "still": 8.37,
+      "talk": [],
+      "cues": {
+        "logo": 0.05,
+        "phone": 0,
+        "cards": [
+          2.25,
+          2.73,
+          3.38,
+          3.88
+        ],
+        "mic": 4.57,
+        "minis": 5.8,
+        "notif": 6.3,
+        "every": 0.45,
+        "l1": 0.2,
+        "l2": 4.62
+      },
+      "voices": [
+        {
+          "file": "audio/voces/narradora26_3.mp3",
+          "who": "maria",
+          "start": 0.08,
+          "duration": 8.4,
+          "text": "Con Escaparate de Tudela publicas tus ofertas, novedades y eventos en un minuto, incluso con la voz. Y llegan directos al móvil de tus clientes.",
+          "segments": [
+            [
+              0.3,
+              4.68
+            ],
+            [
+              4.8,
+              5.86
+            ],
+            [
+              6.0,
+              8.32
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "LA OFERTA: cartel rojo con letras blancas «PRUÉBALO GRATIS HASTA EL 31 DE ENERO»; destello y confeti de estrellas",
+      "duration": 3.9,
+      "still": 3.6,
+      "talk": [],
+      "cues": {
+        "sign": 0.05,
+        "l": [
+          0.15,
+          1.56,
+          1.88
+        ],
+        "flash": 1.61
+      },
+      "voices": [
+        {
+          "file": "audio/voces/narradora26_4.mp3",
+          "who": "maria",
+          "start": 0.08,
+          "duration": 3.504,
+          "text": "Y puedes probarlo completamente gratis hasta el treinta y uno de enero.",
+          "segments": [
+            [
+              0.22,
+              3.42
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "name": "CTA (fondo rojo): parte 1 burbuja blanca enorme con «QUIERO» tecleado y cursor, «COMENTA: QUIERO»; parte 2 tienda con la puerta abierta, reloj «5 MIN» y María llegando sonriente, «O NOS PASAMOS POR TU COMERCIO»",
+      "duration": 7.533,
+      "still": 7.13,
+      "talk": [
+        [
+          3.05,
+          7.03
+        ]
+      ],
+      "cues": {
+        "split": 2.96,
+        "bubble": 0.1,
+        "type": [
+          2.32,
+          2.81
+        ],
+        "l1": 1.32,
+        "shop": 0.05,
+        "clock": 3.27,
+        "maria": 0.25,
+        "l2": 0.15
+      },
+      "voices": [
+        {
+          "file": "audio/voces/narradora26_5.mp3",
+          "who": "maria",
+          "start": 0.08,
+          "duration": 2.784,
+          "text": "Si quieres empezar ya, comenta la palabra quiero.",
+          "segments": [
+            [
+              0.32,
+              1.3
+            ],
+            [
+              1.4,
+              2.24
+            ],
+            [
+              2.36,
+              2.68
+            ]
+          ]
+        },
+        {
+          "file": "audio/voces/narradora26_6.mp3",
+          "who": "maria",
+          "start": 3.01,
+          "duration": 4.224,
+          "text": "O si prefieres, nos pasamos por tu comercio y te lo explicamos en cinco minutos.",
+          "segments": [
+            [
+              3.05,
+              7.03
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "name": "CIERRE: pantalla roja, icono del logo con rebote, «Escaparate de Tudela», «Tus ofertas, donde ellos miran» y «escaparatetudela.es»",
+      "duration": 4.5,
+      "still": 4.2,
+      "talk": [],
+      "cues": {
+        "logo": 0.05,
+        "t1": 0.12,
+        "t2": 1.48,
+        "url": 2.18
+      },
+      "voices": [
+        {
+          "file": "audio/voces/narradora26_7.mp3",
+          "who": "maria",
+          "start": 0.08,
+          "duration": 3.504,
+          "text": "Escaparate de Tudela. Tus ofertas, donde ellos miran.",
+          "segments": [
+            [
+              0.26,
+              1.38
+            ],
+            [
+              1.58,
+              3.42
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "musicMp3": "audio/musica.mp3",
+  "mixWav": "mezcla26.wav",
+  "audioOut": "tmp/video26_con_audio.mp4",
+  "ass": "subtitles26.ass",
+  "subtitledOut": "video26_instagram.mp4",
+  "tiktokOut": "video26_tiktok.mp4",
+  "burnCrf": 23,
+  "burnPreset": "slow",
+  "burnTune": "animation",
+  "_ayuda_voz": "Generado por audio/v26_colocar_voces.py a partir de config26.json (no editar a mano)."
+}

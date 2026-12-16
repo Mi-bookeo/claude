@@ -1,0 +1,9 @@
+Toc, toc… ¿tienes un comercio? — timeline (1080x1920, 30 fps)
+escena/plano	inicio_s	fin_s	duracion_s	fotogramas	nombre
+00	0.000	5.300	5.300	159	PUERTA, CARTEL Y «TOC, TOC, TOC» (hook sin caja): puerta de cristal vista desde dentro con el cartel colgante rojo «IMPORTANTE · PARA COMERCIOS DE TUDELA · ¿Tienes un comercio o un servicio? Te interesa» en el centro; María al otro lado golpea con los nudillos (cada golpe balancea el cartel, ondula el cristal y saca «TOC» con rebote), habla y al final saluda con la mano
+01	5.300	13.500	8.200	246	FUERA, DELANTE DE LA TIENDA: rótulo «TIENDA», cartel «OFERTA» apagado; tres personas de colores (estilo María) miran el escaparate de espaldas y, mientras María habla, se van andando hacia los lados; tickets con «€» y alas que se escapan por la puerta; María hace «uf»; «TUS CLIENTES NO SE ENTERAN» / «CADA DÍA SE ESCAPA UNA VENTA»
+02	13.500	22.267	8.767	263	LA SOLUCIÓN: móvil grande con Escaparate de Tudela; tarjetas de ofertas, novedades y eventos entran desde abajo; micrófono rojo que late con ondas; líneas punteadas a móviles de clientes con notificaciones; logo pequeño arriba; «PUBLICA EN UN MINUTO… ¡INCLUSO CON LA VOZ!»
+03	22.267	26.167	3.900	117	LA OFERTA: cartel rojo con letras blancas «PRUÉBALO GRATIS HASTA EL 31 DE ENERO»; destello y confeti de estrellas
+04	26.167	33.700	7.533	226	CTA (fondo rojo): parte 1 burbuja blanca enorme con «QUIERO» tecleado y cursor, «COMENTA: QUIERO»; parte 2 tienda con la puerta abierta, reloj «5 MIN» y María llegando sonriente, «O NOS PASAMOS POR TU COMERCIO»
+05	33.700	38.200	4.500	135	CIERRE: pantalla roja, icono del logo con rebote, «Escaparate de Tudela», «Tus ofertas, donde ellos miran» y «escaparatetudela.es»
+TOTAL	0.000	38.200

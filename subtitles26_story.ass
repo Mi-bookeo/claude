@@ -1,0 +1,19 @@
+[Script Info]
+Title: Toc, toc… ¿tienes un comercio?
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Sub,Baloo 2 ExtraBold,112,&H002EC1F2,&H00FFFFFF,&H001A1A1E,&H801A1A1E,0,0,0,0,100,100,0,0,1,4,3,2,30,30,425,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.06,0:00:01.36,Sub,,0,0,0,,{\k8}{\kf24}Oye… {\kf53}¿tienes {\kf14}un {\kf43}comercio
+Dialogue: 0,0:00:01.40,0:00:02.54,Sub,,0,0,0,,{\k8}{\kf9}o {\kf14}un {\kf43}servicio {\kf14}en {\kf38}Tudela?
+Dialogue: 0,0:00:02.58,0:00:04.11,Sub,,0,0,0,,{\k8}{\kf63}Esto {\kf15}es {\kf23}para {\kf19}ti.
+Dialogue: 0,0:00:04.34,0:00:06.03,Sub,,0,0,0,,{\k8}{\kf9}Y {\kf31}puedes {\kf40}probarlo\N{\kf62}completamente {\kf31}gratis
+Dialogue: 0,0:00:06.07,0:00:07.87,Sub,,0,0,0,,{\k8}{\kf27}hasta {\kf13}el {\kf63}31 {\kf13}de {\kf31}enero.

@@ -1,0 +1,164 @@
+{
+  "title": "Toc, toc… (story 10 s)",
+  "output": "tmp/story26_mudo.mp4",
+  "page": "index26.html",
+  "scenesDir": "tmp/story26_scenes",
+  "stillsDir": "tmp/story26_stills",
+  "timeline": "timeline26_story_voz.txt",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "encoder": {
+    "codec": "libx264",
+    "crf": 18,
+    "preset": "medium",
+    "pix_fmt": "yuv420p"
+  },
+  "_ayuda": "Story corta de 10 s (escenas 10–12 de src/v26.js, mismas piezas que el reel). Todo lo importante entre y=250 y y=1250; subtítulos en y=1250–1500; último 20 % libre para el sticker.",
+  "textos": {
+    "cartel1": "IMPORTANTE",
+    "cartel2a": "PARA COMERCIOS",
+    "cartel2b": "DE TUDELA",
+    "cartel3a": "¿Tienes un comercio o un servicio?",
+    "cartel3b": "Te interesa",
+    "toc": "TOC",
+    "tienda": "TIENDA",
+    "oferta26": "OFERTA",
+    "uf": "UF…",
+    "s1a": "TUS CLIENTES NO SE ENTERAN",
+    "s1b": "CADA DÍA SE ESCAPA UNA VENTA",
+    "s2a": "PUBLICA EN UN MINUTO…",
+    "s2b": "¡INCLUSO CON LA VOZ!",
+    "s3a": "PRUÉBALO",
+    "s3b": "GRATIS",
+    "s3c": "HASTA EL 31 DE ENERO",
+    "s4a": "COMENTA: QUIERO",
+    "quiero": "QUIERO",
+    "s4b": "O NOS PASAMOS",
+    "s4c": "POR TU COMERCIO",
+    "min5": "5 MIN",
+    "marca": "Escaparate de Tudela",
+    "lema": "Tus ofertas, donde ellos miran",
+    "web": "escaparatetudela.es",
+    "st1a": "¿TIENES UN COMERCIO",
+    "st1b": "EN TUDELA?",
+    "st2a": "PRUÉBALO CON",
+    "st2b": "TODAS LAS VENTAJAS",
+    "st2c": "GRATIS",
+    "st2d": "HASTA EL 31 DE ENERO",
+    "st3a": "ESCRÍBEME:"
+  },
+  "scenes": [
+    {
+      "id": 10,
+      "name": "Puerta de cristal con el cartel colgante y María golpeando («TOC, TOC, TOC»); «¿TIENES UN COMERCIO EN TUDELA?» arriba con rebote",
+      "duration": 4.2,
+      "still": 0.95,
+      "talk": [
+        [
+          0.14,
+          0.52
+        ],
+        [
+          0.68,
+          2.68
+        ],
+        [
+          3.08,
+          3.86
+        ]
+      ],
+      "cues": {
+        "knocks": [
+          0.1,
+          0.45,
+          0.8
+        ],
+        "l1": 0.15,
+        "l2": 0.4
+      },
+      "voices": [
+        {
+          "file": "audio/voces/narradora26_1.mp3",
+          "who": "maria",
+          "start": 0.1,
+          "duration": 3.936,
+          "text": "Oye… ¿tienes un comercio o un servicio en Tudela? Esto es para ti.",
+          "segments": [
+            [
+              0.14,
+              0.52
+            ],
+            [
+              0.68,
+              2.68
+            ],
+            [
+              3.08,
+              3.86
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "name": "Cartel rojo con rebote «PRUÉBALO CON TODAS LAS VENTAJAS» y, grande, «GRATIS HASTA EL 31 DE ENERO»; destello y confeti de estrellas",
+      "duration": 3.8,
+      "still": 1.6,
+      "talk": [],
+      "cues": {
+        "sign": 0.05,
+        "l": [
+          0.1,
+          0.45,
+          1.56,
+          2.01
+        ],
+        "flash": 1.61
+      },
+      "voices": [
+        {
+          "file": "audio/voces/narradora26_4.mp3",
+          "who": "maria",
+          "start": 0.08,
+          "duration": 3.504,
+          "text": "Y puedes probarlo completamente gratis hasta el treinta y uno de enero.",
+          "segments": [
+            [
+              0.22,
+              3.42
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "name": "Fondo rojo con burbuja de mensaje blanca «ESCRÍBEME: QUIERO» y flecha animada hacia abajo",
+      "duration": 2.0,
+      "still": 1.8,
+      "talk": [],
+      "cues": {
+        "bubble": 0.05,
+        "type": [
+          0.35,
+          1.0
+        ],
+        "arrow": 0.9
+      }
+    }
+  ],
+  "story": true,
+  "musicMp3": "audio/musica.mp3",
+  "musicCut": 10.0,
+  "fadeOut": 0.5,
+  "mixWav": "mezcla26_story.wav",
+  "audioOut": "tmp/story26_con_audio.mp4",
+  "ass": "subtitles26_story.ass",
+  "subtitledOut": "video26_story.mp4",
+  "burnCrf": 23,
+  "burnPreset": "slow",
+  "burnTune": "animation",
+  "_ayuda_voz": "Generado por audio/v26_colocar_voces.py a partir de config26.story.json (no editar a mano)."
+}
