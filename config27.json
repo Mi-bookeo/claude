@@ -1,0 +1,23 @@
+{
+  "title": "¡Feliz Navidad!",
+  "output": "video27_sin_audio.mp4",
+  "page": "index27.html",
+  "scenesDir": "scenes27",
+  "stillsDir": "stills27",
+  "timeline": "timeline27.txt",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "encoder": { "codec": "libx264", "crf": 18, "preset": "medium", "pix_fmt": "yuv420p" },
+  "_ayuda": "Un solo plano continuo (src/v27.js): la escena 0 es el primer plano de María colgando la bola y la 1 empieza cuando la cámara se abre, así que el paso entre ellas no se nota. 'duration' = duración de cada escena (ÚNICO sitio donde se fija); 'cues' = momentos (tiempo local); 'talk' = tramos en que María mueve la boca (se recolocan con la duración real de cada voz). Protagonista: María (src/maria.js, sin cambios).",
+  "voces": {
+    "maria27_1": "Esperemos que se cumplan todos vuestros deseos.",
+    "maria27_2": "Desde Escaparate de Tudela, os deseamos una feliz Navidad."
+  },
+  "scenes": [
+    { "id": 0, "name": "PRIMER PLANO: María de medio cuerpo cuelga una bola roja en un árbol grande, de noche y con nieve, y dice «Esperemos que se cumplan todos vuestros deseos»",
+      "duration": 3.8, "still": 1.0, "talk": [[0.7, 3.5]], "cues": { "reach": [0.15, 1.0], "release": 1.25, "back": [1.45, 1.9] } },
+    { "id": 1, "name": "LA CÁMARA SE ABRE: árbol de Navidad grande entero; las luces suben en espiral, se ilumina entero hasta la estrella y sale «¡FELIZ NAVIDAD!» en el centro (María: «Desde Escaparate de Tudela, os deseamos una feliz Navidad»)",
+      "duration": 6.0, "still": 4.2, "talk": [[0.9, 4.2]], "cues": { "pull": [0, 1.2], "lights": [0.9, 3.1], "star": 3.15, "feliz": 3.25 } }
+  ]
+}
