@@ -1,0 +1,18 @@
+[Script Info]
+Title: ¡Feliz Navidad!
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Sub,Baloo 2 ExtraBold,112,&H002EC1F2,&H00FFFFFF,&H001A1A1E,&H801A1A1E,0,0,0,0,100,100,0,0,1,4,3,2,30,30,175,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.41,0:00:01.68,Sub,,0,0,0,,{\k8}{\kf53}Esperamos {\kf21}que {\kf15}se {\kf42}cumplan
+Dialogue: 0,0:00:01.72,0:00:03.38,Sub,,0,0,0,,{\k8}{\kf44}todos {\kf47}vuestros {\kf42}deseos.
+Dialogue: 0,0:00:04.15,0:00:05.80,Sub,,0,0,0,,{\k8}{\kf34}Desde {\kf63}Escaparate {\kf17}de {\kf55}Tudela
+Dialogue: 0,0:00:05.84,0:00:07.72,Sub,,0,0,0,,{\k8}{\kf17}os {\kf52}deseamos {\kf34}feliz {\kf52}Navidad.

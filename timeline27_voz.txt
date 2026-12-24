@@ -1,0 +1,5 @@
+¡Feliz Navidad! — timeline (1080x1920, 30 fps)
+escena/plano	inicio_s	fin_s	duracion_s	fotogramas	nombre
+00	0.000	3.667	3.667	110	PRIMER PLANO: María de medio cuerpo cuelga una bola roja en un árbol grande, de noche y con nieve, y dice «Esperamos que se cumplan todos vuestros deseos»
+01	3.667	9.233	5.567	167	LA CÁMARA SE ABRE: árbol de Navidad grande entero; las luces suben en espiral, se ilumina entero hasta la estrella y sale «¡FELIZ NAVIDAD!» en el centro (María: «Desde Escaparate de Tudela os deseamos feliz Navidad»)
+TOTAL	0.000	9.233
