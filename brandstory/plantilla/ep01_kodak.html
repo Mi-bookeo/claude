@@ -40,11 +40,11 @@ function S(i,g,d){const k=g/d;let o='';const slow=sm(k);
   +ln('¿Cómo se arruina',80,270,104,g,-.6)+ln('la empresa que inventó',80,390,96,g,-.5)+ln('la cámara digital?',80,525,122,g,w0(0,'cámara')-.6,'NWi','#f0b440')}
  if(i==1){const a9=w0(1,'9');for(let j=0;j<10;j++){const c=j%5,r=j<5?0:1,p=e3(pr(g,.1+j*.06,.5+j*.06)),no=j==9&&g>a9+.5;const b=['box65','box59'][j%2];const f=no?'filter="url(#bw)" opacity=.28':`style="filter:sepia(.1) saturate(.85) drop-shadow(8px 12px 9px rgba(0,0,0,.5))"`;const h=300,w=h*IM[b][1];o+=G(150+c*196,lerp(300,0,p)+770+r*345,(rnd(j)-.5)*3,1,`<g opacity=${Math.min(1,p*1.6)}><image href="${IM[b][0]}" x=${-w/2} y=${-h/2} width=${w} height=${h} ${f} /></g>`)}
   o=zoom(k,1,1.05,540,930,o)+(g<a9-.1?ln('Años 70',80,455,200,g,.0,'NW',INK,'start',-4):hl(70,392,760,110,g,a9+.3)+ln('9 de cada 10',80,455,170,g,a9-.1,'NW',INK,'start',-4))+mo('CARRETES VENDIDOS EN EE. UU.',84,550,g,w0(1,'carretes'),RE,38)}
- if(i==2){const a=.7,q=w0(2,'pesa'),c=w0(2,'cinta'),f=w0(2,'fotos');o=R(0,-70,1080,1920,'url(#gr)')+zoom(k,1,1.05,540,880,`<g transform="translate(80 95) scale(.93)">${draw(g,a)}</g>`)+Y('1975',g)
+ if(i==2){const a=.7,q=w0(2,'pesa'),c=w0(2,'cinta'),f=w0(2,'fotos'),e=w0(2,'aparato'),z=e3(pr(g,e,e+.55));o=R(0,-70,1080,1920,'url(#gr)')+zoom(k,1,1.05,540,900,(z<1?`<g opacity=${1-z} transform="translate(80 95) scale(.93)">${draw(g,a)}</g>`:'')+(z>0?`<g transform="translate(0 ${(1-z)*760})">${ph('proto',560,945,500,-1.5,'contrast(1.08) saturate(.92)')}</g>`:''))+Y('1975',g)
   +mo('STEVEN SASSON · KODAK',84,560,g,w0(2,'steven'),'#f0b440',38)
-  +st('M312 1195H731M312 1180V1210M731 1180V1210',520,g,q,.5,RE,4)+mo('3,6 kg',521,1258,g,q+.3,RE,46,'middle')
-  +st('M826 905H872',60,g,c,.3,RE,4)+mo('CASETE',880,917,g,c+.2,RE,34)
-  +mo('SIN',84,890,g,f,RE,38)+mo('CARRETE',84,938,g,f+.15,RE,38)+mo('Dibujo esquemático',996,1310,g,1.2,GY,26,'end')}
+  +mo('PESA',84,800,g,q,RE,38)+mo('3,6 kg',84,848,g,q+.2,RE,38)
+  +st('M752 885H850',110,g,c,.3,RE,5)+mo('CASETE',862,897,g,c+.2,RE,36)
+  +mo('SIN',84,1010,g,f,RE,38)+mo('CARRETE',84,1058,g,f+.15,RE,38)+(z<1?`<g opacity=${1-z}>`+mo('Dibujo esquemático',996,1310,g,1.2,GY,26,'end')+'</g>':'')}
  if(i==3){const am=w0(3,'amenaza');const p=pr(g,.1,.8),n=Math.round(Math.exp(lerp(Math.log(700),Math.log(82),Math.floor(p*7)/7)));const H=680,w=H*IM.f17[1];const c=document.createElement('canvas');c.width=n;c.height=Math.round(n/IM.f17[1]);const x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(IM.f17[2],0,0,c.width,c.height);
   const dk=sm(pr(g,am-.1,am+.5));o=R(0,-70,1080,1920,'url(#gr)')+zoom(k,1,1.07,540,940,G(540,910,lerp(-3,1,e3(pr(g,0,.8))),1,`<g filter="url(#ds)">${R(-w/2-18,-H/2-18,w+36,H+36,'#e9e1d0')}</g><image href="${c.toDataURL()}" x="${-w/2}" y="${-H/2}" width="${w}" height="${H}" style="image-rendering:pixelated;filter:grayscale(1) contrast(1.1) brightness(${1-.45*dk})" />`))
   +ln('Es el futuro.',80,330,140,g,.05)+ln('Y una amenaza.',80,480,140,g,am-.35,'NWi',RE)+mo('100 × 100 píxeles · recreación',540,1325,g,.8,GY,30,'middle')}
@@ -78,5 +78,5 @@ const NS=EP.TS.length;
 window.seek=t=>{id=0;let i=0;while(i<NS-1&&t>=TS[i+1]-1e-6)i++;const g=t-TS[i],d=TS[i+1]-TS[i];let o=S(i,g,d);
  if(i>0){const p=pr(g,0,.3);if(p<1){id=500;const dd=TS[i]-TS[i-1];o+=`<g transform="translate(${-1130*e3(p)} 0)"><rect x=0 y=-70 width=1080 height=1920 fill=url(#bgk) filter="url(#ds)" />${S(i-1,dd,dd)}</g>`}}
  document.getElementById('s').innerHTML=`<svg xmlns="http://www.w3.org/2000/svg" width=1080 height=1920>${DEF}${R(0,0,1080,1920,'url(#bgk)')}<g transform="translate(0 70)">${o}${caps(t)}</g></svg>`;};
-window.ready=Promise.all([...['NW','NWi','MO'].map(f=>document.fonts.load(`50px ${f}`,'aÑ')),load('k1888','a/k1888.png'),load('east','a/east.png'),load('f17','a/f17.jpg'),load('box65','a/box65.png'),load('box59','a/box59.png'),load('dig','ep01/dig.jpg'),load('pho','ep01/pho.jpg'),load('logo','ep01/logo.png')]);
+window.ready=Promise.all([...['NW','NWi','MO'].map(f=>document.fonts.load(`50px ${f}`,'aÑ')),load('k1888','a/k1888.png'),load('east','a/east.png'),load('f17','a/f17.jpg'),load('box65','a/box65.png'),load('box59','a/box59.png'),load('dig','ep01/dig.jpg'),load('pho','ep01/pho.jpg'),load('logo','ep01/logo.png'),load('proto','ep01/proto.jpg')]);
 </script>

@@ -10,7 +10,7 @@ En 1975, un ingeniero de Kodak construyó una cámara que hacía fotos sin carre
 
 La historia de Kodak en un minuto.
 
-Fotos: Smithsonian Open Access (CC0) · Cámara Kodak: Mark Taylor Cunningham, CC BY 2.0 · Móvil: David Goehring, CC BY 2.0 (imágenes modificadas)""",
+Fotos: Smithsonian Open Access (CC0) · Cámara Kodak: Mark Taylor Cunningham, CC BY 2.0 · Móvil: David Goehring, CC BY 2.0 (imágenes modificadas) · Prototipo de 1975: © de su autor, con fin informativo""",
 '📷 ¿Alguna vez usaste un carrete de Kodak? Cuéntanos qué salía en tus fotos: ¿vacaciones, cumpleaños o el dedo delante del objetivo? 👇','#Kodak #Fotografia '+B,
 'kodak, historia de kodak, cámara digital, primera cámara digital, steven sasson, carrete de fotos, fotografía analógica, bancarrota kodak, empresas que quebraron, historia de marcas, historias de empresas, curiosidades de marcas, brandstorys'),
 ('wd40','02','WD-40','Errores que valieron millones','02_wd40.mp4','El WD-40 nació para un misil nuclear',['39 fallos y un acierto: por qué se llama WD-40','La fórmula del WD-40 nunca se patentó'],
@@ -20,7 +20,7 @@ En 1953, una pequeña empresa de San Diego buscaba un líquido contra el óxido.
 
 La historia del WD-40 en un minuto.
 
-Fotos: Mike Mozart y ocean yamaha, CC BY 2.0 (imágenes modificadas). El misil y la caja fuerte son dibujos.""",
+Fotos: Mike Mozart y ocean yamaha, CC BY 2.0 (imágenes modificadas) · Misil Atlas, 1958: U.S. Air Force, dominio público. La caja fuerte es un dibujo.""",
 '🔧 ¿Cuál es el uso más raro que le has dado al WD-40? Los más originales, aquí abajo 👇','#WD40 #Inventos '+B,
 'wd-40, wd40, qué significa wd-40, historia del wd-40, misil atlas, rocket chemical company, inventos curiosos, fórmula secreta, san diego, aflojatodo, historia de marcas, curiosidades de marcas, brandstorys'),
 ('kleenex','03','Kleenex','Marcas que cambiaron el lenguaje','03_kleenex.mp4','El Kleenex no se creó para los mocos',['De las máscaras de gas a tu bolsillo: la historia del Kleenex','Los clientes que cambiaron el Kleenex'],
@@ -40,7 +40,7 @@ Todo empezó en 1956 con una mesa que no cabía en un coche. Años después, uno
 
 La historia del mueble en caja plana en un minuto.
 
-Fotos: Micheal Foley, Consumerist Dot Com y Rod Herrea, CC BY 2.0 (imágenes modificadas). La mesa, el coche y los camiones son dibujos.
+Fotos: Micheal Foley, Consumerist Dot Com y Rod Herrea, CC BY 2.0 (imágenes modificadas). La llave, la mesa, el coche y los camiones son dibujos.
 Estudio: Norton, Mochon y Ariely, «The IKEA effect», 2012.""",
 '🔩 ¿Qué mueble de IKEA te hizo sudar más? Y sé sincero: ¿te sobró algún tornillo? 👇','#IKEA #Marketing '+B,
 'ikea, efecto ikea, historia de ikea, muebles ikea, montar muebles, gillis lundgren, caja plana, psicología del consumidor, trucos de marketing, marketing, historia de marcas, curiosidades de marcas, brandstorys'),

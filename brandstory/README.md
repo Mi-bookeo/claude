@@ -41,7 +41,8 @@ Una carpeta de trabajo con `<ep>/scenes.js` y `<ep>.html` (copiar `wd40.html` y 
 Una por vídeo, 1080×1920, menos de 2 MB: `cov(línea fina, TITULAR AMARILLO en Anton, línea cursiva, color, dibujo)` en `inf.js`. Titular de 1-3 palabras, el producto enorme sobre un bloque de color y el logo abajo.
 
 ## Imágenes
-Smithsonian Open Access (CC0) y Open Images (CC BY: citar al autor en la descripción). No subir imágenes ni vídeos al repo (salvo el logo).
+**Antes de montar, decir al usuario qué fotos reales vendrían bien: se ofrece a enviarlas.** Preferir foto real a dibujo, sobre todo en el gancho y la portada. No usar anuncios de las marcas ni fotos de agencia; si no hay foto libre, dibujar.
+Wikimedia Commons (dominio público o CC; pedir miniaturas de 960 px y esperar entre peticiones, limita mucho), Smithsonian Open Access (CC0) y Open Images (CC BY: citar al autor en la descripción). No subir imágenes ni vídeos al repo (salvo el logo).
 
 ## Entrega por el chat
 Vídeo, audio de la voz aparte, portada y PDF (`pdf.py` + `pdf.js`) con título, descripción con créditos, comentario fijado, hashtags, etiquetas y fuentes. Si son varios, todo en un ZIP.
