@@ -1,0 +1,13 @@
+window.W=1080;window.H=1920;
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),lerp=(a,b,k)=>a+(b-a)*k,pr=(t,a,b)=>clamp((t-a)/(b-a));
+const oBack=k=>{const c=1.9;return k<=0?0:1+(c+1)*Math.pow(k-1,3)+c*Math.pow(k-1,2)},oExpo=k=>k>=1?1:1-Math.pow(2,-10*k),iExpo=k=>k<=0?0:Math.pow(2,10*k-10),io=k=>k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;
+const oBounce=x=>{const n=7.5625,d=2.75;if(x<1/d)return n*x*x;if(x<2/d)return n*(x-=1.5/d)*x+.75;if(x<2.5/d)return n*(x-=2.25/d)*x+.9375;return n*(x-=2.625/d)*x+.984375};
+const rnd=s=>{const x=Math.sin(s*127.1+311.7)*43758.5453;return x-Math.floor(x)};
+const _c=document.createElement('canvas').getContext('2d');
+const tw=(s,f,z)=>{_c.font=`100px "${f}"`;return _c.measureText(s).width*z/100};
+const G=(x,y,r,s,c)=>`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${r.toFixed(2)}) scale(${Array.isArray(s)?s.join(' '):s.toFixed(4)})">${c}</g>`;
+const R=(x,y,w,h,f,r=0,e='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}" ${e} />`;
+const C=(x,y,r,f,e='')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" ${e} />`;
+const P=(d,f,e='')=>`<path d="${d}" fill="${f}" ${e} />`;
+const T=(s,x,y,z,f,font,e='')=>`<text x="${x}" y="${y}" font-size="${z}" fill="${f}" font-family="${font}" ${e}>${s}</text>`;
+const MID='text-anchor="middle"';

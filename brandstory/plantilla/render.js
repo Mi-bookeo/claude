@@ -1,0 +1,10 @@
+const {chromium}=require('playwright');const fs=require('fs'),{execSync}=require('child_process'),http=require('http'),path=require('path');
+const [,,s,mode]=process.argv;const root=path.resolve(__dirname,'..');
+(async()=>{const srv=http.createServer((q,r)=>{const p=path.join(root,decodeURIComponent(q.url.split('?')[0]));if(!fs.existsSync(p))return r.writeHead(404).end();r.writeHead(200,{'content-type':{'.html':'text/html','.js':'text/javascript','.css':'text/css','.woff2':'font/woff2','.json':'application/json'}[path.extname(p)]||'application/octet-stream'});r.end(fs.readFileSync(p))}).listen(0);
+const port=srv.address().port;const b=await chromium.launch({args:['--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});
+const open=async()=>{const p=await b.newPage({viewport:{width:1080,height:1920}});p.on('pageerror',e=>console.log('ERR',e.message));p.on('console',m=>m.type()=='error'&&console.log(m.text()));await p.goto(`http://localhost:${port}/doc/${s}.html`);await p.waitForFunction('window.ready',null,{timeout:5000});await p.evaluate('window.ready');return p};
+const d=`${__dirname}/fr_${s}`;fs.rmSync(d,{recursive:true,force:true});fs.mkdirSync(d);
+if(mode){const p=await open();const ts=mode.split(',').map(Number);let k=0;for(const t of ts){await p.evaluate(async t=>{window.seek(t);await Promise.all([...document.querySelectorAll('image')].map(i=>i.decode?i.decode().catch(()=>{}):0))},t);await p.screenshot({path:`${d}/${String(k++).padStart(4,'0')}.jpg`,type:'jpeg'})}
+ execSync(`ffmpeg -y -v error -i ${d}/%04d.jpg -vf "scale=330:-1,tile=7x3" -frames:v 1 ${__dirname}/sheet_${s}.jpg`)}
+else{const N=Math.round(await (await open()).evaluate('window.DUR')*24);let n=0;await Promise.all([0,1,2,3].map(async()=>{const p=await open();while(n<N){const f=n++;await p.evaluate(async t=>{window.seek(t);await Promise.all([...document.querySelectorAll('image')].map(i=>i.decode?i.decode().catch(()=>{}):0))},f/24);await p.screenshot({path:`${d}/${String(f).padStart(4,'0')}.jpg`,type:'jpeg',quality:93})}}))}
+await b.close();srv.close()})()
