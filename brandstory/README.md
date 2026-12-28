@@ -5,7 +5,7 @@ Canal de Shorts/TikTok con historias reales de marcas. Primero en español; la v
 ## Qué historia toca
 `historias.json` tiene las 25 historias (5 categorías × 5) y su `estado`. **Una de cada categoría por turno (1→2→3→4→5→1…) y nunca repetir.** Al terminar un vídeo, cambiar su `estado` y subir el archivo.
 
-Orden: Kodak (1.1) → siguiente: categoría 2, primera pendiente (WD-40).
+Primera ronda hecha: Kodak (1.1), WD-40 (2.1), Kleenex (3.1), IKEA (4.1), Netflix (5.1). Siguiente: categoría 1, primera pendiente (Blockbuster, 1.2).
 
 ## Estilo oficial: «informe negro»
 - 1080×1920, 24 fps, 55-67 s. Fondo casi negro (degradado #26221e→#080807), grano suave.
@@ -29,8 +29,19 @@ Hosts necesarios: huggingface.co y us.aws.cdn.hf.co, con `HF_HUB_DISABLE_XET=1`.
 ## Producción (`plantilla/`)
 `clon.py` (voz) → `join.py` (une) → `asr.py` (tiempos) → `align.py` (subtítulos y escenas) → `mix.py` (música y efectos) → `ep01_kodak.html` + `render.js` (fotogramas) → `final.sh` (mezcla y vídeo). Las rutas son las de la sesión original: ajustarlas.
 
+### Método actual: `plantilla/serie/` (desde el ep. 2)
+Una carpeta de trabajo con `<ep>/scenes.js` y `<ep>.html` (copiar `wd40.html` y cambiar `NAME`). Guion en `voz/<ep>.txt`: `texto en pantalla ||| texto hablado`, una línea por escena, la última es la pregunta.
+1. `todo.py <ep>:` genera la voz por frases; `f0.py` comprueba el tono (95-125 Hz).
+2. `voz.py <ep>` une, transcribe y crea `data.js`; `caps.py <ep>` reparte los subtítulos.
+3. `mix.py <ep>` hace música y efectos (añadir acordes y efectos del episodio).
+4. `node render.js <ep> $(python3 ts.py <ep>)` hoja de control; `node render.js <ep>` completo; `node render.js <ep> cover` portada.
+5. `bash final.sh <ep> salida.mp4`.
+
+## Portada
+Una por vídeo, 1080×1920, menos de 2 MB: `cov(línea fina, TITULAR AMARILLO en Anton, línea cursiva, color, dibujo)` en `inf.js`. Titular de 1-3 palabras, el producto enorme sobre un bloque de color y el logo abajo.
+
 ## Imágenes
 Smithsonian Open Access (CC0) y Open Images (CC BY: citar al autor en la descripción). No subir imágenes ni vídeos al repo (salvo el logo).
 
 ## Entrega por el chat
-Vídeo, audio de la voz aparte, 3 títulos, descripción con créditos y hashtags, y fuentes.
+Vídeo, audio de la voz aparte, portada y PDF (`pdf.py` + `pdf.js`) con título, descripción con créditos, comentario fijado, hashtags, etiquetas y fuentes. Si son varios, todo en un ZIP.
