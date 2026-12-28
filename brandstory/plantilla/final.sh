@@ -1,0 +1,3 @@
+# uso: bash ep01/final.sh ep1 salida.mp4
+D=$(python3 -c "import json;print(json.loads(open('ep01/data.js').read()[10:])['DUR'])")
+ffmpeg -y -v error -framerate 24 -i fr_$1/%04d.jpg -i ep01/voz.wav -i ep01/musica.wav -filter_complex "[0:v]scale=out_color_matrix=bt709:out_range=tv,format=yuv420p[v];[1:a]aresample=44100,loudnorm=I=-15:TP=-2,aresample=44100,aformat=channel_layouts=stereo,apad,asplit=2[vo][sc];[2:a]aresample=44100,volume=-9dB[m];[m][sc]sidechaincompress=threshold=0.03:ratio=5:attack=15:release=350[md];[vo][md]amix=inputs=2:normalize=0:duration=shortest,loudnorm=I=-14:TP=-1.5,aresample=44100[a]" -map "[v]" -map "[a]" -c:v libx264 -crf 18 -preset medium -colorspace bt709 -color_primaries bt709 -color_trc bt709 -c:a aac -b:a 192k -movflags +faststart -t $D $2

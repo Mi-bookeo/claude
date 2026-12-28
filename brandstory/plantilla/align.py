@@ -8,7 +8,9 @@ L=["¿Cómo se arruina la empresa que inventó la cámara digital?",
 "El problema era otro. El carrete lo comprabas una y otra vez. La cámara digital, una sola.",
 "El 19 de enero de 2012, Kodak se declara en bancarrota.",
 "Y ahora, mira tu móvil. El filtro de color de casi todas las cámaras digitales también nació en Kodak.",
-"Kodak vio venir el futuro. Pero vivía demasiado bien del pasado."]
+"Kodak vio venir el futuro. Pero vivía demasiado bien del pasado.",
+"¿Alguna vez usaste un carrete de Kodak? Cuéntanoslo en los comentarios.",
+"Y síguenos, para descubrir más historias de marcas."]
 N={'nueve':'9','diez':'10','tres':'3','70':'setenta'}
 def n(w):
     w=re.sub(r'\W','',unicodedata.normalize('NFD',w.lower()));return N.get(w,w)
@@ -28,5 +30,5 @@ for k,x in enumerate(W):
     c.append(x);l=len(' '.join(y[0] for y in c));nx=W[k+1] if k+1<len(W) else None
     if nx is None or nx[1]!=x[1] or re.search(r'[.?,]$',x[0]) and l>8 or re.search(r'[.?]$',x[0]) or l+len(nx[0])>25:C.append(c);c=[]
 TS=[0]+[round(next(x[2] for x in W if x[1]==i)-.18,2) for i in range(1,len(L))]
-open('ep01/data.js','w').write('window.EP='+json.dumps(dict(W=W,C=C,TS=TS,DUR=round(dur+2.2,2)),ensure_ascii=False))
+open('ep01/data.js','w').write('window.EP='+json.dumps(dict(W=W,C=C,TS=TS,DUR=round(dur+1.6,2)),ensure_ascii=False))
 print(dur,TS);print(' / '.join(' '.join(y[0] for y in c) for c in C))

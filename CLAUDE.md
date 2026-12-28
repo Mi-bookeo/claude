@@ -21,12 +21,13 @@ Si el usuario escribe **Bienvenida** y adjunta imágenes con el nombre y el sect
 4. Envía los JPG, el pie de foto y los MP4 por el chat. **No subas imágenes ni vídeos al repo.**
 5. Cuando lo apruebe, sube solo `bienvenidas/estado.json`.
 
-## BRANDSTORY (Shorts de historias de marcas)
+## BRANDSTORYS (Shorts de historias de marcas)
 
 Si el usuario pide **el siguiente vídeo**, un Short o una historia de marca:
 
 1. Lee `brandstory/README.md` (estilo oficial «informe negro», voz, guion y producción).
 2. Elige la historia en `brandstory/historias.json`: una de cada categoría por turno, sin repetir.
 3. El gancho (3 primeros segundos) es siempre una pregunta o un dato impactante.
-4. Entrega por el chat el vídeo y el audio en español. El inglés, solo si lo pide.
-5. Actualiza `estado` en `historias.json` y súbelo. **No subas imágenes ni vídeos.**
+4. Termina siempre con una pregunta para comentar y el logo `brandstory/marca/logo.png` pidiendo suscribirse y seguir.
+5. Entrega por el chat el vídeo y el audio en español. El inglés, solo si lo pide.
+6. Actualiza `estado` en `historias.json` y súbelo. **No subas imágenes ni vídeos.**
