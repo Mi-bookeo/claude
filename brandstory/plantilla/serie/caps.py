@@ -13,7 +13,7 @@ for ep in sys.argv[1:]:
             for i in range(j):
                 z=len(' '.join(y[0] for y in s[i:j]));
                 if z>31 and j-i>1:continue
-                c=b[i][0]+4+((z-21)/8)**2+(6 if j-i==1 and n>1 else 0)+(0 if j==n or s[j-1][0][-1]==',' else 1.5)+(2 if j<n and len(s[j-1][0])<=3 else 0)
+                c=b[i][0]+4+((z-21)/8)**2+(6 if j-i==1 and n>1 else 0)+(0 if j==n or s[j-1][0][-1]==',' else 1.5)+(9 if j<n and s[j-1][0]=='Gillis' else 0)+(2 if j<n and len(s[j-1][0])<=3 else 0)
                 if c<b[j][0]:b[j]=(c,i)
         o=[];j=n
         while j:o.append(s[b[j][1]:j]);j=b[j][1]
