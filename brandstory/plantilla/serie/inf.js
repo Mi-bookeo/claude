@@ -35,6 +35,12 @@ const T2=(a,b,g,t1=0,t2=.2,z1=130,z2=130,c2=GO)=>ln(a,80,330,z1,g,t1)+ln(b,80,48
 const block=(x=140,y=640,w=800,h=640)=>R(x,y,w,h,OC,0,'opacity=.94');
 const logoS=(i,g,d)=>{const k=g/d,w=900,h=w/IM.logo[1],p=sm(pr(g,.15,.95)),f=w0(i,'síguenos'),b=pop(g,f),pu=1+.035*Math.max(0,Math.sin((g-f)*5.2))*(g>f+.4?1:0);
  return `<clipPath id=lgc><rect x=${540-w/2} y=600 width=${w*p} height=${h+20} /></clipPath><radialGradient id=glw><stop offset=0 stop-color=#ffcb06 stop-opacity=.17 /><stop offset=1 stop-color=#ffcb06 stop-opacity=0 /></radialGradient><ellipse cx=540 cy=730 rx=640 ry=420 fill=url(#glw) opacity=${p} />`+zoom(k,.97,1.03,540,730,`<g clip-path="url(#lgc)"><image href="${IM.logo[0]}" x="${540-w/2}" y=610 width=${w} height="${h}" /></g>`)+(b?G(540,1080,0,b*pu,`<rect x=-330 y=-62 width=660 height=124 rx=62 fill=#ffcb06 />`+T('Suscríbete y síguenos',0,20,60,'#141210','NW','text-anchor=middle')):'')+mo('MÁS HISTORIAS DE MARCAS',540,1225,g,w0(i,'historias')-.3,INK,38,'middle')};
+// foto enmarcada con encuadre: fx,fy = centro (0-1), z = ampliación sobre el ajuste mínimo
+const fr=(k,cx,cy,w,h,rot=0,fx=.5,fy=.5,z=1,css='contrast(1.06)')=>{const a=IM[k][1],W=Math.max(w,h*a)*z,H=W/a,x=clamp((W*fx-w/2)/(W-w||1))*(w-W)-w/2,y=clamp((H*fy-h/2)/(H-h||1))*(h-H)-h/2,i='f'+(id++);return G(cx,cy,rot,1,`<g filter="url(#ds)">${R(-w/2-18,-h/2-18,w+36,h+36,'#e9e1d0')}</g><clipPath id=${i}><rect x=${-w/2} y=${-h/2} width=${w} height=${h} /></clipPath><g clip-path="url(#${i})"><image href="${IM[k][0]}" x="${x}" y="${y}" width="${W}" height="${H}" style="filter:${css}" /></g>`)};
+const blk=(c,x=140,y=650,w=800,h=620)=>R(x,y,w,h,c);
+const op=(o,c)=>o<=0?'':`<g opacity=${Math.min(1,o)}>${c}</g>`;
+const say=(s,g,a=.7,y=1350)=>mo(s,540,y,g,a,GY,26,'middle');
+const T3=(a,b,c,g,t1,t2,t3,z=118)=>ln(a,80,270,z,g,t1)+ln(b,80,395,z,g,t2)+ln(c,80,530,z*1.1,g,t3,'NWi',GO);
 const NS=EP.TS.length;
 window.seek=t=>{id=0;let i=0;while(i<NS-1&&t>=TS[i+1]-1e-6)i++;const g=t-TS[i],d=TS[i+1]-TS[i];let o=i==NS-1?logoS(i,g,d):S(i,g,d);
  if(i>0){const p=pr(g,0,.3);if(p<1){id=500;const dd=TS[i]-TS[i-1];o+=`<g transform="translate(${-1130*e3(p)} 0)"><rect x=0 y=-70 width=1080 height=1920 fill=url(#bgk) filter="url(#ds)" />${S(i-1,dd,dd)}</g>`}}
