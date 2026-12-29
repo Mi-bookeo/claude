@@ -30,7 +30,7 @@ Su papel viene de un sustituto del algodón de la Primera Guerra Mundial. Despu�
 
 La historia del Kleenex en un minuto. Kleenex® es una marca registrada.
 
-Fotos: Smithsonian Open Access (CC0) · Cajas de Kleenex: markjhandel, CC BY 2.0 (imágenes modificadas). La caja antigua y el anuncio son recreaciones.""",
+Fotos: Smithsonian Open Access (CC0) · Cajas de Kleenex: markjhandel, CC BY 2.0 (imágenes modificadas). Anuncio antiguo de Kleenex: © International Cellucotton Products, con fin informativo. Las cajas y el anuncio del periódico son dibujos.""",
 '🤧 ¿Y tú cómo lo llamas: pañuelo, clínex o de otra forma? Dinos también de dónde eres 👇','#Kleenex #Palabras '+B,
 'kleenex, clínex, clinex, historia del kleenex, origen del kleenex, pañuelos de papel, kimberly clark, primera guerra mundial, máscara de gas, marcas que son palabras, historia de marcas, curiosidades de marcas, brandstorys'),
 ('ikea','04','IKEA','Trucos de marketing geniales','04_ikea.mp4','Por qué te gusta montar muebles de IKEA',['El efecto IKEA: pagas más por trabajar tú','La mesa que no cabía en el coche y cambió IKEA'],
