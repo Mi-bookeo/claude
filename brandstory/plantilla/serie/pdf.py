@@ -51,9 +51,9 @@ Empezó en 1998 enviando DVD por correo. En 2007 lanzó el streaming con solo 1.
 
 La historia de Netflix en un minuto.
 
-Fotos: Smithsonian Open Access (CC0) · Joe, Brian Cantoni, MoneyBlogNewz, Phillip Pessar y Nicholas Eckhart, CC BY 2.0 (imágenes modificadas)""",
+Fotos: Smithsonian Open Access (CC0) · Joe, Brian Cantoni y MoneyBlogNewz, CC BY 2.0 (imágenes modificadas)""",
 '📼 ¿Llegaste a alquilar películas en un videoclub? Cuéntanos cuál fue la última que recuerdas 👇','#Netflix #Streaming '+B,
-'netflix, historia de netflix, dvd por correo, sobre rojo netflix, blockbuster, videoclub, streaming, historia del streaming, bitelchús, decisiones empresariales, estrategia empresarial, historia de marcas, brandstorys')]
+'netflix, historia de netflix, dvd por correo, sobre rojo netflix, videoclub, streaming, historia del streaming, bitelchús, decisiones empresariales, estrategia empresarial, historia de marcas, brandstorys')]
 F={'kodak':['spectrum.ieee.org/first-digital-camera-history','snopes.com · Eastman Kodak invented first digital camera','nbcnews.com/id/wbna11258928','thedailyrecord.com · 19-01-2012'],
 'wd40':['wd40.com/history','en.wikipedia.org/wiki/WD-40','encyclopedia.com · WD-40 Company','slashgear.com · wavy.com'],
 'kleenex':['kleenex.com · historia de la marca','rae.es/dpd/clínex','rae.es/dhle/clínex','gracesguide.co.uk · PBS Wisconsin'],
