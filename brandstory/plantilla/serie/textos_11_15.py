@@ -54,4 +54,4 @@ F={'nokia':['news.microsoft.com · 03-09-2013','guinnessworldrecords.com · Noki
 'redbull':['redbull.com · historia y empresa','scmp.com · origen tailandés','motorsport.com · Jaguar, 2004','guinnessworldrecords.com · Baumgartner'],
 'tippex':['dle.rae.es/típex','lemelson.mit.edu · Bette Graham','thehustle.co · Liquid Paper','en.wikipedia.org · Tipp-Ex'],
 'zara':['iese.edu · fast fashion','euronews.com · 29-01-2026','es.ara.cat · 50 años de Zara','greekcitytimes.com · Zorba'],
-'apple':['macworld.com · cambio de nombre','apple.com · resultados 2024','macrumors.com · 10-05-2022','slashgear.com · App Store']}
+'apple':['macworld.com · cambio de nombre','apple.com · resultados 2024','macrumors.com · 10-05-2022','apple.com · App Store, 2018']}
