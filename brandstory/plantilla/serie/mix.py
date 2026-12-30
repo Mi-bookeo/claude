@@ -6,9 +6,10 @@ exec(open('../../bs/audio.py').read().split("s=sys.argv[1]")[0].replace("D=16","
 M=B();X=B();w0=lambda i,q:next(x[2] for x in EP['W'] if x[1]==i and q in x[0].lower())
 Am=(45,[57,60,64]);F=(41,[57,60,65]);G_=(43,[55,59,62]);E_=(40,[56,59,64]);Dm=(38,[57,62,65]);C_=(48,[55,60,64])
 CFG=dict(wd40=([Am,F,E_,C_,F,G_,Dm,Am,F,Am],.42),kleenex=([Am,Dm,E_,F,C_,G_,F,Dm,Am,F,Am],.46),ikea=([C_,Am,F,G_,C_,Dm,F,Am,F,Am],.40),netflix=([Am,F,C_,Dm,E_,Dm,F,G_,C_,Am,F,Am],.43),
-blockbuster=([Am,C_,F,Dm,E_,F,Dm,E_,Am,F,C_,Am],.43),nutella=([C_,Am,F,G_,C_,E_,F,C_,Am,F,C_],.44),tupper=([Am,Dm,F,E_,C_,G_,C_,Dm,F,Am,C_,Am],.43),lidl=([C_,Am,E_,F,G_,C_,F,G_,Am,F,C_,Am],.40),lego=([Am,F,Dm,E_,Dm,C_,F,C_,Am,F,Am],.41))
+blockbuster=([Am,C_,F,Dm,E_,F,Dm,E_,Am,F,C_,Am],.43),nutella=([C_,Am,F,G_,C_,E_,F,C_,Am,F,C_],.44),tupper=([Am,Dm,F,E_,C_,G_,C_,Dm,F,Am,C_,Am],.43),lidl=([C_,Am,E_,F,G_,C_,F,G_,Am,F,C_,Am],.40),lego=([Am,F,Dm,E_,Dm,C_,F,C_,Am,F,Am],.41),
+nokia=([Am,C_,F,Dm,E_,Dm,F,E_,C_,F,Am],.42),tippex=([C_,Am,Dm,F,G_,C_,F,G_,Am,F,C_],.44),zara=([Am,F,C_,E_,Dm,G_,F,C_,Am,F,C_,Am],.40),redbull=([Am,Dm,F,C_,E_,F,G_,Dm,C_,Am,F,Am],.39),apple=([Am,F,Dm,E_,C_,Am,F,G_,Dm,E_,C_,Am],.42))
 CH,bt=CFG[ep];L=len(TS)-2;assert len(CH)==L+1,(len(CH),L)
-stop={'wd40':(2,'veces.'),'kleenex':(2,'qué'),'ikea':(1,'no'),'netflix':(5,'pierde'),'blockbuster':(7,'bancarrota'),'nutella':(5,'super'),'tupper':(7,'despiden'),'lidl':(2,'pero'),'lego':(4,'pierde')}[ep]
+stop={'wd40':(2,'veces.'),'kleenex':(2,'qué'),'ikea':(1,'no'),'netflix':(5,'pierde'),'blockbuster':(7,'bancarrota'),'nutella':(5,'super'),'tupper':(7,'despiden'),'lidl':(2,'pero'),'lego':(4,'pierde'),'nokia':(5,'llamas'),'tippex':(1,'equivocas'),'zara':(3,'velocidad'),'redbull':(7,'salta'),'apple':(5,'adiós')}[ep]
 for i,(b,c) in enumerate(CH):
     t0=TS[i];d=TS[i+1]-t0;nb=max(1,int(round(d/bt)));sp=d/nb
     M.add(t0,strs([b]+c,min(d+.4,N/SR-t0),.8,800),.17);M.add(t0,piano(b,3.5,.8),.5)
@@ -63,6 +64,23 @@ if ep=='lego':
     clk=lambda j:tick(1000+j*90)
     fx((0,'hundirse',-.3,fall(500,140,.8),.2),(1,'videojuegos',-.3,pop(700),.45),(2,'parques',0,thud(),.7),(2,'ropa',0,thud(),.7),(2,'videojuegos',0,thud(),.7),(4,'pierde',.3,fall(700,140,.9),.2),(4,'260',-.1,thud(),1),(4,'260',-.1,hit(),.7),(5,'volver',-.1,bell(76),.25),(6,'parques',-.2,thud(),.9),(6,'construir',-.3,bell(79),.25),(7,'adelanta',0,riser(.5),.09),(7,'mayor',-.1,bell(84),.35),(8,'menos',.5,cl(),.9))
     seq(TS[3]+.2,TS[3]+1.2,12,clk,.35);p=w0(3,'12.000');seq(p-.8,p+.3,16,clk,.35);p=w0(4,'pierde');seq(p+.5,p+1.1,6,lambda j:cl(),.7);seq(TS[7]+.4,TS[7]+1.1,4,lambda j:cl(),.6);p=w0(8,'menos');seq(p-.4,p+.4,5,lambda j:paper(.15),.5)
+if ep=='nokia':
+    seq(.1,.9,10,lambda j:marim(72+j),.18);fx((0,'cómo',0,fall(500,150,.7),.18),(1,'papel',-.25,paper(.4),.7),(1,'botas',-.25,thud(),.6),(1,'teléfonos',-.2,marim(79),.4),(2,'250',0,thud(),.9),(2,'vendido',-.2,bell(79),.25),(3,'iphone',-.2,bell(84),.25),(3,'nokia',0,thud(),.8),(4,'reglas',-.2,hit(),.45),(4,'aplicaciones',0,pop(700),.45),(5,'plataforma',0,riser(.7),.1),(5,'salta',0,hit(),.5),(6,'microsoft',-.3,pop(),.4),(6,'tarde',0,thud(),1),(7,'5.440',0,thud(),1),(7,'5.440',0,hit(),.6),(8,'redes',-.2,marim(76),.4),(8,'redes',.3,marim(83),.3))
+if ep=='tippex':
+    seq(TS[1]+.2,w0(1,'equivocas')-.1,int((w0(1,'equivocas')-TS[1])/.13),lambda j:key(),.55);fx((0,'diccionario',-.3,hit(),.35),(1,'equivocas',0,thud(),1),(1,'repetir',0,paper(.5),.8),(2,'tapar',0,pencil(.9),.6),(3,'liquid',-.3,bell(76),.25),(3,'47',0,thud(),.9),(3,'47',.05,bell(81),.3),(4,'tipp',-.3,hit(),.45),(5,'papelito',-.2,paper(.4),.7),(5,'ponías',.2,tick(700),.7),(5,'repetías',.3,key(),1),(5,'letra',.15,paper(.3),.6),(5,'letra',.88,key(),1),(6,'pincel',-.1,pencil(.7),.7),(6,'soplar',-.2,paper(.6),.5),(7,'típex',-.1,pencil(.4),.7),(7,'marca',-.2,pencil(.4),.6),(8,'nombre',-.3,hit(),.4))
+    p=w0(8,'tecla');seq(p,p+.5,8,lambda j:key(),.7)
+if ep=='zara':
+    p=w0(2,'reordenan');fx((0,'zorba',-.35,hit(),.4),(1,'1975',0,bell(76),.2),(2,'bar',-.1,thud(),.7),(3,'velocidad',-.6,riser(.6),.1),(3,'velocidad',-.1,bell(81),.3),(4,'zara',-.1,bell(76),.2),(5,'tiendas',-.2,pop(),.4),(5,'diseñadores',-.2,pop(700),.4),(5,'piden',-.2,pencil(.5),.6),(5,'nueva',-.3,pencil(.5),.6),(5,'dos',0,marim(76),.4),(5,'dos',.3,marim(81),.4),(8,'cerró',0,fall(500,150,.8),.18),(8,'51',-.1,thud(),1),(9,'escucha',-.3,bell(79),.25))
+    seq(p,p+.9,5,lambda j:cl(),.6);p=w0(4,'meses');seq(p,p+.8,9,lambda j:tick(1300-j*50),.35)
+    for q in('españa','portugal','marruecos','turquía'):A(w0(6,q)-.1,pop(600),.4)
+    a=w0(7,'gusta')+.2;b=w0(7,'mañana')+.3;seq(a,b,4,lambda j:paper(.2),.7)
+if ep=='redbull':
+    fx((0,'tailandia',-.05,thud(),1),(1,'krating',-.3,bell(76),.25),(2,'viaje',-.6,riser(1),.08),(2,'dientes',-.2,pop(),.4),(2,'jet',-.1,bell(79),.25),(3,'gas',0,spray(.4),.5),(3,'lata,',0,tick(700),.7),(3,'nombre',0,bell(79),.25),(4,'lata',-.2,hit(),.4),(5,'coches',-.2,thud(),.6),(6,'espectáculos',-.2,riser(.6),.09),(6,'cacharros',-.2,paper(.4),.7),(7,'2004',0,riser(.6),.09),(7,'salta',0,fall(900,120,1.8),.2),(8,'14',.4,thud(),.9),(9,'adrenalina',-.4,hit(),.5))
+    p=w0(8,'14');seq(p-.9,p+.6,30,lambda j:tick(1200+j*25),.25)
+if ep=='apple':
+    p=w0(6,'2008');n=w0(6,'500')
+    fx((0,'palabra',-.3,hit(),.4),(1,'ipod',-.4,bell(76),.25),(2,'móviles',-.1,pop(),.4),(2,'música',-.1,marim(76),.35),(2,'música',.15,marim(79),.35),(2,'música',.4,marim(83),.3),(3,'fabrica',-.2,riser(.5),.09),(3,'hundir',0,thud(),.8),(4,'iphone',-.2,bell(84),.3),(5,'adiós',.1,pencil(.6),1),(5,'desde',0,hit(),.5),(7,'operadoras',-.1,thud(),.6),(7,'programadores',-.1,thud(),.7),(7,'fábricas',-.1,thud(),.8),(8,'2022',0,lp(thud(),900),.6),(8,'mitad',-.1,bell(79),.3),(9,'apple',-.6,fall(420,110,1.1),.22),(9,'apple',0,hit(),.4))
+    seq(p,max(p+.6,n+.3),30,lambda j:tick(1100+j*30),.25)
 A(w0(L-1,'comentarios')-.6,pop(),.5);A(TS[L]+.15,riser(.5),.08);A(w0(L,'síguenos')+.3,tick(900),.6);A(TS[L]+.1,hit(),.6)
 end=EP['W'][-1][3]+.1;M.add(end,piano(57,2,.7),.4);M.add(end+.02,piano(64,2,.7),.3)
 y=M.x[:N]*.6+X.x[:N]*.6

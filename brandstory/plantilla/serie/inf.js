@@ -50,3 +50,6 @@ window.cover=()=>{document.getElementById('s').innerHTML=`<svg xmlns="http://www
 const fit=(s,f,w,mx)=>Math.min(mx,w/tw(s,f,1));
 const cov=(a,b,c,col,art,cy=0)=>{const z1=fit(a,'NW',920,170),z2=fit(b,'AN',930,330),y1=95+z1*.8,y2=y1+z2*1.17+38,y3=y2+100;return R(70,y3+48,940,1700-y3-48,col)+art+T(a,80,y1,z1,INK,'NW')+T(b,76,y2,z2,'#ffcb06','AN')+T(c,80,y3,fit(c,'NWi',920,86),INK,'NWi')+`<image href="${IM.logo[0]}" x=315 y=1735 width=450 height=${450/IM.logo[1]} />`};
 const START=L=>{window.ready=Promise.all([...['NW','NWi','MO','AN'].map(f=>document.fonts.load(`50px ${f}`,'aÑ')),load('logo','../ep01/logo.png'),...Object.entries(L).map(([k,u])=>load(k,u))])};
+// titular de dos líneas con tamaño automático
+const TT=(a,b,g,t1=.05,t2=.4)=>T2(a,b,g,t1,t2,fit(a,'NW',920,150),fit(b,'NWi',920,b.length<9?165:150));
+const chip=(s,x,y,p,col=INK,z=64)=>p?G(x,y,0,p,`<rect x=${-s.length*z*.31-34} y=${-z*.95} width=${s.length*z*.62+68} height=${z*1.9} fill=#141210 fill-opacity=.9 stroke=${col} stroke-width=5 />`+T(s,0,z*.34,z,col,'MO','text-anchor=middle')):'';

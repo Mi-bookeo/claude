@@ -5,7 +5,7 @@ Canal de Shorts/TikTok con historias reales de marcas. Primero en español; la v
 ## Qué historia toca
 `historias.json` tiene las 25 historias (5 categorías × 5) y su `estado`. **Una de cada categoría por turno (1→2→3→4→5→1…) y nunca repetir.** Al terminar un vídeo, cambiar su `estado` y subir el archivo.
 
-Primera ronda hecha: Kodak (1.1), WD-40 (2.1), Kleenex (3.1), IKEA (4.1), Netflix (5.1). Segunda ronda hecha: Blockbuster (1.2), Nutella (2.2), Tupperware (3.2), Lidl (4.2), LEGO (5.2). Siguiente: Nokia (1.3), LEGO (2.3), Tipp-Ex (3.3), Zara (4.3), Apple (5.3).
+Primera ronda hecha: Kodak (1.1), WD-40 (2.1), Kleenex (3.1), IKEA (4.1), Netflix (5.1). Segunda ronda hecha: Blockbuster (1.2), Nutella (2.2), Tupperware (3.2), Lidl (4.2), LEGO (5.2). Tercera ronda en producción: Nokia (1.3), Red Bull (2.4), Tipp-Ex (3.3), Zara (4.3), Apple (5.3). LEGO (2.3) se aplazó para no repetir marca tan seguido. Siguiente: BlackBerry (1.4), LEGO (2.3), Cola Cao (3.4), Ryanair (4.4), Nintendo Wii (5.4).
 
 ## Estilo oficial: «informe negro»
 - 1080×1920, 24 fps, 55-67 s. Fondo casi negro (degradado #26221e→#080807), grano suave.
