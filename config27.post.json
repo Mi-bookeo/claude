@@ -1,0 +1,14 @@
+{
+  "title": "Post «¡Feliz Año Nuevo!» (María y Pedro)",
+  "output": "tmp/post27.mp4",
+  "page": "index27.html",
+  "scenesDir": "tmp/post27",
+  "stillsDir": "posts27",
+  "timeline": "tmp/post27.txt",
+  "width": 1080,
+  "height": 1350,
+  "fps": 30,
+  "encoder": { "codec": "libx264", "crf": 18, "preset": "medium", "pix_fmt": "yuv420p" },
+  "_ayuda": "Imagen fija para post de Instagram 4:5 (S[30] en src/post_anonuevo27.js). CONFIG=config27.post.json node render27.js stills 30 -> posts27/.",
+  "scenes": [ { "id": 30, "name": "Post ¡FELIZ AÑO NUEVO! con María y Pedro", "duration": 1, "still": 0.5, "cues": {} } ]
+}
