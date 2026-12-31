@@ -37,7 +37,7 @@ La primera tienda abrió en A Coruña en 1975. Según se cuenta, cerca había un
 
 La historia de Zara en un minuto. Vídeo independiente, sin relación con Inditex.
 
-Fotos: Daniel Lobo, jsogo, Diego David Garcia y Forgemind ArchiMedia, CC BY 2.0 (imágenes modificadas) · Primera tienda e interior: © de sus autores, con fin informativo. El cartel, el calendario y los esquemas son dibujos.""",
+Fotos: Daniel Lobo, jsogo, Diego David Garcia y Forgemind ArchiMedia, CC BY 2.0 (imágenes modificadas) · Primera tienda (1994): Archivo El Ideal Gallego · Interior: © de sus autores. Con fin informativo. El cartel, el calendario y los esquemas son dibujos.""",
 '👗 ¿Alguna vez volviste a por algo y ya no estaba? Cuéntanos qué era 👇','#Zara #Moda '+B,
 'zara, historia de zara, zorba, amancio ortega, rosalía mera, inditex, a coruña, primera tienda de zara, moda rápida, fast fashion, modelo de negocio, historia de marcas, curiosidades de marcas, brandstorys'),
 ('apple','15','Apple','Decisiones que cambiaron una marca','15_apple.mp4','El día del iPhone, Apple perdió una palabra',['Apple fabricó lo que hundió a su propio iPod','Apple antes se llamaba de otra manera'],
