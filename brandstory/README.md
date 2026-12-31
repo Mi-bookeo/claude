@@ -46,3 +46,5 @@ Wikimedia Commons (dominio público o CC; pedir miniaturas de 960 px y esperar e
 
 ## Entrega por el chat
 Vídeo, audio de la voz aparte, portada y PDF (`pdf.py` + `pdf.js`) con título, descripción con créditos, comentario fijado, hashtags, etiquetas y fuentes. Si son varios, todo en un ZIP.
+
+**Archivos para retomar en otra sesión:** `voz/voz_referencia.wav` (voz del canal), `voz/cierre_logo.wav` (frase final ya grabada; se reutiliza en todos), `plantilla/serie/prep2.sh` (alinea voz, subtítulos, música y hoja de revisión) y `ren.sh` (render y comprobación). Las rutas de los .sh apuntan a la carpeta temporal de la sesión: hay que ajustarlas.
