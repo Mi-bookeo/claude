@@ -1,0 +1,12 @@
+¿Tu oferta se borra con la lluvia? — timeline (1080x1920, 30 fps)
+escena/plano	inicio_s	fin_s	duracion_s	fotogramas	nombre
+00	0.000	2.500	2.500	75	HOOK: tienda soleada y caja roja «¿TU OFERTA SE BORRA… / CON LA LLUVIA?»
+01	2.500	8.800	6.300	189	EL CARTEL A MANO: Rosa escribe «OFERTA DEL DÍA 2x1» con un rotulador, lo pega en la puerta, da un paso atrás y levanta el pulgar
+02	8.800	13.333	4.533	136	EMPIEZA A LLOVER: primer plano del cartel, la tinta se corre; Rosa se asoma con las manos en la cabeza: «¡Mi cartel!»
+03	13.333	18.867	5.533	166	NADIE LO LEE: siluetas con paraguas pasan mirando al suelo; tickets con «€» y alas se escapan; «NADIE PUEDE LEERLO»
+04	18.867	28.667	9.800	294	LA SOLUCIÓN: Rosa le habla al móvil (micro rojo); tarjeta «2x1 · Oferta del día» con check; llega a los móviles de los clientes bajo el paraguas
+05	28.667	33.733	5.067	152	LLUEVA O NO LLUEVA: los clientes entran sacudiendo los paraguas y Rosa los recibe con los brazos abiertos
+06	33.733	36.933	3.200	96	LA OFERTA: «PRUÉBALO GRATIS HASTA EL 31 DE ENERO», destello y confeti de estrellas
+07	36.933	41.100	4.167	125	CTA: «¿TIENES UN COMERCIO?» y «Enlace al formulario en la descripción»; después solo «Comenta / ALTA» en grande
+08	41.100	45.167	4.067	122	CIERRE: logo, «Escaparate de Tudela», «Tus ofertas, donde ellos miran» y escaparatetudela.es
+TOTAL	0.000	45.167

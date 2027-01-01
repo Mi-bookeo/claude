@@ -1,0 +1,15 @@
+{
+  "1a": {"who": "narrador", "sub": "Rosa prepara su oferta del día: un 2x1, escrito a mano.", "tts": "Rosa prepara su oferta del día: un dos por uno, escrito a mano."},
+  "1b": {"who": "rosa", "sub": "¡Listo! Así lo verá todo el mundo.", "tts": "¡Listo! Así lo verá todo el mundo."},
+  "2a": {"who": "narrador", "sub": "Pero entonces… empieza a llover.", "tts": "Pero entonces... empieza a llover."},
+  "2b": {"who": "rosa", "sub": "¡Ay, no! ¡Mi cartel!", "tts": "¡Ay, no! ¡Mi cartel!"},
+  "3":  {"who": "narrador", "sub": "La tinta se corre, la gente pasa con prisa bajo el paraguas… y nadie puede leer la oferta.", "tts": "La tinta se corre, la gente pasa con prisa bajo el paraguas... y nadie puede leer la oferta."},
+  "4a": {"who": "rosa", "sub": "Oferta del día: 2x1 en toda la tienda.", "tts": "Oferta del día: dos por uno en toda la tienda."},
+  "4b": {"who": "narrador", "sub": "Con Escaparate de Tudela publicas tu oferta en un minuto, incluso con la voz. Y llega directa al móvil de tus clientes.", "tts": "Con Escaparate de Tudela publicas tu oferta en un minuto, incluso con la voz. Y llega directa al móvil de tus clientes."},
+  "5a": {"who": "narrador", "sub": "Llueva o no llueva, tus clientes se enteran.", "tts": "Llueva o no llueva, tus clientes se enteran."},
+  "5b": {"who": "rosa", "sub": "¡Pasad, pasad, que no os mojéis!", "tts": "¡Pasad, pasad, que no os mojéis!"},
+  "6":  {"who": "narrador", "sub": "Pruébalo gratis hasta el 31 de enero.", "tts": "Pruébalo gratis hasta el treinta y uno de enero."},
+  "7a": {"who": "narrador", "sub": "¿Tienes un comercio? Tienes el enlace al formulario en la descripción.", "tts": "¿Tienes un comercio? Tienes el enlace al formulario en la descripción."},
+  "7b": {"who": "narrador", "sub": "O, si lo prefieres, comenta ALTA para el formulario de alta.", "tts": "O, si lo prefieres, comenta alta para el formulario de alta."},
+  "8":  {"who": "narrador", "sub": "Escaparate de Tudela. Tus ofertas, donde ellos miran.", "tts": "Escaparate de Tudela. Tus ofertas, donde ellos miran."}
+}

@@ -1,0 +1,117 @@
+{
+  "title": "¿Tu oferta se borra con la lluvia?",
+  "output": "video27_sin_audio.mp4",
+  "page": "index27.html",
+  "scenesDir": "scenes27",
+  "stillsDir": "stills27",
+  "timeline": "timeline27.txt",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "encoder": {
+    "codec": "libx264",
+    "crf": 18,
+    "preset": "medium",
+    "pix_fmt": "yuv420p"
+  },
+  "_ayuda": "Vídeo 27 (src/v27.js, Rosa de frente en src/rosa_frente.js). 'duration' = duración de cada escena (único sitio donde se fija); 'cues' = momentos (tiempo local); 'talk' = tramos con boca de Rosa; 'still' = instante del fotograma de prueba. 'tiktok': true en la escena 7 quita el «Comenta ALTA».",
+  "textos": {
+    "tienda": "TIENDA",
+    "h1": "¿TU OFERTA SE BORRA…",
+    "h2": "CON LA LLUVIA?",
+    "mi": "¡MI CARTEL!",
+    "s3": "NADIE PUEDE LEERLO",
+    "marca": "Escaparate de Tudela",
+    "oferta": "2x1",
+    "ofertaDia": "Oferta del día",
+    "s4a": "PUBLÍCALA EN UN MINUTO…",
+    "s4b": "¡CON LA VOZ!",
+    "s5a": "LLUEVA O",
+    "s5b": "NO LLUEVA",
+    "s6a": "PRUÉBALO",
+    "s6b": "GRATIS",
+    "s6c": "HASTA EL 31 DE ENERO",
+    "s7a": "¿TIENES",
+    "s7b": "UN COMERCIO?",
+    "s7c": "Enlace al formulario",
+    "s7d": "en la descripción",
+    "comenta": "Comenta",
+    "alta": "ALTA",
+    "lema": "Tus ofertas, donde ellos miran",
+    "web": "escaparatetudela.es"
+  },
+  "scenes": [
+    {
+      "id": 0,
+      "name": "HOOK: tienda soleada y caja roja «¿TU OFERTA SE BORRA… / CON LA LLUVIA?»",
+      "duration": 2.5,
+      "still": 1.4,
+      "talk": [],
+      "cues": {}
+    },
+    {
+      "id": 1,
+      "name": "EL CARTEL A MANO: Rosa escribe «OFERTA DEL DÍA 2x1» con un rotulador, lo pega en la puerta, da un paso atrás y levanta el pulgar",
+      "duration": 5.5,
+      "still": 1.6,
+      "talk": [],
+      "cues": {}
+    },
+    {
+      "id": 2,
+      "name": "EMPIEZA A LLOVER: primer plano del cartel, la tinta se corre; Rosa se asoma con las manos en la cabeza: «¡Mi cartel!»",
+      "duration": 7.0,
+      "still": 5.2,
+      "talk": [],
+      "cues": {}
+    },
+    {
+      "id": 3,
+      "name": "NADIE LO LEE: siluetas con paraguas pasan mirando al suelo; tickets con «€» y alas se escapan; «NADIE PUEDE LEERLO»",
+      "duration": 5.0,
+      "still": 2.6,
+      "talk": [],
+      "cues": {}
+    },
+    {
+      "id": 4,
+      "name": "LA SOLUCIÓN: Rosa le habla al móvil (micro rojo); tarjeta «2x1 · Oferta del día» con check; llega a los móviles de los clientes bajo el paraguas",
+      "duration": 8.0,
+      "still": 6.0,
+      "talk": [],
+      "cues": {}
+    },
+    {
+      "id": 5,
+      "name": "LLUEVA O NO LLUEVA: los clientes entran sacudiendo los paraguas y Rosa los recibe con los brazos abiertos",
+      "duration": 5.0,
+      "still": 3.0,
+      "talk": [],
+      "cues": {}
+    },
+    {
+      "id": 6,
+      "name": "LA OFERTA: «PRUÉBALO GRATIS HASTA EL 31 DE ENERO», destello y confeti de estrellas",
+      "duration": 4.0,
+      "still": 1.5,
+      "talk": [],
+      "cues": {}
+    },
+    {
+      "id": 7,
+      "name": "CTA: «¿TIENES UN COMERCIO?» y «Enlace al formulario en la descripción»; después solo «Comenta / ALTA» en grande",
+      "duration": 7.0,
+      "still": 2.0,
+      "talk": [],
+      "cues": {}
+    },
+    {
+      "id": 8,
+      "name": "CIERRE: logo, «Escaparate de Tudela», «Tus ofertas, donde ellos miran» y escaparatetudela.es",
+      "duration": 3.0,
+      "still": 1.5,
+      "talk": [],
+      "cues": {}
+    }
+  ]
+}

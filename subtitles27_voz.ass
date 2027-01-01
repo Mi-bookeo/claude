@@ -1,0 +1,46 @@
+[Script Info]
+Title: ¿Tu oferta se borra con la lluvia?
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Sub,Baloo 2 ExtraBold,112,&H002EC1F2,&H00FFFFFF,&H001A1A1E,&H801A1A1E,0,0,0,0,100,100,0,0,1,4,3,2,30,30,175,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:02.52,0:00:04.16,Sub,,0,0,0,,{\k8}{\kf26}Rosa {\kf42}prepara {\kf16}su\N{\kf37}oferta {\kf21}del {\kf26}día:
+Dialogue: 0,0:00:04.20,0:00:06.35,Sub,,0,0,0,,{\k8}{\kf42}un {\kf68}2x1, {\kf42}escrito {\kf10}a {\kf32}mano.
+Dialogue: 0,0:00:06.39,0:00:06.79,Sub,,0,0,0,,{\k8}{\kf44}¡Listo!
+Dialogue: 0,0:00:06.83,0:00:08.64,Sub,,0,0,0,,{\k8}{\kf22}Así {\kf16}lo {\kf28}verá {\kf27}todo {\kf17}el {\kf38}mundo.
+Dialogue: 0,0:00:08.84,0:00:09.59,Sub,,0,0,0,,{\k8}{\kf26}Pero {\kf53}entonces…
+Dialogue: 0,0:00:09.63,0:00:10.91,Sub,,0,0,0,,{\k8}{\kf42}empieza {\kf11}a {\kf42}llover.
+Dialogue: 0,0:00:11.74,0:00:13.19,Sub,,0,0,0,,{\k8}{\kf27}¡Ay, {\kf21}no! {\kf21}¡Mi {\kf43}cartel!
+Dialogue: 0,0:00:13.35,0:00:14.32,Sub,,0,0,0,,{\k8}{\kf16}La {\kf32}tinta {\kf16}se {\kf37}corre,
+Dialogue: 0,0:00:14.36,0:00:15.58,Sub,,0,0,0,,{\k8}{\kf15}la {\kf32}gente {\kf26}pasa {\kf21}con {\kf32}prisa
+Dialogue: 0,0:00:15.62,0:00:16.53,Sub,,0,0,0,,{\k8}{\kf27}bajo {\kf15}el {\kf53}paraguas…
+Dialogue: 0,0:00:16.57,0:00:18.74,Sub,,0,0,0,,{\k8}{\kf37}y {\kf31}nadie {\kf32}puede\N{\kf26}leer {\kf16}la {\kf42}oferta.
+Dialogue: 0,0:00:18.96,0:00:19.80,Sub,,0,0,0,,{\k8}{\kf38}Oferta {\kf23}del {\kf27}día:
+Dialogue: 0,0:00:19.84,0:00:21.78,Sub,,0,0,0,,{\k8}{\kf67}2x1 {\kf16}en {\kf28}toda {\kf16}la {\kf45}tienda.
+Dialogue: 0,0:00:21.82,0:00:23.01,Sub,,0,0,0,,{\k8}{\kf19}Con {\kf54}Escaparate {\kf15}de {\kf35}Tudela
+Dialogue: 0,0:00:23.05,0:00:24.77,Sub,,0,0,0,,{\k8}{\kf44}publicas {\kf15}tu {\kf34}oferta\N{\kf15}en {\kf15}un {\kf53}minuto,
+Dialogue: 0,0:00:24.81,0:00:25.75,Sub,,0,0,0,,{\k8}{\kf39}incluso {\kf20}con {\kf15}la {\kf24}voz.
+Dialogue: 0,0:00:25.79,0:00:26.90,Sub,,0,0,0,,{\k8}{\kf10}Y {\kf55}llega {\kf50}directa
+Dialogue: 0,0:00:26.94,0:00:28.55,Sub,,0,0,0,,{\k8}{\kf15}al {\kf29}móvil {\kf15}de {\kf19}tus {\kf50}clientes.
+Dialogue: 0,0:00:28.69,0:00:29.71,Sub,,0,0,0,,{\k8}{\kf37}Llueva {\kf11}o {\kf16}no {\kf42}llueva,
+Dialogue: 0,0:00:29.75,0:00:31.31,Sub,,0,0,0,,{\k8}{\kf22}tus {\kf48}clientes {\kf16}se {\kf48}enteran.
+Dialogue: 0,0:00:31.35,0:00:32.18,Sub,,0,0,0,,{\k8}{\kf46}¡Pasad, {\kf41}pasad,
+Dialogue: 0,0:00:32.22,0:00:33.60,Sub,,0,0,0,,{\k8}{\kf23}que {\kf18}no {\kf17}os {\kf47}mojéis!
+Dialogue: 0,0:00:33.75,0:00:34.61,Sub,,0,0,0,,{\k8}{\kf51}Pruébalo {\kf39}gratis
+Dialogue: 0,0:00:34.65,0:00:36.82,Sub,,0,0,0,,{\k8}{\kf33}hasta {\kf17}el {\kf78}31 {\kf17}de {\kf39}enero.
+Dialogue: 0,0:00:36.95,0:00:38.14,Sub,,0,0,0,,{\k8}{\kf40}¿Tienes {\kf14}un {\kf69}comercio?
+Dialogue: 0,0:00:38.18,0:00:39.66,Sub,,0,0,0,,{\k8}{\kf35}Tienes {\kf14}el {\kf35}enlace\N{\kf14}al {\kf54}formulario
+Dialogue: 0,0:00:39.70,0:00:40.85,Sub,,0,0,0,,{\k8}{\kf15}en {\kf15}la {\kf63}descripción.
+Dialogue: 0,0:00:40.89,0:00:41.90,Sub,,0,0,0,,{\k8}{\kf16}O, {\kf16}si {\kf15}lo {\kf58}prefieres,
+Dialogue: 0,0:00:41.94,0:00:42.57,Sub,,0,0,0,,{\k8}{\kf41}comenta {\kf26}ALTA
+Dialogue: 0,0:00:42.61,0:00:44.40,Sub,,0,0,0,,{\k8}{\kf26}para {\kf16}el {\kf57}formulario {\kf16}de {\kf31}alta.
+Dialogue: 0,0:00:44.55,0:00:45.83,Sub,,0,0,0,,{\k8}{\kf58}Escaparate {\kf16}de {\kf58}Tudela.
+Dialogue: 0,0:00:45.87,0:00:47.88,Sub,,0,0,0,,{\k8}{\kf21}Tus {\kf47}ofertas,\N{\kf32}donde {\kf32}ellos {\kf36}miran.

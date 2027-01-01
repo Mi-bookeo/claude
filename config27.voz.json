@@ -1,0 +1,449 @@
+{
+  "title": "¿Tu oferta se borra con la lluvia?",
+  "output": "tmp/video27_voz_mudo.mp4",
+  "page": "index27.html",
+  "scenesDir": "tmp/scenes27_voz",
+  "stillsDir": "tmp/stills27_voz",
+  "timeline": "timeline27_voz.txt",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "encoder": {
+    "codec": "libx264",
+    "crf": 18,
+    "preset": "medium",
+    "pix_fmt": "yuv420p"
+  },
+  "_ayuda": "Vídeo 27 (src/v27.js, Rosa de frente en src/rosa_frente.js). 'duration' = duración de cada escena (único sitio donde se fija); 'cues' = momentos (tiempo local); 'talk' = tramos con boca de Rosa; 'still' = instante del fotograma de prueba. 'tiktok': true en la escena 7 quita el «Comenta ALTA».",
+  "textos": {
+    "tienda": "TIENDA",
+    "h1": "¿TU OFERTA SE BORRA…",
+    "h2": "CON LA LLUVIA?",
+    "mi": "¡MI CARTEL!",
+    "s3": "NADIE PUEDE LEERLO",
+    "marca": "Escaparate de Tudela",
+    "oferta": "2x1",
+    "ofertaDia": "Oferta del día",
+    "s4a": "PUBLÍCALA EN UN MINUTO…",
+    "s4b": "¡CON LA VOZ!",
+    "s5a": "LLUEVA O",
+    "s5b": "NO LLUEVA",
+    "s6a": "PRUÉBALO",
+    "s6b": "GRATIS",
+    "s6c": "HASTA EL 31 DE ENERO",
+    "s7a": "¿TIENES",
+    "s7b": "UN COMERCIO?",
+    "s7c": "Enlace al formulario",
+    "s7d": "en la descripción",
+    "comenta": "Comenta",
+    "alta": "ALTA",
+    "lema": "Tus ofertas, donde ellos miran",
+    "web": "escaparatetudela.es"
+  },
+  "scenes": [
+    {
+      "id": 0,
+      "name": "HOOK: tienda soleada y caja roja «¿TU OFERTA SE BORRA… / CON LA LLUVIA?»",
+      "duration": 2.5,
+      "still": 1.4,
+      "talk": [],
+      "cues": {},
+      "voices": []
+    },
+    {
+      "id": 1,
+      "name": "EL CARTEL A MANO: Rosa escribe «OFERTA DEL DÍA 2x1» con un rotulador, lo pega en la puerta, da un paso atrás y levanta el pulgar",
+      "duration": 6.3,
+      "still": 4.6,
+      "talk": [
+        [
+          3.97,
+          5.89
+        ]
+      ],
+      "cues": {
+        "close": 0.9,
+        "write": [
+          1.0,
+          2.6
+        ],
+        "cut": 2.75,
+        "stick": 3.15,
+        "back": [
+          3.45,
+          3.95
+        ],
+        "thumb": 4.0
+      },
+      "voices": [
+        {
+          "file": "audio/voces/v27_1a.mp3",
+          "key": "1a",
+          "who": "narrador",
+          "start": 0.08,
+          "duration": 3.72,
+          "text": "Rosa prepara su oferta del día: un 2x1, escrito a mano.",
+          "segments": [
+            [
+              0.1,
+              1.86
+            ],
+            [
+              2.12,
+              3.72
+            ]
+          ]
+        },
+        {
+          "file": "audio/voces/v27_1b.mp3",
+          "key": "1b",
+          "who": "rosa",
+          "start": 3.95,
+          "duration": 2.04,
+          "text": "¡Listo! Así lo verá todo el mundo.",
+          "segments": [
+            [
+              3.97,
+              5.89
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "EMPIEZA A LLOVER: primer plano del cartel, la tinta se corre; Rosa se asoma con las manos en la cabeza: «¡Mi cartel!»",
+      "duration": 4.533,
+      "still": 3.6,
+      "talk": [
+        [
+          3.02,
+          4.14
+        ]
+      ],
+      "cues": {
+        "thunder": [
+          0.84,
+          2.1
+        ],
+        "rain": [
+          0.84,
+          1.84
+        ],
+        "smear": [
+          1.44,
+          3.2
+        ],
+        "rosa": 2.65,
+        "shout": 3.0
+      },
+      "voices": [
+        {
+          "file": "audio/voces/v27_2a.mp3",
+          "key": "2a",
+          "who": "narrador",
+          "start": 0.08,
+          "duration": 1.872,
+          "text": "Pero entonces… empieza a llover.",
+          "segments": [
+            [
+              0.12,
+              1.86
+            ]
+          ]
+        },
+        {
+          "file": "audio/voces/v27_2b.mp3",
+          "key": "2b",
+          "who": "rosa",
+          "start": 3.0,
+          "duration": 1.224,
+          "text": "¡Ay, no! ¡Mi cartel!",
+          "segments": [
+            [
+              3.02,
+              4.14
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "NADIE LO LEE: siluetas con paraguas pasan mirando al suelo; tickets con «€» y alas se escapan; «NADIE PUEDE LEERLO»",
+      "duration": 5.533,
+      "still": 4.32,
+      "talk": [],
+      "cues": {
+        "txt": 3.62,
+        "tickets": [
+          2.12,
+          2.67,
+          3.22,
+          3.77,
+          4.32
+        ]
+      },
+      "voices": [
+        {
+          "file": "audio/voces/v27_3.mp3",
+          "key": "3",
+          "who": "narrador",
+          "start": 0.08,
+          "duration": 5.16,
+          "text": "La tinta se corre, la gente pasa con prisa bajo el paraguas… y nadie puede leer la oferta.",
+          "segments": [
+            [
+              0.1,
+              3.38
+            ],
+            [
+              3.64,
+              5.16
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "name": "LA SOLUCIÓN: Rosa le habla al móvil (micro rojo); tarjeta «2x1 · Oferta del día» con check; llega a los móviles de los clientes bajo el paraguas",
+      "duration": 9.8,
+      "still": 9.5,
+      "talk": [
+        [
+          0.17,
+          2.77
+        ]
+      ],
+      "cues": {
+        "logo": 0.05,
+        "l1": 0.15,
+        "l2": 6.0,
+        "mic": 0.3,
+        "cut": 2.96,
+        "card": 3.31,
+        "check": 3.81,
+        "lines": 6.94,
+        "turn": [
+          7.54,
+          7.84,
+          8.14
+        ]
+      },
+      "voices": [
+        {
+          "file": "audio/voces/v27_4a.mp3",
+          "key": "4a",
+          "who": "rosa",
+          "start": 0.15,
+          "duration": 2.712,
+          "text": "Oferta del día: 2x1 en toda la tienda.",
+          "segments": [
+            [
+              0.17,
+              2.77
+            ]
+          ]
+        },
+        {
+          "file": "audio/voces/v27_4b.mp3",
+          "key": "4b",
+          "who": "narrador",
+          "start": 3.01,
+          "duration": 6.504,
+          "text": "Con Escaparate de Tudela publicas tu oferta en un minuto, incluso con la voz. Y llega directa al móvil de tus clientes.",
+          "segments": [
+            [
+              3.03,
+              5.87
+            ],
+            [
+              6.01,
+              7.13
+            ],
+            [
+              7.39,
+              8.03
+            ],
+            [
+              8.13,
+              9.43
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "name": "LLUEVA O NO LLUEVA: los clientes entran sacudiendo los paraguas y Rosa los recibe con los brazos abiertos",
+      "duration": 5.067,
+      "still": 3.52,
+      "talk": [
+        [
+          2.76,
+          4.68
+        ]
+      ],
+      "cues": {
+        "txt": 0.1,
+        "txt2": 0.54,
+        "in": [
+          0.1,
+          0.8,
+          1.5
+        ]
+      },
+      "voices": [
+        {
+          "file": "audio/voces/v27_5a.mp3",
+          "key": "5a",
+          "who": "narrador",
+          "start": 0.08,
+          "duration": 2.52,
+          "text": "Llueva o no llueva, tus clientes se enteran.",
+          "segments": [
+            [
+              0.1,
+              2.5
+            ]
+          ]
+        },
+        {
+          "file": "audio/voces/v27_5b.mp3",
+          "key": "5b",
+          "who": "rosa",
+          "start": 2.72,
+          "duration": 2.04,
+          "text": "¡Pasad, pasad, que no os mojéis!",
+          "segments": [
+            [
+              2.76,
+              4.68
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "name": "LA OFERTA: «PRUÉBALO GRATIS HASTA EL 31 DE ENERO», destello y confeti de estrellas",
+      "duration": 3.2,
+      "still": 2.9,
+      "talk": [],
+      "cues": {
+        "sign": 0.05,
+        "l": [
+          0.12,
+          0.67,
+          1.18
+        ],
+        "flash": 0.72
+      },
+      "voices": [
+        {
+          "file": "audio/voces/v27_6.mp3",
+          "key": "6",
+          "who": "narrador",
+          "start": 0.08,
+          "duration": 2.832,
+          "text": "Pruébalo gratis hasta el 31 de enero.",
+          "segments": [
+            [
+              0.1,
+              2.84
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "name": "CTA: «¿TIENES UN COMERCIO?» y «Enlace al formulario en la descripción»; después solo «Comenta / ALTA» en grande",
+      "duration": 7.6,
+      "still": 7.2,
+      "talk": [],
+      "cues": {
+        "q": 0.05,
+        "link": 1.24,
+        "comenta": 5.05
+      },
+      "voices": [
+        {
+          "file": "audio/voces/v27_7a.mp3",
+          "key": "7a",
+          "who": "narrador",
+          "start": 0.08,
+          "duration": 3.792,
+          "text": "¿Tienes un comercio? Tienes el enlace al formulario en la descripción.",
+          "segments": [
+            [
+              0.1,
+              1.08
+            ],
+            [
+              1.28,
+              3.78
+            ]
+          ]
+        },
+        {
+          "file": "audio/voces/v27_7b.mp3",
+          "key": "7b",
+          "who": "narrador",
+          "start": 4.02,
+          "duration": 3.288,
+          "text": "O, si lo prefieres, comenta ALTA para el formulario de alta.",
+          "segments": [
+            [
+              4.04,
+              7.22
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "name": "CIERRE: logo, «Escaparate de Tudela», «Tus ofertas, donde ellos miran» y escaparatetudela.es",
+      "duration": 4.067,
+      "still": 3.77,
+      "talk": [],
+      "cues": {
+        "logo": 0.05,
+        "t1": 0.12,
+        "t2": 1.28,
+        "url": 1.98
+      },
+      "voices": [
+        {
+          "file": "audio/voces/v27_8.mp3",
+          "key": "8",
+          "who": "narrador",
+          "start": 0.08,
+          "duration": 3.096,
+          "text": "Escaparate de Tudela. Tus ofertas, donde ellos miran.",
+          "segments": [
+            [
+              0.1,
+              1.22
+            ],
+            [
+              1.38,
+              3.1
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "musicMp3": "audio/musica.mp3",
+  "mixWav": "mezcla27_voz.wav",
+  "audioOut": "tmp/video27_voz_con_audio.mp4",
+  "ass": "subtitles27_voz.ass",
+  "subtitledOut": "video27_instagram.mp4",
+  "burnCrf": 23,
+  "burnPreset": "slow",
+  "burnTune": "animation",
+  "_ayuda_voz": "Generado por audio/v27_colocar_voces.py a partir de config27.json (no editar a mano)."
+}
